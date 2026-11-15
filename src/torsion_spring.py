@@ -80,8 +80,15 @@ def make_torsion_spring() -> bd.Part:
 
         bd.extrude(amount=stage_h)
 
-        # 2. Central clearance bore for the 8.0mm McMaster 97355A439 steel dowel pin (r = 4.15mm -> 8.3mm ID)
-        bd.Cylinder(radius=p.AXLE_PIN_DIA / 2.0 + 0.15, height=stage_h + 2.0, mode=bd.Mode.SUBTRACT)
+        # 2. Central 14.4mm (r = 7.2mm) chamber to house the McMaster 9271K635 / 9271K912 360-Deg Helical Torsion Spring
+        #    coiled around the 8.0mm McMaster 97355A439 steel dowel pin (leaves a beefy 4.2mm hub wall out to r = 11.4mm)
+        bd.Cylinder(radius=7.2, height=stage_h + 2.0, mode=bd.Mode.SUBTRACT)
+
+        # 2b. Tangential wire-leg anchor slots (1.8mm wide) for the McMaster torsion spring legs
+        with bd.Locations((5.6, 5.0, 0.0)):
+            bd.Box(2.0, 6.0, stage_h + 2.0, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((-7.5, 5.6, 0.0)):
+            bd.Box(8.0, 2.0, stage_h + 2.0, mode=bd.Mode.SUBTRACT)
 
         # 3. Symmetrical Counterbores + Set-Screw Dog Keyways on BOTH ends (-Z and +Z, 4.3mm deep)
         #    so Stage 1 and Stage 2 both slip over the central McMaster 6057N16 Shaft Collar (16mm OD x 8mm wide)

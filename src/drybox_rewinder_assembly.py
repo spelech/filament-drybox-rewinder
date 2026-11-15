@@ -8,6 +8,7 @@ from lib import params as p
 import base_cradle as m_base
 import axle_shaft as m_axle
 import shaft_collar as m_collar
+import mcmaster_spring as m_mcm_spring
 import torsion_spring as m_spring
 import rewinder_drum as m_drum
 import spool_nut as m_nut
@@ -18,7 +19,7 @@ import bearing_608 as m_brg
 @stl(out="../STL/drybox_rewinder_assembly.stl")
 @threemf(out="../3MF/drybox_rewinder_assembly.3mf")
 def drybox_rewinder_assembly() -> bd.Compound:
-    # 1. Base & A-frame drop-in cradle sits on XY plane (z = 0), with 73.0mm clear span between towers
+    # 1. Base & A-frame drop-in cradle sits on XY plane (z = 0), with 73.0mm clear span and open +-X bays for Thread1 cap
     base = m_base.base_cradle()
     base.label = "base_cradle"
 
@@ -44,7 +45,13 @@ def drybox_rewinder_assembly() -> bd.Compound:
     brg_right = (axle_xform * bd.Pos(0.0, 0.0, 29.25)) * m_brg.bearing_608()
     brg_right.label = "bearing_608:right"
 
-    # 5. 2x Identical Stiff 4-Arm Torsion Spring & Flexure-Pawl Clutch Cartridges (keyed onto central 6057N16 collar)
+    # 5a. 2x McMaster-Carr 9271K912 / 9271K635 360-Deg Helical Torsion Springs coiled on the 8mm shaft inside each stage
+    mcm_spring_1 = (axle_xform * bd.Pos(0.0, 0.0, -11.0)) * m_mcm_spring.mcmaster_spring()
+    mcm_spring_1.label = "mcmaster_9271K912_spring:left"
+    mcm_spring_2 = (axle_xform * bd.Pos(0.0, 0.0, 13.0)) * m_mcm_spring.mcmaster_spring()
+    mcm_spring_2.label = "mcmaster_9271K912_spring:right"
+
+    # 5b. 2x Identical 4-Arm / 4-Pawl Slipping Clutch & Spring Carrier Cartridges (keyed onto central 6057N16 collar)
     spring_1 = (axle_xform * bd.Pos(0.0, 0.0, -8.9)) * m_spring.torsion_spring()
     spring_1.label = "torsion_spring:stage_1"
     spring_2 = (axle_xform * bd.Pos(0.0, 0.0, 10.9)) * m_spring.torsion_spring()
@@ -60,7 +67,11 @@ def drybox_rewinder_assembly() -> bd.Compound:
     nut.label = "spool_nut"
 
     return bd.Compound(
-        children=[base, axle, collar_trunnion, collar_center, brg_left, brg_right, spring_1, spring_2, drum, nut],
+        children=[
+            base, axle, collar_trunnion, collar_center,
+            brg_left, brg_right, mcm_spring_1, mcm_spring_2,
+            spring_1, spring_2, drum, nut,
+        ],
         label="drybox_rewinder_assembly",
     )
 
