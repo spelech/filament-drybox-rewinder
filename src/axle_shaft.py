@@ -1,4 +1,4 @@
-"""Stationary 8mm Central Axle with Keyed Anti-Rotation Trunnion Ends (v2: 73mm Clear Span)."""
+"""McMaster-Carr 97355A439 Off-The-Shelf Axle: 8mm x 80mm Spring Steel Pull-Out Dowel Pin (DIN 7979D)."""
 
 from __future__ import annotations
 from cadgen import build123d as bd
@@ -7,40 +7,30 @@ from lib import params as p
 
 
 def make_axle_shaft() -> bd.Part:
-    # Drum is 66mm long (centered at local Z = -1.5mm -> z in [-34.5, +31.5]).
-    # 608 bearings sit at the two ends of the 66mm drum:
-    # Left bearing center: -34.5 + 3.75 = -30.75 (inner face at -27.25)
-    # Right bearing center: +31.5 - 3.75 = +27.75 (inner face at +24.25)
+    # McMaster-Carr 97355A439:
+    # - 1050-1095 Spring Steel, Rockwell C52, 10,400 lbf double-shear breaking strength
+    # - 8.0 mm Diameter x 80.0 mm Long (DIN 7979D-m6)
+    # - M5 x 0.8 mm internal tapped hole (10.0mm deep) at the -Z end for pull-out / anti-rotation lock
+    r_shaft = p.AXLE_PIN_DIA / 2.0  # 4.0 mm
+    half_len = p.AXLE_PIN_LEN / 2.0  # 40.0 mm
+
     with bd.BuildPart() as bp:
-        # Main 7.85mm shaft for 608 bearing ID (8.0mm)
-        bd.Cylinder(radius=p.AXLE_SHAFT_DIA / 2.0, height=p.AXLE_TOTAL_LEN)
+        # 1. Precision ground 8.0mm x 80.0mm steel cylinder with 0.8mm end chamfers
+        bd.Cylinder(radius=r_shaft, height=p.AXLE_PIN_LEN)
+        bd.chamfer(bp.edges().filter_by(bd.GeomType.CIRCLE), length=0.6)
 
-        # Central spring anchor core (12.8mm OD with 16x4.5mm drive key spline around z=-1.5mm)
-        with bd.Locations((0.0, 0.0, -1.5)):
-            bd.Cylinder(radius=6.4, height=28.0)
-            bd.Box(16.0, 4.5, 26.0)
-
-        # Inner thrust shoulders for the 608 bearings (at z = -26.5mm and +23.5mm)
-        for z_pos in (-26.5, 23.5):
-            with bd.Locations((0.0, 0.0, z_pos)):
-                bd.Cylinder(radius=5.6, height=1.5)
-
-        # Outer retention collars outside the A-frame towers (z = +/- 42.0mm)
-        for z_sign in (-1, 1):
-            with bd.Locations((0.0, 0.0, z_sign * 42.0)):
-                bd.Cylinder(radius=p.AXLE_FLANGE_DIA / 2.0, height=4.0)
-
-        # Anti-rotation key flats where the shaft sits inside the A-frame trunnion slots
-        # Tower clear span = 73.0mm -> towers occupy z in [36.5, 40.0] and [-40.0, -36.5]
-        flat_half = (p.TRUNNION_KEY_FLATS - 0.2) / 2.0  # 3.5 mm
-        for z_sign in (-1, 1):
-            for x_sign in (-1, 1):
-                with bd.Locations((x_sign * (flat_half + 5.0), 0.0, z_sign * 38.25)):
-                    bd.Box(10.0, 16.0, 4.2, mode=bd.Mode.SUBTRACT)
+        # 2. M5 x 0.8 mm internal tapped hole at the -Z end (10.0 mm deep, 4.2 mm minor bore)
+        with bd.Locations((0.0, 0.0, -half_len)):
+            bd.Cylinder(
+                radius=2.1,
+                height=10.5,
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                mode=bd.Mode.SUBTRACT,
+            )
 
     part = bp.part
-    part.label = "axle_shaft"
-    part.color = bd.Color(0.85, 0.55, 0.15)
+    part.label = "mcmaster_97355A439_dowel_pin"
+    part.color = bd.Color(0.76, 0.78, 0.82)
     return part
 
 

@@ -20,6 +20,7 @@ def main() -> None:
 
     # 1. Verify collar outer dimensions match Wildone 4L lid recess (211.8 x 84.5 mm)
     assert abs(bb.size.X - p.COLLAR_OUTER_LEN) < 0.2, f"Expected X={p.COLLAR_OUTER_LEN}, got {bb.size.X}"
+    assert abs(bb.size.Y - p.COLLAR_OUTER_WID) < 0.2, f"Expected Y={p.COLLAR_OUTER_WID}, got {bb.size.Y}"
 
     # 2. Verify axle height (122.0mm) provides > 15mm bottom clearance for a 200mm (R=100) spool
     spool_bottom_z = p.AXLE_HEIGHT_Z - 100.0
@@ -32,7 +33,7 @@ def main() -> None:
     print(f"200mm spool top height: {spool_top_z:.1f} mm (fits inside 240mm tall Wildone 4L container with {240.0 - spool_top_z:.1f} mm headroom)")
 
     # 4. Verify each component STEP has 0 topology errors and positive volume
-    for name in ("base_cradle", "axle_shaft", "torsion_spring", "rewinder_drum", "spool_nut", "bearing_608"):
+    for name in ("base_cradle", "axle_shaft", "shaft_collar", "torsion_spring", "rewinder_drum", "spool_nut", "bearing_608"):
         part_step = ROOT / "STEP" / f"{name}.step"
         part_shape = read_step(str(part_step))
         errs = topology_errors(part_shape)

@@ -15,8 +15,8 @@ def make_bearing_608() -> bd.Part:
         bd.Cylinder(radius=6.0, height=p.BEARING_WID)
         # Shield / seal recessed web (W 5.5)
         bd.Cylinder(radius=9.5, height=p.BEARING_WID - 1.2)
-        # 8.0mm bore
-        bd.Cylinder(radius=p.BEARING_ID / 2.0, height=p.BEARING_WID + 2.0, mode=bd.Mode.SUBTRACT)
+        # 8.0mm bore (+0.05mm clearance for CAD slip-fit check)
+        bd.Cylinder(radius=p.BEARING_ID / 2.0 + 0.05, height=p.BEARING_WID + 2.0, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "bearing_608"
