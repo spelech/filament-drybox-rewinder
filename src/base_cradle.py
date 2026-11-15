@@ -1,4 +1,4 @@
-"""Flat-Printable Wildone 4L Cereal Box Base Collar with M3 Lap-Joint Pockets (v5: Separate Bolted Arms)."""
+"""Flat-Printable Wildone 4L Cereal Box Base Collar with M3 Lap-Joint Pockets (v5.1)."""
 
 from __future__ import annotations
 from cadgen import build123d as bd
@@ -7,14 +7,15 @@ from lib import params as p
 
 
 def make_base_cradle() -> bd.Part:
-    # Prints flat on the bed (211.8 x 84.5 x 12.0 mm, ~20 min print time):
-    # - Open 5.0mm-wall perimeter collar leaving both +X and -X bays (|X| > 30.2 mm) 100% open
-    #   for the user's reused Thread1 pour-spout cap (60.2mm plug / 72.2mm flange).
-    # - Central 12.0mm-wide mounting pads (X = -30.2 to +30.2 mm, Y = +-30.25 to +-42.25 mm)
-    #   with a 60.4mm wide x 5.0mm deep stepped lap-joint shelf at Z = 7.0 mm where the
-    #   flat-printed Left and Right A-Frame Arms drop in.
-    # - 4x M3 vertical clearance holes (d = 3.4 mm, Z = 0..7.0 mm) + bottom counterbores
-    #   (d = 6.4 mm, Z = 0..3.0 mm) at X = +-20.0 mm, Y = +-38.25 mm (matching original Lid_Base.SLDPRT).
+    # Exact match to original Lid_Base.SLDPRT / Full_Design_v2.3mf Obj 2 (with centered X = +-20.0mm M3 holes):
+    # - Outer 5.0mm perimeter frame (211.8 x 84.5 x 12.0 mm) leaving both +X and -X bays (|X| > 30.2 mm)
+    #   completely open for the reused Thread1 pour-spout cap.
+    # - Central 8.0mm-wide mounting pads (X = -34.0 to +34.0 mm, Y = +-34.25 to +-42.25 mm, Z = 0..12.0 mm)
+    #   with a 60.4mm wide x 5.0mm deep stepped lap-joint shelf at Z = 7.0 mm where the 8.0mm-thick feet
+    #   of the Left & Right Arms drop in flush with the inner and outer walls.
+    # - 4x Vertical M3 Screw Holes at (X = +-20.0 mm, Y = +-38.25 mm):
+    #   - Bottom socket-head counterbore: d = 6.4 mm, Z = 0.0 to 3.0 mm
+    #   - Shank clearance through-hole:   d = 3.4 mm, Z = 3.0 to 7.0 mm
     with bd.BuildPart() as bp:
         # 1. Outer 5.0mm perimeter frame (211.8 x 84.5 x 12.0 mm)
         with bd.BuildSketch(bd.Plane.XY):
@@ -25,31 +26,30 @@ def make_base_cradle() -> bd.Part:
             )
         bd.extrude(amount=p.BASE_RIM_HEIGHT)
 
-        # 2. Central 12.0mm-wide mounting pads (X = -34.0 to +34.0 mm, Y = +-30.25 to +-42.25 mm, Z = 0..12.0 mm)
+        # 2. Central 8.0mm-wide mounting pads (X = -34.0 to +34.0 mm, Y = +-34.25 to +-42.25 mm, Z = 0..12.0 mm)
         for y_sign in (-1, 1):
-            with bd.Locations((0.0, y_sign * 36.25, 6.0)):
-                bd.Box(68.0, 12.0, 12.0)
+            with bd.Locations((0.0, y_sign * 38.25, 6.0)):
+                bd.Box(68.0, 8.0, 12.0)
 
-        # 3. Two lower cross-ties at X = -25.0 and +25.0 mm (Z = 0..7.0 mm) tying left and right mounting pads
-        for x_brace in (-25.0, 25.0):
+        # 3. Two lower cross-ties at X = -26.5 and +26.5 mm (Z = 0..7.0 mm, clear of the X = +-20.0mm M3 counterbores!)
+        for x_brace in (-26.5, 26.5):
             with bd.Locations((x_brace, 0.0, 3.5)):
-                bd.Box(10.0, 62.0, 7.0)
+                bd.Box(6.0, 70.0, 7.0)
 
         # 4. Stepped Lap-Joint Pockets (X = -30.2 to +30.2 mm -> 60.4mm wide, Z = 7.0 to 12.0 mm -> 5.0mm deep)
-        #    The 60.0mm wide x 12.0mm thick feet of the flat-printed Left & Right Arms drop into these pockets!
         for y_sign in (-1, 1):
-            with bd.Locations((0.0, y_sign * 36.25, 9.5)):
-                bd.Box(60.4, 13.0, 5.2, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((0.0, y_sign * 38.25, 9.5)):
+                bd.Box(60.4, 9.0, 5.0, mode=bd.Mode.SUBTRACT)
 
-        # 5. 4x M3 Clearance Through-Holes (d = 3.4 mm) + Bottom Socket-Head Counterbores (d = 6.4 mm, depth = 3.0 mm)
-        #    at X = +-20.0 mm, Y = +-38.25 mm (exact coordinates from original Full_Design_v2.3mf Obj 2)
+        # 5. 4x Vertical M3 Clearance Holes (d = 3.4 mm, Z = 0..7.0 mm) + Bottom Counterbores (d = 6.4 mm, Z = 0..3.0 mm)
+        #    at (X = +-20.0 mm, Y = +-38.25 mm)
         for x_hole in (-20.0, 20.0):
             for y_sign in (-1, 1):
                 yh = y_sign * 38.25
                 with bd.Locations((x_hole, yh, 3.5)):
-                    bd.Cylinder(radius=1.7, height=10.0, mode=bd.Mode.SUBTRACT)
+                    bd.Cylinder(radius=1.7, height=8.0, mode=bd.Mode.SUBTRACT)
                 with bd.Locations((x_hole, yh, 1.5)):
-                    bd.Cylinder(radius=3.2, height=3.2, mode=bd.Mode.SUBTRACT)
+                    bd.Cylinder(radius=3.2, height=3.0, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "base_cradle"
