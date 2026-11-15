@@ -9,22 +9,29 @@ def make_mcmaster_spring() -> bd.Part:
     # True 3D helical wire model of McMaster-Carr 9271K912 / 9271K635 360-Deg Helical Torsion Spring:
     # - Wire diameter: 1.14 mm (0.045" ASTM A228 Music Wire, r_wire = 0.57 mm)
     # - Mean coil radius: 5.60 mm -> 10.06 mm ID (clears 8.0mm steel dowel shaft), 12.34 mm OD
-    # - 8.0 active coils over 10.8 mm axial length (Z = -5.4 to +5.4 mm)
-    # - Tangential Leg #1 at Z = -5.4 mm: anchors into the Collar Anchor Hub (X = +5.6 mm, Y = -11.0 to 0.0 mm)
-    # - Tangential Leg #2 at Z = +5.4 mm: drives the Outer 4-Pawl Slipping Clutch Ring lug (X = +5.6 mm, Y = 0.0 to +15.5 mm)
+    # - 7.5 active coils over 10.5 mm axial length (Z = -5.25 to +5.25 mm)
+    # - Tangential Leg #1 at Z = -5.25 mm: anchors into the Collar Anchor Hub (X = +5.6 mm, Y = -10.5 to 0.0 mm)
+    # - Tangential Leg #2 at Z = +5.25 mm: drives the Outer 4-Pawl Slipping Clutch Ring lug (X = +5.6 mm, Y = 0.0 to +15.0 mm)
+    r_wire = 0.57
     with bd.BuildPart() as bp:
         with bd.BuildLine() as bl:
-            helix = bd.Helix(pitch=1.35, height=10.8, radius=5.6, center=(0.0, 0.0, -5.4))
-            p0 = helix @ 0
-            t0 = (helix % 0).normalized()
-            p1 = helix @ 1
-            t1 = (helix % 1).normalized()
-            bd.Line(p0 - t0 * 11.0, p0)
-            bd.Line(p1, p1 + t1 * 15.5)
-        wire = bl.wires()[0]
-        with bd.BuildSketch(bd.Plane(origin=wire @ 0, z_dir=wire % 0)):
-            bd.Circle(0.57)
-        bd.sweep(path=wire, transition=bd.Transition.ROUND)
+            helix = bd.Helix(pitch=1.50, height=10.5, radius=5.6, center=(0.0, 0.0, -5.25))
+        with bd.BuildSketch(bd.Plane(origin=helix @ 0, z_dir=helix % 0)):
+            bd.Circle(r_wire)
+        bd.sweep(path=bl.wires()[0])
+
+        # Tangential Leg #1 at start of helix (X = +5.6, Y = 0.0, Z = -5.25) extending to Y = -10.5 mm
+        with bd.Locations((5.6, 0.0, -5.25)):
+            bd.Sphere(r_wire)
+        with bd.Locations(bd.Pos(5.6, -5.25, -5.25) * bd.Rot(90.0, 0.0, 0.0)):
+            bd.Cylinder(radius=r_wire, height=10.5)
+
+        # Tangential Leg #2 at end of helix (X = -5.6, Y = 0.0, Z = +5.25 after 7.5 turns, or X = +5.6 after 7.0 turns)
+        # Wait: 10.5 / 1.50 = 7.0 turns -> ends at (X = +5.6, Y = 0.0, Z = +5.25)!
+        with bd.Locations((5.6, 0.0, 5.25)):
+            bd.Sphere(r_wire)
+        with bd.Locations(bd.Pos(5.6, 7.5, 5.25) * bd.Rot(90.0, 0.0, 0.0)):
+            bd.Cylinder(radius=r_wire, height=15.0)
 
     part = bp.part
     part.label = "mcmaster_9271K912_spring"
