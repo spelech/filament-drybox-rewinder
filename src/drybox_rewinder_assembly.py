@@ -45,17 +45,20 @@ def drybox_rewinder_assembly() -> bd.Compound:
     brg_right = (axle_xform * bd.Pos(0.0, 0.0, 29.25)) * m_brg.bearing_608()
     brg_right.label = "bearing_608:right"
 
-    # 5a. 2x McMaster-Carr 9271K912 / 9271K635 360-Deg Helical Torsion Springs coiled on the 8mm shaft inside each stage
-    mcm_spring_1 = (axle_xform * bd.Pos(0.0, 0.0, -11.0)) * m_mcm_spring.mcmaster_spring()
-    mcm_spring_1.label = "mcmaster_9271K912_spring:left"
-    mcm_spring_2 = (axle_xform * bd.Pos(0.0, 0.0, 13.0)) * m_mcm_spring.mcmaster_spring()
-    mcm_spring_2.label = "mcmaster_9271K912_spring:right"
+    # 5a. 2x McMaster-Carr 9271K912 / 9271K635 360-Deg Helical Torsion Springs (true 3D helical wire sweep)
+    stage1_xform = axle_xform * bd.Pos(0.0, 0.0, -8.9) * bd.Rot(180.0, 0.0, 0.0)
+    stage2_xform = axle_xform * bd.Pos(0.0, 0.0, 10.9)
 
-    # 5b. 2x Identical 4-Arm / 4-Pawl Slipping Clutch & Spring Carrier Cartridges (keyed onto central 6057N16 collar)
-    spring_1 = (axle_xform * bd.Pos(0.0, 0.0, -8.9)) * m_spring.torsion_spring()
-    spring_1.label = "torsion_spring:stage_1"
-    spring_2 = (axle_xform * bd.Pos(0.0, 0.0, 10.9)) * m_spring.torsion_spring()
-    spring_2.label = "torsion_spring:stage_2"
+    mcm_spring_1 = stage1_xform * m_mcm_spring.mcmaster_spring()
+    mcm_spring_1.label = "mcmaster_9271K912_spring:stage_1"
+    mcm_spring_2 = stage2_xform * m_mcm_spring.mcmaster_spring()
+    mcm_spring_2.label = "mcmaster_9271K912_spring:stage_2"
+
+    # 5b. 2x Open-Bore 4-Pawl Slipping Clutch Carriers (driven by the McMaster 9271K912 springs, zero printed spiral arms)
+    spring_1 = stage1_xform * m_spring.torsion_spring()
+    spring_1.label = "clutch_carrier:stage_1"
+    spring_2 = stage2_xform * m_spring.torsion_spring()
+    spring_2.label = "clutch_carrier:stage_2"
 
     # 6. Universal Threaded Spool Rewinder Drum (64mm long, centered at Z_local = +1.0mm)
     drum = (axle_xform * bd.Pos(0.0, 0.0, 1.0)) * m_drum.rewinder_drum()
