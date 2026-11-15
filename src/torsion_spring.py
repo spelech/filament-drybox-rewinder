@@ -1,4 +1,4 @@
-"""Multi-Stage Compliant Torsion Spring & Slipping Clutch Cartridge."""
+"""Multi-Stage Compliant Torsion Spring & Slipping Clutch Cartridge (v2: Fits 41mm ID Drum)."""
 
 from __future__ import annotations
 import math
@@ -8,39 +8,39 @@ from lib import params as p
 
 
 def make_torsion_spring() -> bd.Part:
-    # A 3-stage stacked compliant S-beam / spiral torsion spring with outer slipping-clutch shoes.
-    # Fits over the 18x5mm keyed axle core and engages the 48mm ID inner wall of the rewinder drum.
-    outer_r = p.DRUM_INNER_DIA / 2.0 - 0.2  # 23.8 mm
-    inner_r = 10.5
-    stage_h = 14.0
+    # Fits inside the 41.0mm ID clutch chamber of the 46mm OD threaded drum.
+    # Keys onto the 16.0x4.5mm central axle spline.
+    outer_r = p.DRUM_INNER_DIA / 2.0 - 0.2  # 20.3 mm (40.6mm OD)
+    inner_r = 9.2
+    stage_h = 16.0
 
     with bd.BuildPart() as bp:
-        # 1. Inner hub sleeve that keys onto the stationary axle's 18x5mm spline
+        # 1. Inner hub sleeve that keys onto the stationary axle's 16x4.5mm spline
         bd.Cylinder(radius=inner_r, height=stage_h)
-        # Outer slipping-clutch ring with 6 compliant friction shoes +ratchet/detent ribs
+
+        # 2. Outer slipping-clutch ring with 6 compliant friction shoes + spiral blades
         with bd.BuildSketch(bd.Plane.XY.offset(-stage_h / 2.0)):
             bd.Circle(outer_r)
-            bd.Circle(outer_r - 2.4, mode=bd.Mode.SUBTRACT)
+            bd.Circle(outer_r - 2.1, mode=bd.Mode.SUBTRACT)
             # 6 outer clutch friction pads
             for i in range(6):
                 ang = i * 60.0
                 rad = math.radians(ang)
-                cx = (outer_r - 0.4) * math.cos(rad)
-                cy = (outer_r - 0.4) * math.sin(rad)
+                cx = (outer_r - 0.3) * math.cos(rad)
+                cy = (outer_r - 0.3) * math.sin(rad)
                 with bd.Locations((cx, cy)):
-                    bd.Circle(1.4)
-            # 3 curved compliant torsion blades connecting inner hub (r=10.5) to outer ring (r=21.4)
+                    bd.Circle(1.2)
+            # 3 curved compliant torsion blades connecting inner hub (r=8.8) to outer ring (r=18.5)
             for i in range(3):
                 base_ang = i * 120.0
                 pts_outer = []
                 pts_inner = []
-                # Spiral blade sweeping 150 degrees from r=10.0 to r=21.8
                 steps = 24
                 for s in range(steps + 1):
                     t = s / steps
-                    r_mid = 10.0 + t * (21.8 - 10.0)
-                    theta = math.radians(base_ang + t * 140.0)
-                    thick = 1.6
+                    r_mid = 8.8 + t * (18.6 - 8.8)
+                    theta = math.radians(base_ang + t * 145.0)
+                    thick = 1.4
                     nx = -math.sin(theta)
                     ny = math.cos(theta)
                     mx = r_mid * math.cos(theta)
@@ -55,9 +55,9 @@ def make_torsion_spring() -> bd.Part:
                 bd.make_face()
         bd.extrude(amount=stage_h)
 
-        # Subtract keyed axle slot at the center (18.4 x 5.4 mm slot + 14.4mm bore)
-        bd.Cylinder(radius=7.2, height=stage_h + 2.0, mode=bd.Mode.SUBTRACT)
-        bd.Box(18.4, 5.4, stage_h + 2.0, mode=bd.Mode.SUBTRACT)
+        # Subtract keyed axle slot at the center (16.4 x 4.9 mm slot + 13.2mm bore)
+        bd.Cylinder(radius=6.6, height=stage_h + 2.0, mode=bd.Mode.SUBTRACT)
+        bd.Box(16.4, 4.9, stage_h + 2.0, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "torsion_spring"
