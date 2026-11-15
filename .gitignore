@@ -1,0 +1,6 @@
+# Generated CAD outputs & caches
+/STEP/*.step.json
+/tmp/
+__pycache__/
+*.pyc
+.cadgen/
