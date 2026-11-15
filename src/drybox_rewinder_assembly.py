@@ -6,6 +6,8 @@ from cadgen import step, stl, threemf
 from lib import params as p
 
 import base_cradle as m_base
+import spool_arm_left as m_arm_l
+import spool_arm_right as m_arm_r
 import axle_shaft as m_axle
 import shaft_collar as m_collar
 import mcmaster_spring as m_mcm_spring
@@ -19,9 +21,15 @@ import bearing_608 as m_brg
 @stl(out="../STL/drybox_rewinder_assembly.stl")
 @threemf(out="../3MF/drybox_rewinder_assembly.3mf")
 def drybox_rewinder_assembly() -> bd.Compound:
-    # 1. Base & A-frame drop-in cradle sits on XY plane (z = 0), with 73.0mm clear span and open +-X bays for Thread1 cap
+    # 1. Flat-printable Lid_Base collar (12mm tall) with M3 lap-joint pockets + Separate Flat-Printable Left & Right Arms
     base = m_base.base_cradle()
     base.label = "base_cradle"
+
+    arm_left = m_arm_l.spool_arm_left()
+    arm_left.label = "spool_arm_left"
+
+    arm_right = m_arm_r.spool_arm_right()
+    arm_right.label = "spool_arm_right"
 
     # Rotation & translation to align Z-axis cylindrical parts onto the Y-axis axle at Z = AXLE_HEIGHT_Z (122.0mm)
     axle_xform = bd.Pos(0.0, 0.0, p.AXLE_HEIGHT_Z) * bd.Rot(90.0, 0.0, 0.0)
@@ -71,7 +79,7 @@ def drybox_rewinder_assembly() -> bd.Compound:
 
     return bd.Compound(
         children=[
-            base, axle, collar_trunnion, collar_center,
+            base, arm_left, arm_right, axle, collar_trunnion, collar_center,
             brg_left, brg_right, mcm_spring_1, mcm_spring_2,
             spring_1, spring_2, drum, nut,
         ],

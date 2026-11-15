@@ -33,7 +33,11 @@ def main() -> None:
     print(f"200mm spool top height: {spool_top_z:.1f} mm (fits inside 240mm tall Wildone 4L container with {240.0 - spool_top_z:.1f} mm headroom)")
 
     # 4. Verify each component STEP has 0 topology errors and positive volume
-    for name in ("base_cradle", "axle_shaft", "shaft_collar", "mcmaster_spring", "torsion_spring", "rewinder_drum", "spool_nut", "bearing_608"):
+    for name in (
+        "base_cradle", "spool_arm_left", "spool_arm_right", "axle_shaft",
+        "shaft_collar", "mcmaster_spring", "torsion_spring", "rewinder_drum",
+        "spool_nut", "bearing_608",
+    ):
         part_step = ROOT / "STEP" / f"{name}.step"
         part_shape = read_step(str(part_step))
         errs = topology_errors(part_shape)
