@@ -1,4 +1,4 @@
-"""Shared parametric dimensions for the Wildone 4L Cereal Drybox Rewinder (v3: McMaster Steel Axle + Stiff Clutch)."""
+"""Shared parametric dimensions for the Wildone 4L Cereal Drybox Rewinder (v6: Series 9271K635 Springs + Calibrated Clutch)."""
 
 from __future__ import annotations
 
@@ -34,26 +34,31 @@ AXLE_PIN_DIA = 8.0
 AXLE_PIN_LEN = 80.0            # Y = -40.0 to +40.0 mm (enclosed inside 83.0mm A-frame outer width)
 AXLE_TAPPED_DIA = 5.0          # M5 x 0.8 mm internal thread on one end (10mm deep)
 
-# 3. McMaster 6057N16: Passivated Carbon Steel Set-Screw Shaft Collar (DIN 705, 8mm ID x 16mm OD x 8mm Wide)
-COLLAR_6057N16_ID = 8.0
-COLLAR_6057N16_OD = 16.0
-COLLAR_6057N16_WID = 8.0
-COLLAR_SETSCREW_RAD = 2.0      # M4 hex socket set screw protruding dog key (r = 8.0 to 10.2 mm)
-COLLAR_DOG_R_MAX = 10.2
+# 3. McMaster 9506T4: 2024 Aluminum One-Piece Clamping Shaft Collar (8mm ID x 18mm OD x 9mm Wide)
+#    Uses a stock M3 x 0.5 mm socket-head cap screw (2.5mm hex key) whose tangential head/tip serve directly as a steel key.
+COLLAR_9506T4_ID = 8.0
+COLLAR_9506T4_OD = 18.0
+COLLAR_9506T4_WID = 9.0
+COLLAR_SCREW_OFFSET = 6.5      # Radial offset of tangential M3 clamping screw centerline from shaft axis
+COLLAR_SCREW_SPAN = 22.0       # Full tangential span across protruding M3 head & threaded tip (-11.0 to +11.0 mm)
 
-# 4. McMaster 9271K635 / 9271K912: 360-Deg Deflection Music-Wire Helical Torsion Spring (2x on 8mm shaft)
-TORSION_SPRING_ID = 9.0        # 0.343"-0.360" (8.7-9.1 mm) ID clears 8.0 mm dowel shaft
-TORSION_SPRING_OD = 13.5       # 0.508"-0.549" (12.9-13.9 mm) coil OD
-TORSION_WIRE_DIA = 1.10        # 0.040"-0.045" (1.02-1.14 mm) music wire diameter
-TORSION_COIL_LEN = 12.0        # Axial length of 10.5-coil body
+# 4. McMaster 9271K635 (Left-Hand) / 9271K698 (Right-Hand): 360-Deg Music-Wire Helical Torsion Spring
+#    2x in SERIES on the 8mm shaft -> 720-deg capacity at 1.50 in-lbf (0.170 N-m) max torque, k_eff = 0.235 N-mm/deg
+TORSION_SPRING_ID = 10.87      # Free ID = 0.428" (10.87 mm); Min shaft clearance ID = 0.343" (8.71 mm > 8.0 mm shaft)
+TORSION_SPRING_OD = 12.90      # 0.508" (12.90 mm) coil OD
+TORSION_WIRE_DIA = 1.016       # 0.040" (1.016 mm) ASTM A228 music wire diameter
+TORSION_COIL_COUNT = 10.5
+TORSION_COIL_LEN_MAX = 11.94   # 0.470" (11.94 mm) Spring Length @ Max Torque
+TORSION_LEG_TRIM_LEN = 14.8    # Trim 2.0" (50.8mm) stock legs to ~14.8mm past coil center (inside 16.0mm closed pocket)
 
-# --- Torsion Spring & Directional Flexure-Pawl Slipping Clutch (v4: McMaster Spring + Printed 4-Pawl Clutch) ---
-SPRING_HUB_LEN = 64.0          # 64.0mm long drum (centered at Y = +0.5mm: Y = -31.5 to +32.5mm)
-DRUM_INNER_DIA = 41.0          # 41.0mm internal clutch chamber inside 46mm OD barrel
-CLUTCH_RING_OD = 40.6          # Flexure-pawl clutch shoes engage 41mm ID ratchet detents
-SPRING_BLADE_COUNT = 4         # 4 cantilevered flexure-pawl clutch shoes + spring leg anchors
-SPRING_BLADE_THICK = 2.1       # 2.1mm thick drive spokes
-SPRING_STAGE_HEIGHT = 19.0     # 19.0mm axial height per stage (2 stages = 38.0mm inside 40.0mm chamber)
+# --- Series Spring Drivetrain & Calibrated 4-Pawl Slipping Clutch (v6) ---
+SPRING_HUB_LEN = 64.0          # 64.0mm long drum (centered at Y = -1.0mm in world coords)
+DRUM_CHAMBER_LEN = 44.5        # 44.5mm internal clutch & spring chamber (z = -22.25 to +22.25 mm)
+DRUM_INNER_DIA = 41.0          # 41.0mm internal clutch bore inside 46mm OD barrel (r = 20.5 mm)
+CLUTCH_RING_OD = 40.5          # 20.25mm outer clutch ring radius (0.25mm running clearance inside 20.5mm bore)
+CLUTCH_STAGE_HEIGHT = 12.0     # 12.0mm axial height of 4-pawl slipping clutch ring (8.0mm active pawl width)
+ANCHOR_HUB_LEN = 9.0           # 9.0mm wide stationary anchor hub around 9506T4 collar
+COUPLER_THICK = 5.4            # 5.4mm thick floating series coupler web (8.25mm ID journal on 8mm shaft)
 
 # --- Option A: Coarse Continuous Thread + Deep Interleaving Cones (48-76mm ID, 35-71mm Width) ---
 DRUM_OUTER_DIA = 46.0          # 46mm root cylinder clears even small 48-50mm spool bores

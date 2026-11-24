@@ -34,8 +34,9 @@ def main() -> None:
 
     # 4. Verify each component STEP has 0 topology errors and positive volume
     for name in (
-        "base_cradle", "spool_arm_left", "spool_arm_right", "axle_shaft",
-        "shaft_collar", "mcmaster_spring", "torsion_spring", "rewinder_drum",
+        "base_cradle", "spool_arm_left", "spool_arm_right", "axle_keeper_cap",
+        "axle_shaft", "shaft_collar", "spring_anchor_hub", "series_coupler",
+        "mcmaster_spring", "torsion_spring", "rewinder_drum",
         "spool_nut", "bearing_608",
     ):
         part_step = ROOT / "STEP" / f"{name}.step"

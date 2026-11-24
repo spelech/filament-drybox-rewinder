@@ -64,9 +64,9 @@ def make_spool_arm_left() -> bd.Part:
                     bd.RegularPolygon(radius=3.18, side_count=6, major_radius=True)
             bd.extrude(amount=3.5, mode=bd.Mode.SUBTRACT)
 
-        # 4. Top Axle Cradle Boss (Y = -42.25 to -36.5 mm, Z = 107.0 to 131.0 mm)
-        with bd.Locations((0.0, -39.375, 119.0)):
-            bd.Box(24.0, 5.75, 24.0)
+        # 4. Top Axle Cradle Boss (Y = -42.25 to -36.5 mm, Z = 106.0 to 131.0 mm, 26.0mm wide -> 8.85mm side walls)
+        with bd.Locations((0.0, -39.375, 118.5)):
+            bd.Box(26.0, 5.75, 25.0)
 
         # 5. Blind 8.3mm Drop-In Axle U-Slot at Z = 122.0 mm (cuts Y = -40.5 to -36.0 mm, leaving 1.75mm solid outer wall)
         pin_slot_w = p.AXLE_PIN_DIA + 0.30  # 8.30 mm

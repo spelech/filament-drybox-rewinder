@@ -1,40 +1,60 @@
-"""Off-The-Shelf McMaster-Carr 9271K912 / 9271K635 360-Deg Helical Torsion Spring (True 3D Helical Wire Sweep)."""
+"""Off-The-Shelf McMaster-Carr 9271K635 360-Deg Left-Hand Helical Torsion Spring (Exact Catalog Geometry)."""
 
 from __future__ import annotations
 from cadgen import build123d as bd
 from cadgen import step, stl
+from lib import params as p
 
 
 def make_mcmaster_spring() -> bd.Part:
-    # True 3D helical wire model of McMaster-Carr 9271K912 / 9271K635 360-Deg Helical Torsion Spring:
-    # - Wire diameter: 1.14 mm (0.045" ASTM A228 Music Wire, r_wire = 0.57 mm)
-    # - Mean coil radius: 5.60 mm -> 10.06 mm ID (clears 8.0mm steel dowel shaft), 12.34 mm OD
-    # - 7.5 active coils over 10.5 mm axial length (Z = -5.25 to +5.25 mm)
-    # - Tangential Leg #1 at Z = -5.25 mm: anchors into the Collar Anchor Hub (X = +5.6 mm, Y = -10.5 to 0.0 mm)
-    # - Tangential Leg #2 at Z = +5.25 mm: drives the Outer 4-Pawl Slipping Clutch Ring lug (X = +5.6 mm, Y = 0.0 to +15.0 mm)
-    r_wire = 0.57
+    # Exact dimensional match to McMaster-Carr 9271K635 (360-Deg Left-Hand Wound Torsion Spring):
+    # - Wire diameter: 0.040" = 1.016 mm (r_wire = 0.508 mm)
+    # - OD: 0.508" = 12.90 mm -> mean coil radius = 5.944 mm, free ID = 10.87 mm (clears 8.0mm shaft at all angles >= 8.71mm ID)
+    # - 10.5 coils, pitch = 1.13 mm -> 11.86 mm coil body (Z = -5.93 to +5.93 mm; 0.470" = 11.94 mm max @ 360 deg)
+    # - Left-hand wound:
+    #   - Leg #1 (stationary anchor end) at Z = -5.93 mm, Y = -5.944 mm, pointing along +X (trimmed to 15.5 mm)
+    #   - Leg #2 (winding end, 10.5 turns later) at Z = +5.93 mm, Y = +5.944 mm, pointing along +X (trimmed to 15.5 mm)
+    #   - Both legs start parallel (0 deg) in the free state; rotating Leg #2 CW around +Z (-Z rotation) winds tighter!
+    r_wire = p.TORSION_WIRE_DIA / 2.0
+    r_mean = (p.TORSION_SPRING_OD - p.TORSION_WIRE_DIA) / 2.0  # 5.944 mm
+    n_turns = p.TORSION_COIL_COUNT                             # 10.5
+    coil_h = 11.86                                             # mm (free/working envelope within 12.5mm bay)
+    pitch = coil_h / n_turns                                   # 1.13 mm
+    leg_len = p.TORSION_LEG_TRIM_LEN                           # 15.5 mm
+
     with bd.BuildPart() as bp:
+        # 1. Left-hand 10.5-turn helical coil (starts at X=0, Y=-r_mean, Z=-coil_h/2; ends at X=0, Y=+r_mean, Z=+coil_h/2)
         with bd.BuildLine() as bl:
-            helix = bd.Helix(pitch=1.50, height=10.5, radius=5.6, center=(0.0, 0.0, -5.25))
+            helix = bd.Helix(
+                pitch=pitch,
+                height=coil_h,
+                radius=r_mean,
+                center=(0.0, 0.0, -coil_h / 2.0),
+                direction=(0.0, 0.0, 1.0),
+                lefthand=True,
+            )
         with bd.BuildSketch(bd.Plane(origin=helix @ 0, z_dir=helix % 0)):
             bd.Circle(r_wire)
         bd.sweep(path=bl.wires()[0])
 
-        # Tangential Leg #1 at start of helix (X = +5.6, Y = 0.0, Z = -5.25) extending to Y = -10.5 mm
-        with bd.Locations((5.6, 0.0, -5.25)):
-            bd.Sphere(r_wire)
-        with bd.Locations(bd.Pos(5.6, -5.25, -5.25) * bd.Rot(90.0, 0.0, 0.0)):
-            bd.Cylinder(radius=r_wire, height=10.5)
+        # Default Helix starts at (+r_mean, 0, -coil_h/2); rotating -90 deg around Z places start at (0, -r_mean)
+        # and after 10.5 turns places end at (0, +r_mean), with both tangential legs pointing along +X!
+        bp.part = bd.Rot(0.0, 0.0, -90.0) * bp.part
 
-        # Tangential Leg #2 at end of helix (X = -5.6, Y = 0.0, Z = +5.25 after 7.5 turns, or X = +5.6 after 7.0 turns)
-        # Wait: 10.5 / 1.50 = 7.0 turns -> ends at (X = +5.6, Y = 0.0, Z = +5.25)!
-        with bd.Locations((5.6, 0.0, 5.25)):
+        # 2. Leg #1 at Z = -coil_h/2, Y = -r_mean, extending along +X from 0 to +leg_len
+        with bd.Locations((0.0, -r_mean, -coil_h / 2.0)):
             bd.Sphere(r_wire)
-        with bd.Locations(bd.Pos(5.6, 7.5, 5.25) * bd.Rot(90.0, 0.0, 0.0)):
-            bd.Cylinder(radius=r_wire, height=15.0)
+        with bd.Locations(bd.Pos(leg_len / 2.0, -r_mean, -coil_h / 2.0) * bd.Rot(0.0, 90.0, 0.0)):
+            bd.Cylinder(radius=r_wire, height=leg_len)
+
+        # 3. Leg #2 at Z = +coil_h/2, Y = +r_mean (10.5 turns), extending along +X from 0 to +leg_len
+        with bd.Locations((0.0, r_mean, coil_h / 2.0)):
+            bd.Sphere(r_wire)
+        with bd.Locations(bd.Pos(leg_len / 2.0, r_mean, coil_h / 2.0) * bd.Rot(0.0, 90.0, 0.0)):
+            bd.Cylinder(radius=r_wire, height=leg_len)
 
     part = bp.part
-    part.label = "mcmaster_9271K912_spring"
+    part.label = "mcmaster_9271K635_spring"
     part.color = bd.Color(0.75, 0.78, 0.82)
     return part
 

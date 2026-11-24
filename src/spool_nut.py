@@ -47,16 +47,21 @@ def make_spool_nut() -> bd.Part:
         bd.Cylinder(radius=bore_clear_r, height=height + 2.0, mode=bd.Mode.SUBTRACT)
 
         # 4. Subtract internal helical thread groove (Tr46x6, right-hand matching rewinder_drum at z_drum = +13.0mm!)
-        helix = bd.Helix(
-            pitch=p.THREAD_PITCH,
-            height=height + 14.0,
-            radius=barrel_r + 0.25,
-            center=(0.0, 0.0, -17.5),
-        )
-        with bd.BuildSketch(bd.Plane.XZ) as th_sk:
-            with bd.Locations((barrel_r + 0.25, -17.5)):
-                bd.RegularPolygon(radius=1.95, side_count=4)
-        bd.sweep(th_sk.sketch, path=helix, is_frenet=True, mode=bd.Mode.SUBTRACT)
+        #    Subtracted 1 turn at a time so OCCT cleanly cuts every turn without multi-turn spline boolean failure.
+        for k in range(6):
+            z0 = -17.5 + k * p.THREAD_PITCH
+            helix = bd.Helix(
+                pitch=p.THREAD_PITCH,
+                height=p.THREAD_PITCH + 0.05,
+                radius=barrel_r + 0.25,
+                center=(0.0, 0.0, z0),
+            )
+            with bd.BuildPart() as th_bp:
+                with bd.BuildSketch(bd.Plane.XZ) as th_sk:
+                    with bd.Locations((barrel_r + 0.25, z0)):
+                        bd.RegularPolygon(radius=1.95, side_count=4)
+                bd.sweep(th_sk.sketch, path=helix, is_frenet=True)
+            bp.part = bp.part - th_bp.part
 
         # 5. Cut 6 analytic polar sector windows (centered at 0, 60, 120, 180, 240, 300 deg, 34 deg wide)
         #    ALL THE WAY THROUGH the lower 15.0mm conical skirt (z = -11.0 to +4.0, from r = 18.0 to 46.0mm),

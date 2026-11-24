@@ -1,4 +1,4 @@
-"""Flat-Printable Right (+Y) A-Frame Spool Arm with Top-Loading Vertical M3 Hex-Nut Pockets & Keyed Collar Pocket (v5.1)."""
+"""Flat-Printable Right (+Y) A-Frame Spool Arm with Tool-Less Snap-Clip Detents & Keyed Collar Pocket (v6)."""
 
 from __future__ import annotations
 from cadgen import build123d as bd
@@ -7,21 +7,44 @@ from lib import params as p
 
 
 def make_spool_arm_right() -> bd.Part:
-    # Matches the exact M3 fastening geometry of original Full_Design_v2.3mf Obj 4:
     # - Flat outer face at Y = +42.25 mm (prints 100% flat on the print bed with zero supports).
     # - 4.0mm thick structural A-frame struts (Y = +38.25 to +42.25 mm, Z = 7.0 to 131.0 mm).
     # - 8.0mm thick x 7.0mm tall bottom crossbar foot (Y = +34.25 to +42.25 mm, X = -30.0 to +30.0 mm, Z = 7.0 to 14.0 mm)
-    #   sitting on the Z = 7.0 mm shelf of base_cradle.
-    # - Truss windows start right at the top of the 7.0mm tall foot bar (Z = 14.0 mm, X = +-6.0 to +-25.0 mm),
-    #   so the 2x VERTICAL M3 Hex-Nut Counterbores (Z = 11.0 to 14.0 mm, 5.5mm across flats) open directly
-    #   upward into the bottom of the truss windows at (X = +-20.0 mm, Y = +38.25 mm), coaxially aligned with
-    #   the 2x VERTICAL d=3.4mm M3 screw holes (Z = 7.0 to 11.0 mm) and the base_cradle holes (Z = 0 to 7.0 mm)!
+    #   sitting on the Z = 7.0 mm shelf of base_cradle with 2x M3 hex-nut counterbores.
+    # - Top boss (Y = +31.0 to +42.25 mm, Z = 104.0 to 131.5 mm, 36.0mm wide) has a keyed 9506T4 collar pocket
+    #   and symmetric +-X snap-clip detent grooves (Z = 111.0 to 115.5 mm) for the tool-less snap-on axle keeper clip.
     y_outer = 42.25
     web_thick = 4.0      # Y = +38.25 to +42.25 mm
     foot_thick = 8.0     # Y = +34.25 to +42.25 mm (centered at Y = +38.25 mm!)
     z_bot = 7.0          # Sits on Z = 7.0 mm shelf of base_cradle
     z_foot_top = 14.0    # 7.0 mm tall bottom crossbar
     z_top = p.TOWER_TOP_Z  # 131.0 mm
+
+    # 4. Top Trunnion Collar Saddle Boss (Y = +31.0 to +42.25 mm, Z = 104.0 to 131.5 mm, 36.0mm wide)
+    #    Built in an independent BuildPart BEFORE the main BuildPart so nested builder context never duplicates it at Y=0.
+    with bd.BuildPart() as boss_bp:
+        with bd.BuildSketch(bd.Plane.XZ):
+            pts = [
+                (-18.0, 104.0),
+                (18.0, 104.0),
+                (18.0, 111.0),
+                (17.0, 112.0),
+                (17.0, 114.5),
+                (18.0, 115.5),
+                (18.0, 130.0),
+                (16.5, 131.5),
+                (-16.5, 131.5),
+                (-18.0, 130.0),
+                (-18.0, 115.5),
+                (-17.0, 114.5),
+                (-17.0, 112.0),
+                (-18.0, 111.0),
+                (-18.0, 104.0),
+            ]
+            bd.Polygon(pts, align=None)
+        bd.extrude(amount=11.25)
+    boss_bb = boss_bp.part.bounding_box()
+    top_boss = bd.Pos(0.0, 42.25 - boss_bb.max.Y, 0.0) * boss_bp.part
 
     with bd.BuildPart() as bp:
         # 1. 4.0mm thick main A-frame web (Y = +38.25 to +42.25 mm)
@@ -63,36 +86,36 @@ def make_spool_arm_right() -> bd.Part:
                     bd.RegularPolygon(radius=3.18, side_count=6, major_radius=True)
             bd.extrude(amount=3.5, mode=bd.Mode.SUBTRACT)
 
-        # 4. Top Trunnion Collar Saddle Boss (Y = +31.7 to +42.25 mm, Z = 107.0 to 131.0 mm)
-        with bd.Locations((0.0, 36.975, 119.0)):
-            bd.Box(24.0, 10.55, 24.0)
+        # 4. Add Top Trunnion Collar Saddle Boss (Y = +31.0 to +42.25 mm)
+        bd.add(top_boss)
 
-        # 5a. Blind 8.3mm Drop-In Axle U-Slot (Y = +31.5 to +40.5 mm, leaving 1.75mm solid outer wall at Y = +42.25mm)
+        # 5a. Blind 8.3mm Drop-In Axle U-Slot (Y = +30.8 to +40.5 mm, leaving 1.75mm solid outer wall at Y = +42.25mm)
         pin_slot_w = p.AXLE_PIN_DIA + 0.30  # 8.30 mm
-        with bd.Locations((0.0, 36.0, p.AXLE_HEIGHT_Z)):
+        with bd.Locations((0.0, 35.65, p.AXLE_HEIGHT_Z)):
             bd.Cylinder(
-                radius=pin_slot_w / 2.0, height=9.0,
+                radius=pin_slot_w / 2.0, height=9.7,
                 rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT,
             )
-        with bd.Locations((0.0, 36.0, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.0)):
-            bd.Box(pin_slot_w, 9.0, z_top - p.AXLE_HEIGHT_Z + 4.0, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0.0, 35.65, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.25)):
+            bd.Box(pin_slot_w, 9.7, z_top - p.AXLE_HEIGHT_Z + 4.5, mode=bd.Mode.SUBTRACT)
 
-        # 5b. Keyed 16.4mm Trunnion Pocket + Bottom 4.6mm Set-Screw Anti-Rotation Notch (Y = +31.5 to +40.2 mm)
-        collar_slot_w = p.COLLAR_6057N16_OD + 0.40  # 16.40 mm
-        with bd.Locations((0.0, 35.85, p.AXLE_HEIGHT_Z)):
+        # 5b. Keyed 18.4mm 9506T4 Collar Pocket (Y = +31.0 to +40.5 mm) + Horizontal M3 Clamping Screw Notch (Z = 115.5 mm)
+        collar_slot_w = p.COLLAR_9506T4_OD + 0.40  # 18.40 mm
+        with bd.Locations((0.0, 35.75, p.AXLE_HEIGHT_Z)):
             bd.Cylinder(
-                radius=collar_slot_w / 2.0, height=8.7,
+                radius=collar_slot_w / 2.0, height=9.6,
                 rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT,
             )
-        with bd.Locations((0.0, 35.85, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.0)):
-            bd.Box(collar_slot_w, 8.7, z_top - p.AXLE_HEIGHT_Z + 4.0, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((0.0, 35.85, p.AXLE_HEIGHT_Z - 8.2)):
-            bd.Box(4.6, 8.7, 4.8, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0.0, 35.75, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.25)):
+            bd.Box(collar_slot_w, 9.6, z_top - p.AXLE_HEIGHT_Z + 4.5, mode=bd.Mode.SUBTRACT)
+        # Tangential M3 screw pocket at Z = 122.0 - 6.5 = 115.5 mm (22.6 mm wide captures Ø5.5mm head + tip; 6.4 mm tall)
+        with bd.Locations((0.0, 35.75, p.AXLE_HEIGHT_Z - p.COLLAR_SCREW_OFFSET)):
+            bd.Box(22.6, 9.6, 6.4, mode=bd.Mode.SUBTRACT)
 
-        # 5c. 5.2mm M5 access port through the +Y outer wall (Z = 122.0mm) aligned with the M5x0.8 tapped end of 97355A439
+        # 5c. 3.4mm inspection / push-out port through +Y outer wall (Z = 122.0mm) sized for any M3 screw or 2.5mm Allen key
         with bd.Locations((0.0, 41.0, p.AXLE_HEIGHT_Z)):
             bd.Cylinder(
-                radius=2.6, height=4.0,
+                radius=1.7, height=4.0,
                 rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT,
             )
 

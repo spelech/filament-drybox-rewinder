@@ -1,4 +1,4 @@
-"""Option A Universal Spool Rewinder Drum (v3: Analytic Polar Sector Cones + 12-Tooth Ratchet Clutch Bore)."""
+"""Option A Universal Spool Rewinder Drum (v6: 44.5mm Clutch Chamber + 12 Smooth Detent Pockets)."""
 
 from __future__ import annotations
 import math
@@ -13,14 +13,13 @@ def make_rewinder_drum() -> bd.Part:
     # - Full-length coarse helical thread (pitch = 6.0mm, major OD = 49.3mm) from z = -22.5 to +28.5
     # - Deep 22mm self-centering cone at bottom (z = -32.0 to -10.0), tapering INWARD from 78mm OD (at z=-32)
     #   down to 46mm OD (at z=-10), divided into 6 conical fingers (at 0, 60, 120, 180, 240, 300 deg)
-    #   with 6 analytic polar sector windows (at 30, 90, 150, 210, 270, 330 deg, r_in = 25.0mm)
-    #   so the 6 inward-pointing fingers of spool_nut intermesh cleanly!
     # - Dual 608 bearing pockets at both ends (22.2mm ID x 7.5mm deep)
-    # - Internal 41.0mm clutch chamber (z = -20.0 to +20.0, 40mm long) with 12 deep ratchet detent scallops.
+    # - Internal 44.5mm clutch & spring chamber (z = -22.25 to +22.25, 41.0mm ID) with 12 detent pockets at i*30 deg.
     half_h = p.SPRING_HUB_LEN / 2.0  # 32.0 mm
     barrel_r = p.DRUM_OUTER_DIA / 2.0  # 23.0 mm (46.0mm OD)
     bearing_bore_r = (p.BEARING_OD + p.BEARING_FIT_CLEARANCE) / 2.0  # 11.1 mm
     clutch_r = p.DRUM_INNER_DIA / 2.0  # 20.5 mm (41.0mm ID)
+    chamber_len = p.DRUM_CHAMBER_LEN   # 44.5 mm
 
     with bd.BuildPart() as bp:
         # 1. Main cylindrical body (46.0mm OD, 64.0mm long)
@@ -44,7 +43,6 @@ def make_rewinder_drum() -> bd.Part:
             )
 
         # Subtract 6 analytic polar sector windows (centered at 30, 90, 150, 210, 270, 330 deg, 34 deg wide)
-        # using exact flat radial planes (Polygon) minus an inner cylinder (Circle) for 100% analytic Booleans!
         r_far = 46.0
         half_rad = math.radians(17.0)
         pt1 = (r_far * math.cos(-half_rad), r_far * math.sin(-half_rad))
@@ -57,7 +55,6 @@ def make_rewinder_drum() -> bd.Part:
         bd.extrude(amount=p.CONE_HEIGHT, mode=bd.Mode.SUBTRACT)
 
         # 4. Continuous Coarse Helical Thread (Tr46x6, z = -22.5 to +28.5 -> 51.0mm threaded span)
-        #    Note: -22.5 + 6*k aligns with -14.5 in spool_nut local coords when nut is at z_drum = +13.0!
         helix = bd.Helix(pitch=p.THREAD_PITCH, height=51.0, radius=barrel_r, center=(0.0, 0.0, -22.5))
         with bd.BuildSketch(bd.Plane.XZ) as th_sk:
             with bd.Locations((barrel_r, -22.5)):
@@ -72,16 +69,18 @@ def make_rewinder_drum() -> bd.Part:
         # 5. Through clearance bore for axle & bearing inner race (15.0mm diameter)
         bd.Cylinder(radius=7.5, height=p.SPRING_HUB_LEN + 4.0, mode=bd.Mode.SUBTRACT)
 
-        # 6. Internal clutch chamber (41.0mm ID, z from -20.0 to +20.0 -> 40.0mm long)
-        bd.Cylinder(radius=clutch_r, height=40.0, mode=bd.Mode.SUBTRACT)
+        # 6. Internal clutch & series spring chamber (41.0mm ID, z from -22.25 to +22.25 -> 44.5mm long)
+        bd.Cylinder(radius=clutch_r, height=chamber_len, mode=bd.Mode.SUBTRACT)
 
-        # 12 deep clutch ratchet detent scallops inside the 41.0mm chamber wall
+        # 12 sloped clutch detent pockets inside the 41.0mm chamber wall (at i * 30.0 deg)
+        #    Pocket bottom reaches r = 21.30 mm -> clears clutch_ring r_tip = 21.00 mm at rest (0.30 mm clearance),
+        #    and requires delta = 0.55 mm radial pawl deflection to climb the 20.50 mm land between pockets!
         for i in range(12):
             ang = math.radians(i * 30.0)
-            cx = (clutch_r + 0.15) * math.cos(ang)
-            cy = (clutch_r + 0.15) * math.sin(ang)
+            cx = (clutch_r - 0.65) * math.cos(ang)
+            cy = (clutch_r - 0.65) * math.sin(ang)
             with bd.Locations((cx, cy, 0.0)):
-                bd.Cylinder(radius=1.35, height=40.0, mode=bd.Mode.SUBTRACT)
+                bd.Cylinder(radius=1.45, height=chamber_len, mode=bd.Mode.SUBTRACT)
 
         # 7. Dual 608 Bearing Pockets at z = -32.0..-24.5 and z = +24.5..+32.0 (22.2mm diameter, 7.5mm deep)
         for z_sign in (-1, 1):
