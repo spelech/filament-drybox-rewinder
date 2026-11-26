@@ -1,0 +1,446 @@
+{
+  "springs": {
+    "v8 PETG 4-Stage In-Drum (OD 41.6mm, t=1.65mm, b=6.2mm)": {
+      "1.5t": {
+        "fresh": {
+          "spool_turns": 1.5,
+          "spring_turns_total": 1.5,
+          "turns_per_stage": 0.375,
+          "max_strain_pct": 0.8488541717436808,
+          "yield_utilization_pct": 37.230446129108806,
+          "stress_mpa": 17.8259376066173,
+          "torque_spring_nmm": 50.14881897181611,
+          "torque_spool_nmm": 50.14881897181611,
+          "torque_spool_inlbf": 0.44385456248819405,
+          "coil_bind_margin_turns": 0.30633999545209134
+        },
+        "creep_30d": {
+          "spool_turns": 1.5,
+          "spring_turns_total": 1.5,
+          "turns_per_stage": 0.375,
+          "max_strain_pct": 0.8488541717436808,
+          "yield_utilization_pct": 37.230446129108806,
+          "stress_mpa": 17.8259376066173,
+          "torque_spring_nmm": 36.1071496597076,
+          "torque_spool_nmm": 36.1071496597076,
+          "torque_spool_inlbf": 0.31957528499149973,
+          "coil_bind_margin_turns": 0.30633999545209134
+        }
+      },
+      "2.0t": {
+        "fresh": {
+          "spool_turns": 2.0,
+          "spring_turns_total": 2.0,
+          "turns_per_stage": 0.5,
+          "max_strain_pct": 1.1318055623249077,
+          "yield_utilization_pct": 49.640594838811744,
+          "stress_mpa": 23.767916808823063,
+          "torque_spring_nmm": 66.86509196242149,
+          "torque_spool_nmm": 66.86509196242149,
+          "torque_spool_inlbf": 0.5918060833175921,
+          "coil_bind_margin_turns": 0.18133999545209134
+        },
+        "creep_30d": {
+          "spool_turns": 2.0,
+          "spring_turns_total": 2.0,
+          "turns_per_stage": 0.5,
+          "max_strain_pct": 1.1318055623249077,
+          "yield_utilization_pct": 49.640594838811744,
+          "stress_mpa": 23.767916808823063,
+          "torque_spring_nmm": 48.14286621294347,
+          "torque_spool_nmm": 48.14286621294347,
+          "torque_spool_inlbf": 0.4261003799886663,
+          "coil_bind_margin_turns": 0.18133999545209134
+        }
+      },
+      "2.5t": {
+        "fresh": {
+          "spool_turns": 2.5,
+          "spring_turns_total": 2.5,
+          "turns_per_stage": 0.625,
+          "max_strain_pct": 1.4147569529061346,
+          "yield_utilization_pct": 62.050743548514674,
+          "stress_mpa": 29.709896011028825,
+          "torque_spring_nmm": 83.58136495302685,
+          "torque_spool_nmm": 83.58136495302685,
+          "torque_spool_inlbf": 0.7397576041469901,
+          "coil_bind_margin_turns": 0.05633999545209134
+        },
+        "creep_30d": {
+          "spool_turns": 2.5,
+          "spring_turns_total": 2.5,
+          "turns_per_stage": 0.625,
+          "max_strain_pct": 1.4147569529061346,
+          "yield_utilization_pct": 62.050743548514674,
+          "stress_mpa": 29.709896011028825,
+          "torque_spring_nmm": 60.17858276617933,
+          "torque_spool_nmm": 60.17858276617933,
+          "torque_spool_inlbf": 0.5326254749858329,
+          "coil_bind_margin_turns": 0.05633999545209134
+        }
+      },
+      "3.0t": {
+        "fresh": {
+          "spool_turns": 3.0,
+          "spring_turns_total": 3.0,
+          "turns_per_stage": 0.75,
+          "max_strain_pct": 1.6977083434873617,
+          "yield_utilization_pct": 74.46089225821761,
+          "stress_mpa": 35.6518752132346,
+          "torque_spring_nmm": 100.29763794363222,
+          "torque_spool_nmm": 100.29763794363222,
+          "torque_spool_inlbf": 0.8877091249763881,
+          "coil_bind_margin_turns": -0.06866000454790866
+        },
+        "creep_30d": {
+          "spool_turns": 3.0,
+          "spring_turns_total": 3.0,
+          "turns_per_stage": 0.75,
+          "max_strain_pct": 1.6977083434873617,
+          "yield_utilization_pct": 74.46089225821761,
+          "stress_mpa": 35.6518752132346,
+          "torque_spring_nmm": 72.2142993194152,
+          "torque_spool_nmm": 72.2142993194152,
+          "torque_spool_inlbf": 0.6391505699829995,
+          "coil_bind_margin_turns": -0.06866000454790866
+        }
+      },
+      "3.5t": {
+        "fresh": {
+          "spool_turns": 3.5,
+          "spring_turns_total": 3.5,
+          "turns_per_stage": 0.875,
+          "max_strain_pct": 1.9806597340685885,
+          "yield_utilization_pct": 86.87104096792055,
+          "stress_mpa": 41.593854415440354,
+          "torque_spring_nmm": 117.0139109342376,
+          "torque_spool_nmm": 117.0139109342376,
+          "torque_spool_inlbf": 1.0356606458057862,
+          "coil_bind_margin_turns": -0.19366000454790866
+        },
+        "creep_30d": {
+          "spool_turns": 3.5,
+          "spring_turns_total": 3.5,
+          "turns_per_stage": 0.875,
+          "max_strain_pct": 1.9806597340685885,
+          "yield_utilization_pct": 86.87104096792055,
+          "stress_mpa": 41.593854415440354,
+          "torque_spring_nmm": 84.25001587265108,
+          "torque_spool_nmm": 84.25001587265108,
+          "torque_spool_inlbf": 0.7456756649801661,
+          "coil_bind_margin_turns": -0.19366000454790866
+        }
+      }
+    },
+    "v8.0 PETG 4-Stage Pareto-Opt (OD 40.1mm, N=2.25, t=1.70mm, b=6.6mm)": {
+      "1.5t": {
+        "fresh": {
+          "spool_turns": 1.5,
+          "spring_turns_total": 1.5,
+          "turns_per_stage": 0.375,
+          "max_strain_pct": 1.0691783040358205,
+          "yield_utilization_pct": 46.89378526472897,
+          "stress_mpa": 22.45274438475223,
+          "torque_spring_nmm": 71.37727439912733,
+          "torque_spool_nmm": 71.37727439912733,
+          "torque_spool_inlbf": 0.6317422732892153,
+          "coil_bind_margin_turns": 0.3129878627523546
+        },
+        "creep_30d": {
+          "spool_turns": 1.5,
+          "spring_turns_total": 1.5,
+          "turns_per_stage": 0.375,
+          "max_strain_pct": 1.0691783040358205,
+          "yield_utilization_pct": 46.89378526472897,
+          "stress_mpa": 22.45274438475223,
+          "torque_spring_nmm": 51.391637567371674,
+          "torque_spool_nmm": 51.391637567371674,
+          "torque_spool_inlbf": 0.45485443676823495,
+          "coil_bind_margin_turns": 0.3129878627523546
+        }
+      },
+      "2.0t": {
+        "fresh": {
+          "spool_turns": 2.0,
+          "spring_turns_total": 2.0,
+          "turns_per_stage": 0.5,
+          "max_strain_pct": 1.4255710720477608,
+          "yield_utilization_pct": 62.52504701963863,
+          "stress_mpa": 29.936992513002977,
+          "torque_spring_nmm": 95.16969919883644,
+          "torque_spool_nmm": 95.16969919883644,
+          "torque_spool_inlbf": 0.842323031052287,
+          "coil_bind_margin_turns": 0.18798786275235457
+        },
+        "creep_30d": {
+          "spool_turns": 2.0,
+          "spring_turns_total": 2.0,
+          "turns_per_stage": 0.5,
+          "max_strain_pct": 1.4255710720477608,
+          "yield_utilization_pct": 62.52504701963863,
+          "stress_mpa": 29.936992513002977,
+          "torque_spring_nmm": 68.52218342316223,
+          "torque_spool_nmm": 68.52218342316223,
+          "torque_spool_inlbf": 0.6064725823576466,
+          "coil_bind_margin_turns": 0.18798786275235457
+        }
+      },
+      "2.5t": {
+        "fresh": {
+          "spool_turns": 2.5,
+          "spring_turns_total": 2.5,
+          "turns_per_stage": 0.625,
+          "max_strain_pct": 1.7819638400597009,
+          "yield_utilization_pct": 78.15630877454828,
+          "stress_mpa": 37.42124064125372,
+          "torque_spring_nmm": 118.96212399854556,
+          "torque_spool_nmm": 118.96212399854556,
+          "torque_spool_inlbf": 1.052903788815359,
+          "coil_bind_margin_turns": 0.06298786275235457
+        },
+        "creep_30d": {
+          "spool_turns": 2.5,
+          "spring_turns_total": 2.5,
+          "turns_per_stage": 0.625,
+          "max_strain_pct": 1.7819638400597009,
+          "yield_utilization_pct": 78.15630877454828,
+          "stress_mpa": 37.42124064125372,
+          "torque_spring_nmm": 85.6527292789528,
+          "torque_spool_nmm": 85.6527292789528,
+          "torque_spool_inlbf": 0.7580907279470583,
+          "coil_bind_margin_turns": 0.06298786275235457
+        }
+      },
+      "3.0t": {
+        "fresh": {
+          "spool_turns": 3.0,
+          "spring_turns_total": 3.0,
+          "turns_per_stage": 0.75,
+          "max_strain_pct": 2.138356608071641,
+          "yield_utilization_pct": 93.78757052945794,
+          "stress_mpa": 44.90548876950446,
+          "torque_spring_nmm": 142.75454879825466,
+          "torque_spool_nmm": 142.75454879825466,
+          "torque_spool_inlbf": 1.2634845465784306,
+          "coil_bind_margin_turns": -0.06201213724764543
+        },
+        "creep_30d": {
+          "spool_turns": 3.0,
+          "spring_turns_total": 3.0,
+          "turns_per_stage": 0.75,
+          "max_strain_pct": 2.138356608071641,
+          "yield_utilization_pct": 93.78757052945794,
+          "stress_mpa": 44.90548876950446,
+          "torque_spring_nmm": 102.78327513474335,
+          "torque_spool_nmm": 102.78327513474335,
+          "torque_spool_inlbf": 0.9097088735364699,
+          "coil_bind_margin_turns": -0.06201213724764543
+        }
+      },
+      "3.5t": {
+        "fresh": {
+          "spool_turns": 3.5,
+          "spring_turns_total": 3.5,
+          "turns_per_stage": 0.875,
+          "max_strain_pct": 2.4947493760835813,
+          "yield_utilization_pct": 109.4188322843676,
+          "stress_mpa": 52.389736897755206,
+          "torque_spring_nmm": 166.54697359796378,
+          "torque_spool_nmm": 166.54697359796378,
+          "torque_spool_inlbf": 1.4740653043415024,
+          "coil_bind_margin_turns": -0.18701213724764543
+        },
+        "creep_30d": {
+          "spool_turns": 3.5,
+          "spring_turns_total": 3.5,
+          "turns_per_stage": 0.875,
+          "max_strain_pct": 2.4947493760835813,
+          "yield_utilization_pct": 109.4188322843676,
+          "stress_mpa": 52.389736897755206,
+          "torque_spring_nmm": 119.91382099053392,
+          "torque_spool_nmm": 119.91382099053392,
+          "torque_spool_inlbf": 1.0613270191258817,
+          "coil_bind_margin_turns": -0.18701213724764543
+        }
+      }
+    },
+    "McMaster 9271K635 x2 Series (ASTM A228 Steel)": {
+      "1.5t": {
+        "fresh": {
+          "spool_turns": 1.5,
+          "spring_turns_total": 1.5,
+          "turns_per_stage": 0.75,
+          "max_strain_pct": 0.6522610605135115,
+          "yield_utilization_pct": 75.0,
+          "stress_mpa": 1350.180395262969,
+          "torque_spring_nmm": 130.1530628906287,
+          "torque_spool_nmm": 130.1530628906287,
+          "torque_spool_inlbf": 1.1519519695625313,
+          "coil_bind_margin_turns": 0.25
+        },
+        "creep_30d": {
+          "spool_turns": 1.5,
+          "spring_turns_total": 1.5,
+          "turns_per_stage": 0.75,
+          "max_strain_pct": 0.6522610605135115,
+          "yield_utilization_pct": 75.0,
+          "stress_mpa": 1350.180395262969,
+          "torque_spring_nmm": 130.1530628906287,
+          "torque_spool_nmm": 130.1530628906287,
+          "torque_spool_inlbf": 1.1519519695625313,
+          "coil_bind_margin_turns": 0.25
+        }
+      },
+      "2.0t": {
+        "fresh": {
+          "spool_turns": 2.0,
+          "spring_turns_total": 2.0,
+          "turns_per_stage": 1.0,
+          "max_strain_pct": 0.8696814140180155,
+          "yield_utilization_pct": 100.0,
+          "stress_mpa": 1800.240527017292,
+          "torque_spring_nmm": 173.5374171875049,
+          "torque_spool_nmm": 173.5374171875049,
+          "torque_spool_inlbf": 1.5359359594167081,
+          "coil_bind_margin_turns": 0.0
+        },
+        "creep_30d": {
+          "spool_turns": 2.0,
+          "spring_turns_total": 2.0,
+          "turns_per_stage": 1.0,
+          "max_strain_pct": 0.8696814140180155,
+          "yield_utilization_pct": 100.0,
+          "stress_mpa": 1800.240527017292,
+          "torque_spring_nmm": 173.5374171875049,
+          "torque_spool_nmm": 173.5374171875049,
+          "torque_spool_inlbf": 1.5359359594167081,
+          "coil_bind_margin_turns": 0.0
+        }
+      },
+      "2.5t": {
+        "fresh": {
+          "spool_turns": 2.5,
+          "spring_turns_total": 2.5,
+          "turns_per_stage": 1.25,
+          "max_strain_pct": 1.0871017675225194,
+          "yield_utilization_pct": 125.0,
+          "stress_mpa": 2250.300658771615,
+          "torque_spring_nmm": 216.92177148438114,
+          "torque_spool_nmm": 216.92177148438114,
+          "torque_spool_inlbf": 1.9199199492708854,
+          "coil_bind_margin_turns": -0.25
+        },
+        "creep_30d": {
+          "spool_turns": 2.5,
+          "spring_turns_total": 2.5,
+          "turns_per_stage": 1.25,
+          "max_strain_pct": 1.0871017675225194,
+          "yield_utilization_pct": 125.0,
+          "stress_mpa": 2250.300658771615,
+          "torque_spring_nmm": 216.92177148438114,
+          "torque_spool_nmm": 216.92177148438114,
+          "torque_spool_inlbf": 1.9199199492708854,
+          "coil_bind_margin_turns": -0.25
+        }
+      },
+      "3.0t": {
+        "fresh": {
+          "spool_turns": 3.0,
+          "spring_turns_total": 3.0,
+          "turns_per_stage": 1.5,
+          "max_strain_pct": 1.304522121027023,
+          "yield_utilization_pct": 150.0,
+          "stress_mpa": 2700.360790525938,
+          "torque_spring_nmm": 260.3061257812574,
+          "torque_spool_nmm": 260.3061257812574,
+          "torque_spool_inlbf": 2.3039039391250626,
+          "coil_bind_margin_turns": -0.5
+        },
+        "creep_30d": {
+          "spool_turns": 3.0,
+          "spring_turns_total": 3.0,
+          "turns_per_stage": 1.5,
+          "max_strain_pct": 1.304522121027023,
+          "yield_utilization_pct": 150.0,
+          "stress_mpa": 2700.360790525938,
+          "torque_spring_nmm": 260.3061257812574,
+          "torque_spool_nmm": 260.3061257812574,
+          "torque_spool_inlbf": 2.3039039391250626,
+          "coil_bind_margin_turns": -0.5
+        }
+      },
+      "3.5t": {
+        "fresh": {
+          "spool_turns": 3.5,
+          "spring_turns_total": 3.5,
+          "turns_per_stage": 1.75,
+          "max_strain_pct": 1.5219424745315269,
+          "yield_utilization_pct": 175.0,
+          "stress_mpa": 3150.4209222802606,
+          "torque_spring_nmm": 303.6904800781336,
+          "torque_spool_nmm": 303.6904800781336,
+          "torque_spool_inlbf": 2.6878879289792392,
+          "coil_bind_margin_turns": -0.75
+        },
+        "creep_30d": {
+          "spool_turns": 3.5,
+          "spring_turns_total": 3.5,
+          "turns_per_stage": 1.75,
+          "max_strain_pct": 1.5219424745315269,
+          "yield_utilization_pct": 175.0,
+          "stress_mpa": 3150.4209222802606,
+          "torque_spring_nmm": 303.6904800781336,
+          "torque_spool_nmm": 303.6904800781336,
+          "torque_spool_inlbf": 2.6878879289792392,
+          "coil_bind_margin_turns": -0.75
+        }
+      }
+    }
+  },
+  "grip": {
+    "cone_Slick Plastic Bore (mu=0.18)_8N": {
+      "t_slip_nmm": 146.739334174837,
+      "safety_factor": 1.0869580309247187
+    },
+    "cone_Slick Plastic Bore (mu=0.18)_15N": {
+      "t_slip_nmm": 275.13625157781934,
+      "safety_factor": 2.038046307983847
+    },
+    "cone_Cardboard Bore (mu=0.25)_8N": {
+      "t_slip_nmm": 203.80463079838472,
+      "safety_factor": 1.5096639318398868
+    },
+    "cone_Cardboard Bore (mu=0.25)_15N": {
+      "t_slip_nmm": 382.1336827469713,
+      "safety_factor": 2.8306198721997875
+    },
+    "cone_Cones w/ Silicone Strip (mu=0.55)_8N": {
+      "t_slip_nmm": 448.3701877564464,
+      "safety_factor": 3.3212606500477513
+    },
+    "cone_Cones w/ Silicone Strip (mu=0.55)_15N": {
+      "t_slip_nmm": 840.694102043337,
+      "safety_factor": 6.227363718839533
+    },
+    "nutfree_Slick Plastic on TPU Fingers (mu=0.50)": {
+      "t_slip_nmm": 156.0,
+      "safety_factor": 1.1555555555555554
+    },
+    "nutfree_Cardboard on TPU Fingers (mu=0.45)": {
+      "t_slip_nmm": 140.4,
+      "safety_factor": 1.04
+    },
+    "roller_1-Roller Bare PETG (Empty Cardb)": {
+      "t_slip_nmm": 27.504855090875235,
+      "safety_factor": 0.20373966733981655
+    },
+    "roller_1-Roller Silicone O-Ring (Empty Cardb)": {
+      "t_slip_nmm": 59.59385269689634,
+      "safety_factor": 0.4414359459029359
+    },
+    "roller_2-Roller Linked Silicone (Empty Cardb)": {
+      "t_slip_nmm": 119.18770539379268,
+      "safety_factor": 0.8828718918058718
+    }
+  }
+}

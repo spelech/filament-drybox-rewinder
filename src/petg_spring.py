@@ -1,4 +1,10 @@
-"""3-Stage Flat-Printable PETG Series Spiral Spring Pack for Wildone 4L Drybox Rewinder (v7)."""
+"""Simulation-Optimized 4-Stage Flat-Printable PETG Spiral Spring Pack + Clutch Drive Disc (v8.0).
+
+Pareto-optimal parameters validated by sim/optimize_v8.py (8/8 spools PASS fresh, 30d creep, & 0.85N PTFE!):
+  - 4 stages in series: N = 2.25 free turns, t = 1.70 mm blade, b = 6.60 mm width, 3.26 mm coil air gap
+  - k_pack = 7.57 N*mm/rad (47.6 N*mm/turn); at Tc = 120 N*mm clutch slip (2.52 spool turns):
+    peak PETG strain = 1.80% (78.8% yield), positive coil-bind margin (+0.06 turns/stage).
+"""
 
 from __future__ import annotations
 import math
@@ -15,7 +21,6 @@ def _spiral_blade_pts(
     ccw: bool = True,
     steps_per_turn: int = 36,
 ) -> list[tuple[float, float]]:
-    """Return closed 2D polygon points for a constant-thickness Archimedean spiral blade."""
     n_steps = int(round(turns * steps_per_turn))
     sign = 1.0 if ccw else -1.0
     half_t = thickness / 2.0
@@ -31,37 +36,34 @@ def _spiral_blade_pts(
     return outer + list(reversed(inner))
 
 
-def _build_spiral_base(ccw: bool) -> bd.Part:
-    """Common 39.3 mm OD x 9.2 mm tall base stage (outer rim + 3-turn 1.50 mm PETG spiral + central hub)."""
-    h_stage = p.PETG_SPRING_STAGE_H      # 9.2 mm (Z = -4.60 to +4.60 mm)
-    half_h = h_stage / 2.0               # 4.60 mm
-    h_blade = p.PETG_SPRING_BLADE_H      # 7.6 mm (Z = -4.60 to +3.00 mm -> 1.60 mm recess below +Z rim!)
-    r_out = p.PETG_SPRING_OUTER_R        # 19.65 mm
-    r_rim_in = p.PETG_SPRING_RIM_IN_R    # 17.80 mm
-    r_hub_out = p.PETG_SPRING_HUB_OUT_R  # 8.80 mm
+def _build_spiral_base(h_stage: float, r_hub_out: float, r_spiral_in: float, ccw: bool) -> bd.Part:
+    half_h = h_stage / 2.0
+    h_blade = p.PETG_SPRING_BLADE_H      # 6.60 mm (recessed below +Z rim -> zero blade rub!)
+    r_out = p.PETG_SPRING_OUTER_R        # 20.05 mm (40.1 mm OD -> 0.85 mm clear inside 41.8 mm drum bore)
+    r_rim_in = p.PETG_SPRING_RIM_IN_R    # 18.45 mm
 
     pts = _spiral_blade_pts(
-        r_start=8.40,
-        r_end=18.20,
-        turns=3.0,
-        thickness=p.PETG_SPRING_BLADE_T,  # 1.50 mm (3-4 solid perimeters, 1.77 mm air gap between turns!)
+        r_start=r_spiral_in,
+        r_end=18.80,
+        turns=p.PETG_SPRING_TURNS,       # 2.25 free turns -> 3.26 mm clear air gap between coils!
+        thickness=p.PETG_SPRING_BLADE_T, # 1.70 mm (4 solid perimeters!)
         ccw=ccw,
         steps_per_turn=36,
     )
 
     with bd.BuildPart() as bp:
-        # 1. Outer rim ring (r = 17.80..19.65 mm, Z = -4.60..+4.60 mm)
+        # 1. Outer rim ring (r = 18.45..20.05 mm, full stage height)
         with bd.BuildSketch(bd.Plane.XY.offset(-half_h)):
             bd.Circle(r_out)
             bd.Circle(r_rim_in, mode=bd.Mode.SUBTRACT)
         bd.extrude(amount=h_stage)
 
-        # 2. Central hub cylinder (r = 8.80 mm, Z = -4.60..+4.60 mm)
+        # 2. Central hub cylinder (full stage height)
         with bd.BuildSketch(bd.Plane.XY.offset(-half_h)):
             bd.Circle(r_hub_out)
         bd.extrude(amount=h_stage)
 
-        # 3. 3-turn 1.50 mm thick spiral blade (Z = -4.60..+3.00 mm, prints 100% flat on bed!)
+        # 3. 2.25-turn 1.70 mm thick spiral blade (Z = -half_h to -half_h + 6.60 mm)
         with bd.BuildSketch(bd.Plane.XY.offset(-half_h)):
             with bd.BuildLine():
                 bd.Polyline(pts + [pts[0]])
@@ -72,28 +74,28 @@ def _build_spiral_base(ccw: bool) -> bd.Part:
 
 
 def make_petg_spring_stage1() -> bd.Part:
-    """Stage 1 (Anchor Stage): 5/16"-18 hex-nut anchor hub -> CCW spiral -> +Z outer rim drive tabs."""
-    half_h = p.PETG_SPRING_STAGE_H / 2.0  # 4.60 mm
-    r_rod = p.AXLE_PIN_DIA / 2.0 + 0.22   # 4.19 mm (8.38 mm rod clearance bore)
+    """Stage 1 (Anchor): 5/16"-18 hex-nut pocket -> CCW spiral -> +Z outer rim drive tabs (0/180 deg)."""
+    h_s = p.PETG_STAGE1_H                # 8.0 mm (Z = -4.00..+4.00 mm)
+    half_h = h_s / 2.0                   # 4.00 mm
+    r_rod = p.AXLE_PIN_DIA / 2.0 + 0.22  # 4.19 mm
     r_hex_major = p.HEX_NUT_POCKET_AF / math.sqrt(3.0)  # 7.534 mm
 
-    base = _build_spiral_base(ccw=True)
+    base = _build_spiral_base(h_stage=h_s, r_hub_out=8.60, r_spiral_in=8.20, ccw=True)
     with bd.BuildPart() as bp:
         bd.add(base)
-        # +Z Outer rim drive tabs at 0 & 180 deg (r = 17.90..19.55 mm, 4.6 mm wide, Z = +4.60..+7.20 mm)
+        # +Z outer rim drive tabs at 0 & 180 deg (Z = +4.00..+6.40 mm)
         for ang_deg in (0.0, 180.0):
             with bd.BuildSketch(bd.Plane.XY.offset(half_h)):
                 with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
-                    with bd.Locations((18.725, 0.0)):
-                        bd.Rectangle(1.65, 4.6)
-            bd.extrude(amount=2.6)
+                    with bd.Locations((19.25, 0.0)):
+                        bd.Rectangle(1.50, 4.6)
+            bd.extrude(amount=2.4)
 
-        # Through rod clearance bore + 7.4 mm deep 5/16"-18 hex nut pocket on -Z face (Z = -4.60..+2.80 mm)
-        bd.Cylinder(radius=r_rod, height=p.PETG_SPRING_STAGE_H + 4.0, mode=bd.Mode.SUBTRACT)
+        # Through rod bore + 7.1 mm deep 5/16"-18 hex nut pocket on -Z face (0-deg orientation!)
+        bd.Cylinder(radius=r_rod, height=h_s + 4.0, mode=bd.Mode.SUBTRACT)
         with bd.BuildSketch(bd.Plane.XY.offset(-half_h - 0.1)):
-            with bd.Locations(bd.Rot(0.0, 0.0, 30.0)):
-                bd.RegularPolygon(radius=r_hex_major, side_count=6, major_radius=True)
-        bd.extrude(amount=7.5, mode=bd.Mode.SUBTRACT)
+            bd.RegularPolygon(radius=r_hex_major, side_count=6, major_radius=True)
+        bd.extrude(amount=7.2, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "petg_spring_stage1"
@@ -102,30 +104,29 @@ def make_petg_spring_stage1() -> bd.Part:
 
 
 def make_petg_spring_stage2() -> bd.Part:
-    """Stage 2 (Floating Middle Stage): -Z outer rim drive slots -> CW spiral -> +Z inner hex drive boss."""
-    half_h = p.PETG_SPRING_STAGE_H / 2.0  # 4.60 mm
-    r_rod = p.AXLE_PIN_DIA / 2.0 + 0.25   # 4.22 mm (8.44 mm free-spinning journal bore)
-    r_boss_major = 11.8 / math.sqrt(3.0)  # 6.813 mm (11.8 mm AF hex drive boss)
+    """Stage 2: -Z outer slots (0/180 deg) -> CW spiral -> +Z 10.8mm AF inner hex drive boss."""
+    h_s = p.PETG_STAGE_H                 # 7.3 mm (Z = -3.65..+3.65 mm)
+    half_h = h_s / 2.0
+    r_rod = p.AXLE_PIN_DIA / 2.0 + 0.25  # 4.22 mm
+    r_boss_major = 10.8 / math.sqrt(3.0) # 6.235 mm
 
-    base = _build_spiral_base(ccw=False)
+    base = _build_spiral_base(h_stage=h_s, r_hub_out=7.60, r_spiral_in=7.30, ccw=False)
     with bd.BuildPart() as bp:
         bd.add(base)
-        # +Z Inner hex drive boss (11.8 mm AF, Z = +4.60..+7.20 mm -> plugs into Stage 3 inner socket)
+        # +Z inner hex drive boss (10.8 mm AF, Z = +3.65..+6.05 mm)
         with bd.BuildSketch(bd.Plane.XY.offset(half_h)):
-            with bd.Locations(bd.Rot(0.0, 0.0, 30.0)):
-                bd.RegularPolygon(radius=r_boss_major, side_count=6, major_radius=True)
-        bd.extrude(amount=2.6)
+            bd.RegularPolygon(radius=r_boss_major, side_count=6, major_radius=True)
+        bd.extrude(amount=2.4)
 
-        # -Z Outer rim drive slots at 0 & 180 deg (5.2 mm wide, Z = -4.60..-1.60 mm -> receives Stage 1 tabs)
+        # -Z outer rim drive slots at 0 & 180 deg (Z = -3.65..-0.85 mm)
         for ang_deg in (0.0, 180.0):
             with bd.BuildSketch(bd.Plane.XY.offset(-half_h - 0.1)):
                 with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
-                    with bd.Locations((18.725, 0.0)):
-                        bd.Rectangle(2.3, 5.2)
-            bd.extrude(amount=3.1, mode=bd.Mode.SUBTRACT)
+                    with bd.Locations((19.25, 0.0)):
+                        bd.Rectangle(2.1, 5.2)
+            bd.extrude(amount=2.9, mode=bd.Mode.SUBTRACT)
 
-        # Free-spinning central rod bore
-        bd.Cylinder(radius=r_rod, height=p.PETG_SPRING_STAGE_H + 8.0, mode=bd.Mode.SUBTRACT)
+        bd.Cylinder(radius=r_rod, height=h_s + 8.0, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "petg_spring_stage2"
@@ -134,34 +135,73 @@ def make_petg_spring_stage2() -> bd.Part:
 
 
 def make_petg_spring_stage3() -> bd.Part:
-    """Stage 3 (Clutch Drive Stage): -Z inner hex socket -> CCW spiral -> +Z outer clutch drive tabs (98/278 deg)."""
-    half_h = p.PETG_SPRING_STAGE_H / 2.0   # 4.60 mm
-    r_rod = p.AXLE_PIN_DIA / 2.0 + 0.25    # 4.22 mm (8.44 mm free-spinning journal bore)
-    r_sock_major = 12.3 / math.sqrt(3.0)   # 7.101 mm (12.3 mm AF hex socket, 0.25 mm/side clearance)
+    """Stage 3: -Z 11.3mm AF inner hex socket -> CCW spiral -> +Z outer rim drive tabs (0/180 deg)."""
+    h_s = p.PETG_STAGE_H                 # 7.3 mm
+    half_h = h_s / 2.0
+    r_rod = p.AXLE_PIN_DIA / 2.0 + 0.25
+    r_sock_major = 11.3 / math.sqrt(3.0) # 6.524 mm
 
-    base = _build_spiral_base(ccw=True)
+    base = _build_spiral_base(h_stage=h_s, r_hub_out=7.60, r_spiral_in=7.30, ccw=True)
     with bd.BuildPart() as bp:
         bd.add(base)
-        # +Z Clutch drive tabs at 98 & 278 deg (r = 17.90..19.55 mm, 4.6 mm wide, Z = +4.60..+8.60 mm)
-        for ang_deg in (98.0, 278.0):
+        for ang_deg in (0.0, 180.0):
             with bd.BuildSketch(bd.Plane.XY.offset(half_h)):
                 with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
-                    with bd.Locations((18.725, 0.0)):
-                        bd.Rectangle(1.65, 4.6)
-            bd.extrude(amount=4.0)
+                    with bd.Locations((19.25, 0.0)):
+                        bd.Rectangle(1.50, 4.6)
+            bd.extrude(amount=2.4)
 
-        # -Z Inner hex socket (12.3 mm AF, Z = -4.60..-1.60 mm -> receives Stage 2 hex boss)
         with bd.BuildSketch(bd.Plane.XY.offset(-half_h - 0.1)):
-            with bd.Locations(bd.Rot(0.0, 0.0, 30.0)):
-                bd.RegularPolygon(radius=r_sock_major, side_count=6, major_radius=True)
-        bd.extrude(amount=3.1, mode=bd.Mode.SUBTRACT)
+            bd.RegularPolygon(radius=r_sock_major, side_count=6, major_radius=True)
+        bd.extrude(amount=2.9, mode=bd.Mode.SUBTRACT)
 
-        # Free-spinning central rod bore
-        bd.Cylinder(radius=r_rod, height=p.PETG_SPRING_STAGE_H + 4.0, mode=bd.Mode.SUBTRACT)
+        bd.Cylinder(radius=r_rod, height=h_s + 4.0, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "petg_spring_stage3"
     part.color = bd.Color(0.24, 0.72, 0.52)
+    return part
+
+
+def make_petg_spring_stage4() -> bd.Part:
+    """Stage 4: -Z outer slots (0/180 deg) -> CW spiral -> +Z 10.8mm AF inner hex boss (drives clutch_drive_disc)."""
+    part = make_petg_spring_stage2()
+    part.label = "petg_spring_stage4"
+    part.color = bd.Color(0.62, 0.42, 0.84)
+    return part
+
+
+def make_clutch_drive_disc() -> bd.Part:
+    """Flat 2.2mm-thick Drive Spider coupling Stage 4's inner hex boss to clutch_ring's 98/278 deg forks."""
+    h_disc = 2.2                         # Z = -1.10..+1.10 mm
+    half_h = h_disc / 2.0
+    r_sock_major = 11.3 / math.sqrt(3.0) # 6.524 mm (matches Stage 4's 10.8 mm AF hex boss!)
+
+    with bd.BuildPart() as bp:
+        # 1. Central hub + 2 stout radial spokes + outer drive ears (prints 100% flat in ~5 minutes!)
+        with bd.BuildSketch(bd.Plane.XY.offset(-half_h)):
+            bd.Circle(8.4)
+            with bd.Locations(bd.Rot(0.0, 0.0, 98.0)):
+                bd.Rectangle(40.1, 6.0)
+            bd.Circle(20.05, mode=bd.Mode.INTERSECT)
+        bd.extrude(amount=h_disc)
+
+        # 2. +Z Clutch drive tabs at 98 & 278 deg (Z = +1.10..+4.10 mm -> engage clutch_ring drive forks!)
+        for ang_deg in (98.0, 278.0):
+            with bd.BuildSketch(bd.Plane.XY.offset(half_h)):
+                with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
+                    with bd.Locations((19.25, 0.0)):
+                        bd.Rectangle(1.50, 4.6)
+            bd.extrude(amount=3.0)
+
+        # 3. Through 11.3 mm AF inner hex socket (zero overhangs!)
+        with bd.BuildSketch(bd.Plane.XY.offset(-half_h - 0.1)):
+            bd.RegularPolygon(radius=r_sock_major, side_count=6, major_radius=True)
+        bd.extrude(amount=h_disc + 0.2, mode=bd.Mode.SUBTRACT)
+
+    part = bp.part
+    part.label = "clutch_drive_disc"
+    part.color = bd.Color(0.92, 0.72, 0.20)
     return part
 
 
@@ -183,7 +223,21 @@ def petg_spring_stage3() -> bd.Part:
     return make_petg_spring_stage3()
 
 
+@step(out="../STEP/petg_spring_stage4.step")
+@stl(out="../STL/petg_spring_stage4.stl")
+def petg_spring_stage4() -> bd.Part:
+    return make_petg_spring_stage4()
+
+
+@step(out="../STEP/clutch_drive_disc.step")
+@stl(out="../STL/clutch_drive_disc.stl")
+def clutch_drive_disc() -> bd.Part:
+    return make_clutch_drive_disc()
+
+
 if __name__ == "__main__":
     petg_spring_stage1()
     petg_spring_stage2()
     petg_spring_stage3()
+    petg_spring_stage4()
+    clutch_drive_disc()

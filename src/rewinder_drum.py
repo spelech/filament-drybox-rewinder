@@ -1,4 +1,4 @@
-"""Option A Universal Spool Rewinder Drum (v6: 44.5mm Clutch Chamber + 12 Smooth Detent Pockets)."""
+"""Universal Spool Rewinder Drum (v8.0: 45.6mm x 41.8mm Chamber, 12 Detents, Micro-Grip Cone Ribs)."""
 
 from __future__ import annotations
 import math
@@ -9,23 +9,21 @@ from lib import params as p
 
 def make_rewinder_drum() -> bd.Part:
     # Drum total length = 64.0 mm (centered at Z=0, z in [-32.0, +32.0])
-    # - Core barrel: 46.0 mm OD (r = 23.0 mm, fits 48-50mm small-bore spools)
-    # - Full-length coarse helical thread (pitch = 6.0mm, major OD = 49.3mm) from z = -22.5 to +28.5
-    # - Deep 22mm self-centering cone at bottom (z = -32.0 to -10.0), tapering INWARD from 78mm OD (at z=-32)
-    #   down to 46mm OD (at z=-10), divided into 6 conical fingers (at 0, 60, 120, 180, 240, 300 deg)
-    # - Dual 608 bearing pockets at both ends (22.2mm ID x 7.5mm deep)
-    # - Internal 44.5mm clutch & spring chamber (z = -22.25 to +22.25, 41.0mm ID) with 12 detent pockets at i*30 deg.
+    # - Core barrel: 46.0 mm OD (r = 23.0 mm) with Tr46x6 thread (49.3 mm major OD -> fits >= 50 mm ID spools incl. Prusament 51mm)
+    # - Deep 22mm self-centering cone (z = -32.0 to -10.0) tapering from 78mm OD down to 46mm OD with 6 interleaving fingers
+    # - Dual 608RS bearing pockets at both ends (22.2mm ID x 7.5mm deep)
+    # - Internal 45.6mm x 41.8mm ID clutch & 4-stage PETG spring chamber (z = -22.80 to +22.80) with 12 detent pockets.
     half_h = p.SPRING_HUB_LEN / 2.0  # 32.0 mm
-    barrel_r = p.DRUM_OUTER_DIA / 2.0  # 23.0 mm (46.0mm OD)
+    barrel_r = p.DRUM_OUTER_DIA / 2.0  # 23.0 mm (46.0 mm OD)
     bearing_bore_r = (p.BEARING_OD + p.BEARING_FIT_CLEARANCE) / 2.0  # 11.1 mm
-    clutch_r = p.DRUM_INNER_DIA / 2.0  # 20.5 mm (41.0mm ID)
-    chamber_len = p.DRUM_CHAMBER_LEN   # 44.5 mm
+    clutch_r = p.DRUM_INNER_DIA / 2.0  # 20.9 mm (41.8 mm ID)
+    chamber_len = p.DRUM_CHAMBER_LEN   # 45.6 mm
 
     with bd.BuildPart() as bp:
-        # 1. Main cylindrical body (46.0mm OD, 64.0mm long)
+        # 1. Main cylindrical body (46.0 mm OD, 64.0 mm long)
         bd.Cylinder(radius=barrel_r, height=p.SPRING_HUB_LEN)
 
-        # 2. Fixed outer flange rim at bottom end (82mm OD x 3.5mm thick at z = -32.0 to -28.5)
+        # 2. Fixed outer flange rim at bottom end (82 mm OD x 3.5 mm thick at z = -32.0 to -28.5)
         with bd.Locations((0.0, 0.0, -half_h)):
             bd.Cylinder(
                 radius=p.DRUM_FLANGE_DIA / 2.0,
@@ -54,7 +52,7 @@ def make_rewinder_drum() -> bd.Part:
             bd.Circle(barrel_r + 2.0, mode=bd.Mode.SUBTRACT)
         bd.extrude(amount=p.CONE_HEIGHT, mode=bd.Mode.SUBTRACT)
 
-        # 4. Continuous Coarse Helical Thread (Tr46x6, z = -22.5 to +28.5 -> 51.0mm threaded span)
+        # 4. Continuous Coarse Helical Thread (Tr46x6, z = -22.5 to +28.5 -> 51.0 mm threaded span)
         helix = bd.Helix(pitch=p.THREAD_PITCH, height=51.0, radius=barrel_r, center=(0.0, 0.0, -22.5))
         with bd.BuildSketch(bd.Plane.XZ) as th_sk:
             with bd.Locations((barrel_r, -22.5)):
@@ -66,15 +64,15 @@ def make_rewinder_drum() -> bd.Part:
             with bd.Locations((0.0, 0.0, z_pos)):
                 bd.Cylinder(radius=30.0, height=10.0, mode=bd.Mode.SUBTRACT)
 
-        # 5. Through clearance bore for axle & bearing inner race (15.0mm diameter)
+        # 5. Through clearance bore for axle & bearing inner race (15.0 mm diameter)
         bd.Cylinder(radius=7.5, height=p.SPRING_HUB_LEN + 4.0, mode=bd.Mode.SUBTRACT)
 
-        # 6. Internal clutch & series spring chamber (41.0mm ID, z from -22.25 to +22.25 -> 44.5mm long)
+        # 6. Internal clutch & 4-stage spring chamber (41.8 mm ID, z from -22.80 to +22.80 -> 45.6 mm long)
         bd.Cylinder(radius=clutch_r, height=chamber_len, mode=bd.Mode.SUBTRACT)
 
-        # 12 sloped clutch detent pockets inside the 41.0mm chamber wall (at i * 30.0 deg)
-        #    Pocket bottom reaches r = 21.30 mm -> clears clutch_ring r_tip = 21.00 mm at rest (0.30 mm clearance),
-        #    and requires delta = 0.55 mm radial pawl deflection to climb the 20.50 mm land between pockets!
+        # 12 sloped clutch detent pockets inside the 41.8 mm chamber wall (at i * 30.0 deg)
+        # Pocket bottom reaches r = 21.70 mm -> clears clutch_ring r_tip = 21.40 mm at rest (0.30 mm clearance),
+        # and requires delta = 0.50 mm radial pawl deflection to climb the 20.90 mm land -> ~120 N*mm slip torque!
         for i in range(12):
             ang = math.radians(i * 30.0)
             cx = (clutch_r - 0.65) * math.cos(ang)
@@ -82,7 +80,7 @@ def make_rewinder_drum() -> bd.Part:
             with bd.Locations((cx, cy, 0.0)):
                 bd.Cylinder(radius=1.45, height=chamber_len, mode=bd.Mode.SUBTRACT)
 
-        # 7. Dual 608 Bearing Pockets at z = -32.0..-24.5 and z = +24.5..+32.0 (22.2mm diameter, 7.5mm deep)
+        # 7. Dual 608RS Bearing Pockets at z = -32.0..-24.5 and z = +24.5..+32.0 (22.2 mm diameter, 7.5 mm deep)
         for z_sign in (-1, 1):
             with bd.Locations((0.0, 0.0, z_sign * (half_h - 3.75))):
                 bd.Cylinder(radius=bearing_bore_r, height=7.5, mode=bd.Mode.SUBTRACT)

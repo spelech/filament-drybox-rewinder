@@ -1,0 +1,354 @@
+{
+  "springs": {
+    "v7 PETG 3-Stage In-Drum (OD 39.3mm, t=1.50mm)": {
+      "at_2.0_turns": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 0.6666666666666666,
+        "max_strain_pct": 1.2521294504156892,
+        "yield_utilization_pct": 54.91795835156531,
+        "stress_mpa": 26.294718458729474,
+        "torque_spring_nmm": 74.939947607379,
+        "torque_spool_nmm": 74.939947607379,
+        "torque_spool_inlbf": 0.6632745962941828,
+        "coil_bind_margin_turns": -0.06869779856038838
+      },
+      "at_2.5_turns": {
+        "spool_turns": 2.5,
+        "spring_turns_total": 2.5,
+        "turns_per_stage": 0.8333333333333334,
+        "max_strain_pct": 1.5651618130196117,
+        "yield_utilization_pct": 68.64744793945665,
+        "stress_mpa": 32.868398073411846,
+        "torque_spring_nmm": 93.67493450922376,
+        "torque_spool_nmm": 93.67493450922376,
+        "torque_spool_inlbf": 0.8290932453677287,
+        "coil_bind_margin_turns": -0.23536446522705512
+      },
+      "at_2.0_turns_30d_creep": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 0.6666666666666666,
+        "max_strain_pct": 1.2521294504156892,
+        "yield_utilization_pct": 54.91795835156531,
+        "stress_mpa": 26.294718458729474,
+        "torque_spring_nmm": 53.956762277312876,
+        "torque_spool_nmm": 53.956762277312876,
+        "torque_spool_inlbf": 0.47755770933181163,
+        "coil_bind_margin_turns": -0.06869779856038838
+      }
+    },
+    "v8 PETG 3-Stage Optimized In-Drum (OD 41mm, t=1.60mm)": {
+      "at_2.0_turns": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 0.6666666666666666,
+        "max_strain_pct": 1.2067643131666683,
+        "yield_utilization_pct": 52.92825934941527,
+        "stress_mpa": 25.342050576500032,
+        "torque_spring_nmm": 88.66338761698147,
+        "torque_spool_nmm": 88.66338761698147,
+        "torque_spool_inlbf": 0.7847373064074235,
+        "coil_bind_margin_turns": -0.016850828465469925
+      },
+      "at_2.5_turns": {
+        "spool_turns": 2.5,
+        "spring_turns_total": 2.5,
+        "turns_per_stage": 0.8333333333333334,
+        "max_strain_pct": 1.5084553914583356,
+        "yield_utilization_pct": 66.1603241867691,
+        "stress_mpa": 31.677563220625046,
+        "torque_spring_nmm": 110.82923452122685,
+        "torque_spool_nmm": 110.82923452122685,
+        "torque_spool_inlbf": 0.9809216330092795,
+        "coil_bind_margin_turns": -0.18351749513213667
+      },
+      "at_2.0_turns_30d_creep": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 0.6666666666666666,
+        "max_strain_pct": 1.2067643131666683,
+        "yield_utilization_pct": 52.92825934941527,
+        "stress_mpa": 25.342050576500032,
+        "torque_spring_nmm": 63.83763908422665,
+        "torque_spool_nmm": 63.83763908422665,
+        "torque_spool_inlbf": 0.5650108606133448,
+        "coil_bind_margin_turns": -0.016850828465469925
+      }
+    },
+    "v8 PETG Dual-Stage Large Flat (OD 68mm, t=1.60mm)": {
+      "at_2.0_turns": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 1.0,
+        "max_strain_pct": 0.6684569165530427,
+        "yield_utilization_pct": 29.318285813729943,
+        "stress_mpa": 14.037595247613897,
+        "torque_spring_nmm": 38.93093082004922,
+        "torque_spool_nmm": 38.93093082004922,
+        "torque_spool_inlbf": 0.34456786063301625,
+        "coil_bind_margin_turns": 0.6558195613909001
+      },
+      "at_2.5_turns": {
+        "spool_turns": 2.5,
+        "spring_turns_total": 2.5,
+        "turns_per_stage": 1.25,
+        "max_strain_pct": 0.8355711456913035,
+        "yield_utilization_pct": 36.64785726716243,
+        "stress_mpa": 17.546994059517374,
+        "torque_spring_nmm": 48.66366352506153,
+        "torque_spool_nmm": 48.66366352506153,
+        "torque_spool_inlbf": 0.4307098257912704,
+        "coil_bind_margin_turns": 0.40581956139090014
+      },
+      "at_2.0_turns_30d_creep": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 1.0,
+        "max_strain_pct": 0.6684569165530427,
+        "yield_utilization_pct": 29.318285813729943,
+        "stress_mpa": 14.037595247613897,
+        "torque_spring_nmm": 28.030270190435438,
+        "torque_spool_nmm": 28.030270190435438,
+        "torque_spool_inlbf": 0.2480888596557717,
+        "coil_bind_margin_turns": 0.6558195613909001
+      }
+    },
+    "Geared Roller 3.5:1 + Large PETG Disc (OD 72mm, t=1.50mm)": {
+      "at_2.0_turns": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 3.8095238095238098,
+        "turns_per_stage": 1.9047619047619049,
+        "max_strain_pct": 0.9764296819518258,
+        "yield_utilization_pct": 42.825863243501125,
+        "stress_mpa": 20.50502332098834,
+        "torque_spring_nmm": 57.67037809027972,
+        "torque_spool_nmm": 109.84833921958042,
+        "torque_spool_inlbf": 0.9722399758160427,
+        "coil_bind_margin_turns": 0.21811075811070624
+      },
+      "at_2.5_turns": {
+        "spool_turns": 2.5,
+        "spring_turns_total": 4.761904761904762,
+        "turns_per_stage": 2.380952380952381,
+        "max_strain_pct": 1.2205371024397822,
+        "yield_utilization_pct": 53.53232905437642,
+        "stress_mpa": 25.631279151235425,
+        "torque_spring_nmm": 72.08797261284964,
+        "torque_spool_nmm": 137.3104240244755,
+        "torque_spool_inlbf": 1.215299969770053,
+        "coil_bind_margin_turns": -0.2580797180797698
+      },
+      "at_2.0_turns_30d_creep": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 3.8095238095238098,
+        "turns_per_stage": 1.9047619047619049,
+        "max_strain_pct": 0.9764296819518258,
+        "yield_utilization_pct": 42.825863243501125,
+        "stress_mpa": 20.50502332098834,
+        "torque_spring_nmm": 41.52267222500139,
+        "torque_spool_nmm": 79.0908042380979,
+        "torque_spool_inlbf": 0.7000127825875507,
+        "coil_bind_margin_turns": 0.21811075811070624
+      }
+    },
+    "McMaster 9271K635 x2 Series (ASTM A228 Steel)": {
+      "at_2.0_turns": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 1.0,
+        "max_strain_pct": 0.8696814140180155,
+        "yield_utilization_pct": 100.0,
+        "stress_mpa": 1800.240527017292,
+        "torque_spring_nmm": 173.5374171875049,
+        "torque_spool_nmm": 173.5374171875049,
+        "torque_spool_inlbf": 1.5359359594167081,
+        "coil_bind_margin_turns": 0.0
+      },
+      "at_2.5_turns": {
+        "spool_turns": 2.5,
+        "spring_turns_total": 2.5,
+        "turns_per_stage": 1.25,
+        "max_strain_pct": 1.0871017675225194,
+        "yield_utilization_pct": 125.0,
+        "stress_mpa": 2250.300658771615,
+        "torque_spring_nmm": 216.92177148438114,
+        "torque_spool_nmm": 216.92177148438114,
+        "torque_spool_inlbf": 1.9199199492708854,
+        "coil_bind_margin_turns": -0.25
+      },
+      "at_2.0_turns_30d_creep": {
+        "spool_turns": 2.0,
+        "spring_turns_total": 2.0,
+        "turns_per_stage": 1.0,
+        "max_strain_pct": 0.8696814140180155,
+        "yield_utilization_pct": 100.0,
+        "stress_mpa": 1800.240527017292,
+        "torque_spring_nmm": 173.5374171875049,
+        "torque_spool_nmm": 173.5374171875049,
+        "torque_spool_inlbf": 1.5359359594167081,
+        "coil_bind_margin_turns": 0.0
+      }
+    }
+  },
+  "trade_study": {
+    "ptfe_0.55N": {
+      "1. Roller (1-Driven, Bare PETG, Top Exit)": {
+        "passed": 0,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=422mm",
+          "Half Plastic (0.70kg): SLACK=432mm, PULL_SLIP(43%)",
+          "Empty Slick Plastic (0.24kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(95%)",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Empty Cardboard (0.21kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(90%)",
+          "Ultra-Light Cardb (0.17kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(96%)",
+          "Mini 250g Spool (0.22kg): SLACK=450mm, LIFT_OFF(Nmin=0.04N), PULL_SLIP(99%)",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "2. Roller (1-Driven, Silicone O-Ring, Top Exit)": {
+        "passed": 0,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=422mm",
+          "Half Plastic (0.70kg): SLACK=154mm",
+          "Empty Slick Plastic (0.24kg): SLACK=108mm, LIFT_OFF(Nmin=0.00N)",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Empty Cardboard (0.21kg): SLACK=281mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(50%)",
+          "Ultra-Light Cardb (0.17kg): SLACK=318mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(59%)",
+          "Mini 250g Spool (0.22kg): SLACK=373mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(73%)",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "3. Roller (2-Driven Linked, Silicone, Low Exit)": {
+        "passed": 0,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=450mm",
+          "Half Plastic (0.70kg): SLACK=189mm",
+          "Empty Slick Plastic (0.24kg): SLACK=125mm, LIFT_OFF(Nmin=0.00N)",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Empty Cardboard (0.21kg): SLACK=152mm, LIFT_OFF(Nmin=0.00N)",
+          "Ultra-Light Cardb (0.17kg): SLACK=164mm, HIGH_PULL=4.05N, LIFT_OFF(Nmin=0.00N)",
+          "Mini 250g Spool (0.22kg): SLACK=146mm, HIGH_PULL=4.12N, LIFT_OFF(Nmin=0.00N)",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "4. Rigid Cradle Hub (v8 PETG 3-Stage, Fresh)": {
+        "passed": 4,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=351mm",
+          "Half Plastic (0.70kg): SLACK=99mm",
+          "Full Cardboard (1.18kg): SLACK=351mm",
+          "Wide 205mm Spool (1.25kg): SLACK=378mm"
+        ]
+      },
+      "5. Rigid Cradle Hub (v8 PETG 3-Stage, 30d Creep)": {
+        "passed": 4,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=450mm",
+          "Half Plastic (0.70kg): SLACK=268mm",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "6. Rigid Cradle Hub (McMaster 9271K635 Steel)": {
+        "passed": 1,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=24mm",
+          "Empty Slick Plastic (0.24kg): SLACK=116mm",
+          "Full Cardboard (1.18kg): SLACK=24mm",
+          "Empty Cardboard (0.21kg): SLACK=116mm",
+          "Ultra-Light Cardb (0.17kg): SLACK=134mm",
+          "Mini 250g Spool (0.22kg): SLACK=146mm",
+          "Wide 205mm Spool (1.25kg): SLACK=37mm"
+        ]
+      }
+    },
+    "ptfe_0.85N": {
+      "1. Roller (1-Driven, Bare PETG, Top Exit)": {
+        "passed": 0,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=450mm",
+          "Half Plastic (0.70kg): SLACK=450mm, PULL_SLIP(42%)",
+          "Empty Slick Plastic (0.24kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(95%)",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Empty Cardboard (0.21kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(89%)",
+          "Ultra-Light Cardb (0.17kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(95%)",
+          "Mini 250g Spool (0.22kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(99%)",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "2. Roller (1-Driven, Silicone O-Ring, Top Exit)": {
+        "passed": 0,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=450mm",
+          "Half Plastic (0.70kg): SLACK=372mm",
+          "Empty Slick Plastic (0.24kg): SLACK=194mm, LIFT_OFF(Nmin=0.00N)",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Empty Cardboard (0.21kg): SLACK=218mm, LIFT_OFF(Nmin=0.00N)",
+          "Ultra-Light Cardb (0.17kg): SLACK=450mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(40%), REWIND_SLIP(100%)",
+          "Mini 250g Spool (0.22kg): SLACK=405mm, LIFT_OFF(Nmin=0.00N), PULL_SLIP(67%)",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "3. Roller (2-Driven Linked, Silicone, Low Exit)": {
+        "passed": 0,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=450mm",
+          "Half Plastic (0.70kg): SLACK=418mm",
+          "Empty Slick Plastic (0.24kg): SLACK=214mm, HIGH_PULL=4.02N, LIFT_OFF(Nmin=0.00N)",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Empty Cardboard (0.21kg): SLACK=241mm, HIGH_PULL=4.11N, LIFT_OFF(Nmin=0.00N)",
+          "Ultra-Light Cardb (0.17kg): SLACK=242mm, HIGH_PULL=4.35N, LIFT_OFF(Nmin=0.00N)",
+          "Mini 250g Spool (0.22kg): SLACK=216mm, HIGH_PULL=4.42N, LIFT_OFF(Nmin=0.00N)",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "4. Rigid Cradle Hub (v8 PETG 3-Stage, Fresh)": {
+        "passed": 4,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=450mm",
+          "Half Plastic (0.70kg): SLACK=319mm",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "5. Rigid Cradle Hub (v8 PETG 3-Stage, 30d Creep)": {
+        "passed": 1,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=450mm",
+          "Half Plastic (0.70kg): SLACK=450mm",
+          "Empty Slick Plastic (0.24kg): SLACK=81mm",
+          "Full Cardboard (1.18kg): SLACK=450mm",
+          "Empty Cardboard (0.21kg): SLACK=81mm",
+          "Ultra-Light Cardb (0.17kg): SLACK=40mm",
+          "Wide 205mm Spool (1.25kg): SLACK=450mm"
+        ]
+      },
+      "6. Rigid Cradle Hub (McMaster 9271K635 Steel)": {
+        "passed": 0,
+        "total": 8,
+        "failures": [
+          "Full Plastic (1.20kg): SLACK=216mm",
+          "Half Plastic (0.70kg): SLACK=106mm",
+          "Empty Slick Plastic (0.24kg): SLACK=160mm",
+          "Full Cardboard (1.18kg): SLACK=216mm",
+          "Empty Cardboard (0.21kg): SLACK=160mm",
+          "Ultra-Light Cardb (0.17kg): SLACK=172mm, HIGH_PULL=4.02N",
+          "Mini 250g Spool (0.22kg): SLACK=181mm, HIGH_PULL=4.17N",
+          "Wide 205mm Spool (1.25kg): SLACK=237mm"
+        ]
+      }
+    }
+  }
+}

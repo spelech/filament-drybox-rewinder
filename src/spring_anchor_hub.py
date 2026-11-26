@@ -29,8 +29,7 @@ def make_spring_anchor_hub() -> bd.Part:
         # 2. Subtract 8.34 mm through-bore for 5/16"-18 rod + 8.8 mm deep 5/16"-18 hex-nut pocket (Z = -4.5..+4.3 mm)
         bd.Cylinder(radius=r_rod, height=h_total + 4.0, mode=bd.Mode.SUBTRACT)
         with bd.BuildSketch(bd.Plane.XY.offset(-4.6)):
-            with bd.Locations(bd.Rot(0.0, 0.0, 30.0)):
-                bd.RegularPolygon(radius=r_hex_major, side_count=6, major_radius=True)
+            bd.RegularPolygon(radius=r_hex_major, side_count=6, major_radius=True)
         bd.extrude(amount=8.9, mode=bd.Mode.SUBTRACT)
 
         # 3. Subtract sunk closed-end radial spring-leg slot at +Z face (X = 6.0..16.5 mm, Z = +3.5..+6.7 mm)

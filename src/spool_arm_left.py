@@ -1,4 +1,4 @@
-"""Flat-Printable Left (-Y) A-Frame Spool Arm with Top-Loading Vertical M3 Hex-Nut Pockets (v5.1)."""
+"""Right-Side-Up Flat-Printable Left (-Y) Wall-Braced Frame with Bayonet J-Hook Anti-Lift-Off Saddle (v8.0)."""
 
 from __future__ import annotations
 from cadgen import build123d as bd
@@ -7,76 +7,77 @@ from lib import params as p
 
 
 def make_spool_arm_left() -> bd.Part:
-    # Matches the exact M3 fastening geometry of original Full_Design_v2.3mf Obj 3:
-    # - Flat outer face at Y = -42.25 mm (prints 100% flat on the print bed with zero supports).
-    # - 4.0mm thick structural A-frame struts (Y = -42.25 to -38.25 mm, Z = 7.0 to 131.0 mm).
-    # - 8.0mm thick x 7.0mm tall bottom crossbar foot (Y = -42.25 to -34.25 mm, X = -30.0 to +30.0 mm, Z = 7.0 to 14.0 mm)
-    #   sitting on the Z = 7.0 mm shelf of base_cradle.
-    # - Truss windows start right at the top of the 7.0mm tall foot bar (Z = 14.0 mm, X = +-9.0 to +-25.5 mm),
-    #   so the 2x VERTICAL M3 Hex-Nut Counterbores (Z = 11.0 to 14.0 mm, 5.5mm across flats) open directly
-    #   upward into the bottom of the truss windows at (X = +-20.0 mm, Y = -38.25 mm), coaxially aligned with
-    #   the 2x VERTICAL d=3.4mm M3 screw holes (Z = 7.0 to 11.0 mm) and the base_cradle holes (Z = 0 to 7.0 mm)!
-    y_outer = -42.25
-    web_thick = 4.0      # Y = -42.25 to -38.25 mm (matches original Obj 3 Z = -6.0 to -2.0 mm)
-    foot_thick = 8.0     # Y = -42.25 to -34.25 mm (matches original Obj 3 Z = -6.0 to +2.0 mm, centered at Y = -38.25 mm!)
-    z_bot = 7.0          # Sits on Z = 7.0 mm shelf of base_cradle
-    z_foot_top = 14.0    # 7.0 mm tall bottom crossbar (matches original Obj 3 Y = -73.5 to -66.5 mm!)
-    z_top = p.TOWER_TOP_Z  # 131.0 mm
+    # Flat-printable Left (-Y) A-frame for Right-Side-Up Wildone 4L Drybox:
+    # - Outer flat face at Y = -39.5 mm (prints 100% flat on bed with ZERO supports!).
+    # - Wide 80.0 mm A-frame base (X = -40..+40 mm) with 7.0mm thick bottom crossbar (Y = -39.5..-32.5 mm, Z = 5..12mm)
+    #   bolting coaxially to base_cradle with 2x M3 screws + top-loading hex-nut pockets at X = +-28.0 mm!
+    # - Bayonet J-Hook Anti-Lift-Off Axle Saddle at Z = 116.0 mm:
+    #   - Drop 5/16" rod down rear chute (X = -15.5 mm), slide +X into captive circular pocket at X = 0.0 mm.
+    #   - Solid 8.8 mm roof directly above X = 0 physically blocks upward spool lift-off on empty spools (0 clips!).
+    y_outer = -p.ARM_OUTER_Y    # -39.5 mm
+    web_thick = p.ARM_WEB_THICK # 4.0 mm (Y = -39.5 to -35.5 mm)
+    foot_thick = 7.0            # Y = -39.5 to -32.5 mm (centered at Y = -36.0 mm!)
+    z_bot = p.BASE_FLOOR_THICK  # 5.0 mm
+    z_foot_top = 12.0           # 7.0 mm tall bottom crossbar
+    z_top = p.TOWER_TOP_Z       # 129.0 mm
 
     with bd.BuildPart() as bp:
-        # 1. 4.0mm thick main A-frame web (Y = -42.25 to -38.25 mm)
+        # 1. 4.0 mm thick wide-stance A-frame truss web (Y = -39.5 to -35.5 mm)
         with bd.BuildSketch(bd.Plane.XZ):
             with bd.BuildLine():
-                p1 = (-30.0, z_bot)
-                p2 = (30.0, z_bot)
-                p3 = (14.0, z_top)
-                p4 = (-14.0, z_top)
-                bd.Polyline([p1, p2, p3, p4, p1])
+                pts = [
+                    (-40.0, z_bot),
+                    (40.0, z_bot),
+                    (15.0, z_top),
+                    (-22.0, z_top),
+                    (-40.0, z_bot),
+                ]
+                bd.Polyline(pts)
             bd.make_face()
-            bd.fillet(bd.vertices(), radius=2.0)
+            bd.fillet(bd.vertices(), radius=2.5)
 
-            # Dual A-frame truss windows starting right at z_foot_top = 14.0 mm (X = +-6.0 to +-25.0 mm)
-            # Exposes X = +-20.0 mm at Z = 14.0 mm so the M3 hex nut drops straight down from above!
-            for x_sign in (-1, 1):
-                with bd.BuildLine():
-                    w1 = (x_sign * 6.0, z_foot_top)
-                    w2 = (x_sign * 25.0, z_foot_top)
-                    w3 = (x_sign * 9.5, 98.0)
-                    w4 = (x_sign * 6.0, 98.0)
-                    bd.Polyline([w1, w2, w3, w4, w1])
-                bd.make_face(mode=bd.Mode.SUBTRACT)
+            # Dual A-frame truss windows starting at z_foot_top = 12.0 mm (exposes M3 nut pockets at X = +-28.0 mm!)
+            with bd.BuildLine():
+                w_r = [(5.5, z_foot_top), (33.5, z_foot_top), (10.5, 95.0), (5.5, 95.0), (5.5, z_foot_top)]
+                bd.Polyline(w_r)
+            bd.make_face(mode=bd.Mode.SUBTRACT)
+            with bd.BuildLine():
+                w_l = [(-5.5, z_foot_top), (-33.5, z_foot_top), (-16.0, 95.0), (-5.5, 95.0), (-5.5, z_foot_top)]
+                bd.Polyline(w_l)
+            bd.make_face(mode=bd.Mode.SUBTRACT)
 
         bd.extrude(amount=web_thick)
         bp.part = bd.Pos(0.0, y_outer + web_thick, 0.0) * bp.part
 
-        # 2. 8.0mm thick x 7.0mm tall bottom mounting foot (X = -30.0 to +30.0 mm, Y = -42.25 to -34.25 mm, Z = 7.0 to 14.0 mm)
+        # 2. 7.0 mm thick x 7.0 mm tall bottom mounting foot (X = -40..+40 mm, Y = -39.5..-32.5 mm, Z = 5..12 mm)
         with bd.Locations((0.0, y_outer + foot_thick / 2.0, (z_bot + z_foot_top) / 2.0)):
-            bd.Box(60.0, foot_thick, z_foot_top - z_bot)
+            bd.Box(80.0, foot_thick, z_foot_top - z_bot)
 
-        # 3. Coaxial Vertical M3 Screw Holes (d = 3.4 mm, Z = 7.0 to 11.0 mm)
-        #    + Vertical M3 Hex-Nut Pockets (circumradius = 3.15 mm -> 5.46 mm across flats, Z = 11.0 to 14.0 mm)
-        #    at (X = +-20.0 mm, Y = -38.25 mm) — 100% coaxial with base_cradle in assembly!
-        for x_hole in (-20.0, 20.0):
-            with bd.Locations((x_hole, -38.25, 9.0)):
+        # 3. Coaxial Vertical M3 Screw Holes (d=3.4mm) + Top-Loading M3 Hex-Nut Pockets at (X = +-28.0, Y = -36.0)
+        for x_hole in (-28.0, 28.0):
+            with bd.Locations((x_hole, -36.0, 7.0)):
                 bd.Cylinder(radius=1.7, height=5.0, mode=bd.Mode.SUBTRACT)
-            with bd.BuildSketch(bd.Plane.XY.offset(11.0)):
-                with bd.Locations((x_hole, -38.25)):
+            with bd.BuildSketch(bd.Plane.XY.offset(9.0)):
+                with bd.Locations((x_hole, -36.0)):
                     bd.RegularPolygon(radius=3.18, side_count=6, major_radius=True)
             bd.extrude(amount=3.5, mode=bd.Mode.SUBTRACT)
 
-        # 4. Top Axle Cradle Boss (Y = -42.25 to -36.5 mm, Z = 106.0 to 131.0 mm, 26.0mm wide -> 8.85mm side walls)
-        with bd.Locations((0.0, -39.375, 118.5)):
-            bd.Box(26.0, 5.75, 25.0)
+        # 4. Top Bayonet J-Hook Axle Boss (Y = -39.5..-34.5 mm, X = -22.5..+15.0 mm, Z = 104.0..129.0 mm)
+        with bd.Locations((-3.75, -37.0, 116.5)):
+            bd.Box(37.5, 5.0, 25.0)
 
-        # 5. Blind 8.3mm Drop-In Axle U-Slot at Z = 122.0 mm (cuts Y = -40.5 to -36.0 mm, leaving 1.75mm solid outer wall)
-        pin_slot_w = p.AXLE_PIN_DIA + 0.30  # 8.30 mm
-        with bd.Locations((0.0, -38.25, p.AXLE_HEIGHT_Z)):
-            bd.Cylinder(
-                radius=pin_slot_w / 2.0, height=4.5,
-                rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT,
-            )
-        with bd.Locations((0.0, -38.25, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.0)):
-            bd.Box(pin_slot_w, 4.5, z_top - p.AXLE_HEIGHT_Z + 4.0, mode=bd.Mode.SUBTRACT)
+        # 5. Blind 8.4mm Bayonet J-Hook Axle Slot (cuts Y = -38.0..-34.2 mm, leaving 1.5mm solid outer wall at -39.5)
+        #    - Rear vertical entry chute at X = -15.5 mm (Z = 116.0..131.0 mm)
+        #    - Horizontal lock channel from X = -15.5 to X = 0.0 mm at Z = 116.0 mm (solid roof above X = 0!)
+        slot_w = p.AXLE_PIN_DIA + 0.46  # 8.40 mm
+        with bd.Locations((0.0, -36.1, p.AXLE_HEIGHT_Z)):
+            bd.Cylinder(radius=slot_w / 2.0, height=4.0, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((-15.5, -36.1, p.AXLE_HEIGHT_Z)):
+            bd.Cylinder(radius=slot_w / 2.0, height=4.0, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((-7.75, -36.1, p.AXLE_HEIGHT_Z)):
+            bd.Box(15.5, 4.0, slot_w, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((-15.5, -36.1, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.0)):
+            bd.Box(slot_w, 4.0, z_top - p.AXLE_HEIGHT_Z + 4.0, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "spool_arm_left"
