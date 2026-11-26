@@ -99,18 +99,18 @@ def make_spool_arm_right() -> bd.Part:
         with bd.Locations((0.0, 35.65, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.25)):
             bd.Box(pin_slot_w, 9.7, z_top - p.AXLE_HEIGHT_Z + 4.5, mode=bd.Mode.SUBTRACT)
 
-        # 5b. Keyed 18.4mm 9506T4 Collar Pocket (Y = +31.0 to +40.5 mm) + Horizontal M3 Clamping Screw Notch (Z = 115.5 mm)
-        collar_slot_w = p.COLLAR_9506T4_OD + 0.40  # 18.40 mm
-        with bd.Locations((0.0, 35.75, p.AXLE_HEIGHT_Z)):
-            bd.Cylinder(
-                radius=collar_slot_w / 2.0, height=9.6,
-                rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT,
-            )
+        # 5b. Drop-In 5/16"-18 Hex Nut Anti-Rotation Pocket (Y = +31.0 to +40.5 mm, 13.05 mm across flats!)
+        #     Flat vertical side walls at X = +-6.525 mm capture the 12.70 mm AF hex nut (or nyloc locknut)
+        #     dropped straight down from +Z, locking the 5/16"-18 threaded rod against rotation with zero collars!
+        hex_af = p.HEX_NUT_POCKET_AF              # 13.05 mm
+        hex_r_major = hex_af / (3.0 ** 0.5)       # 7.534 mm
+        with bd.BuildSketch(bd.Plane.XZ.offset(-40.5)):
+            with bd.Locations((0.0, p.AXLE_HEIGHT_Z)):
+                with bd.Locations(bd.Rot(0.0, 0.0, 30.0)):
+                    bd.RegularPolygon(radius=hex_r_major, side_count=6, major_radius=True)
+        bd.extrude(amount=9.6, mode=bd.Mode.SUBTRACT)
         with bd.Locations((0.0, 35.75, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.25)):
-            bd.Box(collar_slot_w, 9.6, z_top - p.AXLE_HEIGHT_Z + 4.5, mode=bd.Mode.SUBTRACT)
-        # Tangential M3 screw pocket at Z = 122.0 - 6.5 = 115.5 mm (22.6 mm wide captures Ø5.5mm head + tip; 6.4 mm tall)
-        with bd.Locations((0.0, 35.75, p.AXLE_HEIGHT_Z - p.COLLAR_SCREW_OFFSET)):
-            bd.Box(22.6, 9.6, 6.4, mode=bd.Mode.SUBTRACT)
+            bd.Box(hex_af, 9.6, z_top - p.AXLE_HEIGHT_Z + 4.5, mode=bd.Mode.SUBTRACT)
 
         # 5c. 3.4mm inspection / push-out port through +Y outer wall (Z = 122.0mm) sized for any M3 screw or 2.5mm Allen key
         with bd.Locations((0.0, 41.0, p.AXLE_HEIGHT_Z)):

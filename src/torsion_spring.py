@@ -99,10 +99,27 @@ def make_torsion_spring() -> bd.Part:
 
         bd.extrude(amount=pawl_h)
 
-        # 4. Sunk Closed-End Radial Wire-Leg Pocket inside the +Z End Plate Underside (Spring #2 Leg #2)
+        # 4. Sunk Closed-End Radial Wire-Leg Pocket inside the +Z End Plate Underside (McMaster Spring #2 Backup)
         #    X = 3.5..16.5 mm, Y = +5.944 mm, Z = +2.45..+4.75 mm -> completely buried inside r = 7.4..20.1 mm!
         with bd.Locations((10.0, r_mean, 3.60)):
             bd.Box(13.0, 1.45, 2.30, mode=bd.Mode.SUBTRACT)
+
+        # 5. Dual-Use Drive-Fork Pockets at 98 deg & 278 deg (dead-center in clear zones between pawl roots!)
+        #    Two vertical drive-fork cheeks per side (clipped cleanly inside Ø40.0 mm, Z = -6.25..+2.55 mm) rise
+        #    straight from the +Z end plate (zero overhang when printed upside-down!) to capture petg_spring_stage3!
+        for ang_deg in (98.0, 278.0):
+            with bd.BuildSketch(bd.Plane.XY.offset(-half_h)):
+                with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
+                    with bd.Locations((18.7, 0.0)):
+                        bd.Rectangle(2.6, 10.2)
+                bd.Circle(19.95, mode=bd.Mode.INTERSECT)
+            bd.extrude(amount=total_h - 3.70)
+            # Cut crisp 5.2 mm wide central drive slot (leaves sturdy cheek walls on both sides of each tab!)
+            with bd.BuildSketch(bd.Plane.XY.offset(-half_h - 0.1)):
+                with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
+                    with bd.Locations((18.85, 0.0)):
+                        bd.Rectangle(2.8, 5.2)
+            bd.extrude(amount=4.2, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "clutch_ring"

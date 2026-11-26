@@ -22,34 +22,38 @@ TOWER_TOP_Z = 131.0            # Top of A-frame cradle ears
 TOWER_BASE_LEN = 64.0          # Confined to X = -32..+32mm so X = +-32..+-100.9mm bays are 100% open for Thread1 cap!
 TOWER_TOP_LEN = 28.0           # Width of cradle head at top
 
-# --- Off-The-Shelf McMaster-Carr Hardware ---
-# 1. McMaster 5972K222: 608 Double-Shielded Ball Bearing (8mm ID x 22mm OD x 7mm Wide)
+# --- Off-The-Shelf Local Hardware Store Components (v7: Home Depot + User's 608RS Bearings) ---
+# 1. User's 608RS Double-Sealed Ball Bearings (8mm ID x 22mm OD x 7mm Wide, Qty 2)
 BEARING_ID = 8.0
 BEARING_OD = 22.0
 BEARING_WID = 7.0
 BEARING_FIT_CLEARANCE = 0.20   # Bore = 22.2 mm diameter
 
-# 2. McMaster 97355A439: Pull-Out Dowel Pin, 1050-1095 Spring Steel, 8mm Dia x 80mm Long, M5x0.8 Tapped End
-AXLE_PIN_DIA = 8.0
-AXLE_PIN_LEN = 80.0            # Y = -40.0 to +40.0 mm (enclosed inside 83.0mm A-frame outer width)
-AXLE_TAPPED_DIA = 5.0          # M5 x 0.8 mm internal thread on one end (10mm deep)
+# 2. Home Depot Everbilt 5/16"-18 x 36" Zinc-Plated Threaded Rod (cut to 80.0 mm long)
+AXLE_PIN_DIA = 7.9375          # 5/16 in. (7.9375 mm) major diameter -> 0.06 mm slip fit in 608RS (8.00 mm ID)
+AXLE_PIN_LEN = 80.0            # Y = -40.0 to +40.0 mm (enclosed inside 84.5mm A-frame outer width)
 
-# 3. McMaster 9506T4: 2024 Aluminum One-Piece Clamping Shaft Collar (8mm ID x 18mm OD x 9mm Wide)
-#    Uses a stock M3 x 0.5 mm socket-head cap screw (2.5mm hex key) whose tangential head/tip serve directly as a steel key.
-COLLAR_9506T4_ID = 8.0
-COLLAR_9506T4_OD = 18.0
-COLLAR_9506T4_WID = 9.0
-COLLAR_SCREW_OFFSET = 6.5      # Radial offset of tangential M3 clamping screw centerline from shaft axis
-COLLAR_SCREW_SPAN = 22.0       # Full tangential span across protruding M3 head & threaded tip (-11.0 to +11.0 mm)
+# 3. Home Depot Everbilt 5/16"-18 Zinc Hex Nuts (Qty 2-3; replaces both McMaster 9506T4 shaft collars!)
+HEX_NUT_AF = 12.70             # 1/2 in. (12.70 mm) across flats
+HEX_NUT_THICK = 6.75           # Standard ASME B18.2.2 5/16"-18 finished hex nut thickness
+HEX_NUT_POCKET_AF = 13.05      # Printed hex pocket across flats (0.175 mm/side clearance for crisp anti-rotation lock)
 
-# 4. McMaster 9271K635 (Left-Hand) / 9271K698 (Right-Hand): 360-Deg Music-Wire Helical Torsion Spring
-#    2x in SERIES on the 8mm shaft -> 720-deg capacity at 1.50 in-lbf (0.170 N-m) max torque, k_eff = 0.235 N-mm/deg
-TORSION_SPRING_ID = 10.87      # Free ID = 0.428" (10.87 mm); Min shaft clearance ID = 0.343" (8.71 mm > 8.0 mm shaft)
+# 4. Printed PETG 3-Stage Series Spiral Spring Pack (Primary, $0 hardware; 720-1080 deg travel, ~0.66-0.89 in-lbf)
+PETG_SPRING_STAGE_H = 9.2      # Axial height per flat-printed stage
+PETG_SPRING_BLADE_H = 7.6      # Spiral blade axial width (b = 7.6 mm)
+PETG_SPRING_BLADE_T = 1.50     # Spiral blade radial thickness (t = 1.50 mm -> 3-4 solid perimeters)
+PETG_SPRING_OUTER_R = 19.65    # 39.3 mm OD (0.85 mm radial clearance inside 41.0 mm drum bore)
+PETG_SPRING_RIM_IN_R = 17.80   # 1.85 mm solid outer rim wall
+PETG_SPRING_HUB_OUT_R = 8.80   # Central hub outer radius (clears 13.05 mm AF hex pocket = 15.07 mm across corners -> 7.53 mm r)
+
+# 5. Optional Backup: McMaster 9271K635 (LH) 360-Deg Music-Wire Helical Torsion Springs (2x in series)
+#    Drops into the exact same rewinder_drum, clutch_ring, and 5/16"-18 threaded rod + hex nut axle!
+TORSION_SPRING_ID = 10.87      # Free ID = 0.428" (10.87 mm); Min shaft clearance ID = 0.343" (8.71 mm > 7.94 mm rod)
 TORSION_SPRING_OD = 12.90      # 0.508" (12.90 mm) coil OD
 TORSION_WIRE_DIA = 1.016       # 0.040" (1.016 mm) ASTM A228 music wire diameter
 TORSION_COIL_COUNT = 10.5
 TORSION_COIL_LEN_MAX = 11.94   # 0.470" (11.94 mm) Spring Length @ Max Torque
-TORSION_LEG_TRIM_LEN = 14.8    # Trim 2.0" (50.8mm) stock legs to ~14.8mm past coil center (inside 16.0mm closed pocket)
+TORSION_LEG_TRIM_LEN = 14.8    # Trim 2.0" (50.8mm) stock legs to ~14.8mm past coil center (inside 16.5mm closed pocket)
 
 # --- Series Spring Drivetrain & Calibrated 4-Pawl Slipping Clutch (v6) ---
 SPRING_HUB_LEN = 64.0          # 64.0mm long drum (centered at Y = -1.0mm in world coords)
