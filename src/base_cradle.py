@@ -1,4 +1,4 @@
-"""Right-Side-Up Rigid Box-Floor Cradle Base with Integrated Desiccant Bay & M3 Arm Sockets (v8.0)."""
+"""Upside-Down Wildone 4L Lid-Base Collar with 3-Rib Stiffened Bridge & Open Thread1 End Bays (v8.1)."""
 
 from __future__ import annotations
 from cadgen import build123d as bd
@@ -7,55 +7,44 @@ from lib import params as p
 
 
 def make_base_cradle() -> bd.Part:
-    # Right-side-up rigid floor platform for the Wildone 4L cereal container (~198x80-82mm interior floor):
-    # - Outer footprint: 168.0 x 79.0 mm (R=14mm corner fillets) sits dead-flat on the container bottom!
-    # - Solid 5.0mm floor slab with open perforated desiccant tray bay (112 x 50 mm) right under the spool,
-    #   leaving a rigid 10.0mm tall perimeter rim and wide 80mm-long arm-mounting lap-joint pockets!
-    # - 4x Coaxial Vertical M3 Screw Holes at (X = +-28.0 mm, Y = +-36.0 mm):
-    #   - Bottom socket-head counterbore: d = 6.4 mm, Z = 0.0 to 2.8 mm
-    #   - Shank clearance through-hole:   d = 3.4 mm, Z = 2.8 to 5.0 mm
+    # Non-destructive upside-down lid-recess base (211.8 x 84.5 x 12.0 mm, R=18mm corners):
+    # - Uses the WIDER lid end of the Wildone 4L container (84.5 mm outer width -> 76.5 mm clear span between arms!).
+    # - Keeps BOTH +-X end bays (|X| > 34.0 mm, 66.9 x 74.5 mm clear) completely open for the reused Thread1 pour-spout cap!
+    # - Stiffened 3-rib H-frame center bridge (cross-ties at X = -26.5, 0.0, +26.5 mm, Z = 0..7.0 mm) eliminates
+    #   lateral flex of the open perimeter ring while keeping 4x coaxial M3 holes at (X = +-20.0, Y = +-38.25 mm).
     with bd.BuildPart() as bp:
-        # 1. Outer solid perimeter rim (168.0 x 79.0 x 10.0 mm, R=14mm corners) with central floor slab (5.0mm)
+        # 1. Outer 5.0 mm perimeter frame (211.8 x 84.5 x 12.0 mm)
         with bd.BuildSketch(bd.Plane.XY):
-            bd.RectangleRounded(p.BASE_FLOOR_LEN, p.BASE_FLOOR_WID, p.BASE_FLOOR_RAD)
-        bd.extrude(amount=p.BASE_FLOOR_THICK)
-
-        # Raised 10.0 mm perimeter frame (5.0 mm wall around exterior)
-        with bd.BuildSketch(bd.Plane.XY.offset(p.BASE_FLOOR_THICK)):
-            bd.RectangleRounded(p.BASE_FLOOR_LEN, p.BASE_FLOOR_WID, p.BASE_FLOOR_RAD)
+            bd.RectangleRounded(p.COLLAR_OUTER_LEN, p.COLLAR_OUTER_WID, p.COLLAR_OUTER_RAD)
             bd.RectangleRounded(
-                p.BASE_FLOOR_LEN - 10.0, p.BASE_FLOOR_WID - 10.0, max(2.0, p.BASE_FLOOR_RAD - 5.0),
+                p.COLLAR_INNER_LEN, p.COLLAR_INNER_WID, p.COLLAR_INNER_RAD,
                 mode=bd.Mode.SUBTRACT,
             )
-        bd.extrude(amount=p.BASE_RIM_HEIGHT - p.BASE_FLOOR_THICK)
+        bd.extrude(amount=p.BASE_RIM_HEIGHT)
 
-        # 2. Wide 7.0mm-thick mounting pads along +-Y sides (X = -44..+44 mm, Y = +-32.5..+-39.5 mm, Z = 0..10.0 mm)
+        # 2. Central 8.0 mm-wide mounting pads (X = -34.0..+34.0 mm, Y = +-34.25..+-42.25 mm, Z = 0..12.0 mm)
         for y_sign in (-1, 1):
-            with bd.Locations((0.0, y_sign * 36.0, p.BASE_RIM_HEIGHT / 2.0)):
-                bd.Box(88.0, 7.0, p.BASE_RIM_HEIGHT)
+            with bd.Locations((0.0, y_sign * 38.25, 6.0)):
+                bd.Box(68.0, 8.0, 12.0)
 
-        # 3. Cut open desiccant tray window pockets in floor slab (X = +-45..+-72mm & X = -20..+20mm, Y = -26..+26mm)
-        #    Keeping two stiff transverse floor ribs at X = +-30mm directly linking the left & right arm mounts!
-        with bd.Locations((0.0, 0.0, 2.5)):
-            bd.Box(44.0, 52.0, 8.0, mode=bd.Mode.SUBTRACT)
-        for x_bay in (-56.0, 56.0):
-            with bd.Locations((x_bay, 0.0, 2.5)):
-                bd.Box(34.0, 48.0, 8.0, mode=bd.Mode.SUBTRACT)
+        # 3. Three full-span stiffening cross-ties at X = -26.5, 0.0, +26.5 mm (Z = 0..7.0 mm -> rigid H-frame bridge!)
+        for x_brace, w_brace in ((-26.5, 7.0), (0.0, 10.0), (26.5, 7.0)):
+            with bd.Locations((x_brace, 0.0, 3.5)):
+                bd.Box(w_brace, 70.0, 7.0)
 
-        # 4. Stepped Lap-Joint Pockets for Left & Right Side Frames (X = -40.2..+40.2 mm -> 80.4mm wide, Z = 5.0..10.0 mm)
+        # 4. Stepped Lap-Joint Pockets for Left & Right Arms (X = -30.2..+30.2 mm -> 60.4 mm wide, Z = 7.0..12.0 mm)
         for y_sign in (-1, 1):
-            with bd.Locations((0.0, y_sign * 36.0, 7.5)):
-                bd.Box(80.4, 7.6, 5.2, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((0.0, y_sign * 38.25, 9.5)):
+                bd.Box(60.4, 9.0, 5.2, mode=bd.Mode.SUBTRACT)
 
-        # 5. 4x Vertical M3 Clearance Holes (d = 3.4 mm) + Bottom Counterbores (d = 6.4 mm, Z = 0..2.8 mm)
-        #    at (X = +-28.0 mm, Y = +-36.0 mm) — wide 56mm stance eliminates arm twist!
-        for x_hole in (-28.0, 28.0):
+        # 5. 4x Vertical M3 Clearance Holes (d=3.4mm) + Bottom Counterbores (d=6.4mm, Z=0..3.0mm) at (X=+-20, Y=+-38.25)
+        for x_hole in (-20.0, 20.0):
             for y_sign in (-1, 1):
-                yh = y_sign * 36.0
-                with bd.Locations((x_hole, yh, 2.5)):
-                    bd.Cylinder(radius=1.7, height=6.0, mode=bd.Mode.SUBTRACT)
-                with bd.Locations((x_hole, yh, 1.4)):
-                    bd.Cylinder(radius=3.2, height=2.9, mode=bd.Mode.SUBTRACT)
+                yh = y_sign * 38.25
+                with bd.Locations((x_hole, yh, 3.5)):
+                    bd.Cylinder(radius=1.7, height=8.0, mode=bd.Mode.SUBTRACT)
+                with bd.Locations((x_hole, yh, 1.5)):
+                    bd.Cylinder(radius=3.2, height=3.0, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "base_cradle"

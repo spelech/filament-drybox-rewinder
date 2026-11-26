@@ -72,13 +72,12 @@ def main() -> None:
     export_stl(anchor, "spring_anchor_hub_flat.stl")
     export_stl(coupler, "series_coupler_flat.stl")
 
-    # Plate 1 (PLA or PETG, MK3.5S 250x210mm bed): Rigid Floor Base (vertical on left) + antiparallel arms nested at Y=0!
-    # At Y=0, arm_r (wide foot at -Y) and arm_l (wide foot at +Y) interlock cleanly at 68mm X-pitch -> 235.5 x 168.0 mm!
-    p1_base = bd.Pos(-78.0, 0.0, 0.0) * bd.Rot(0.0, 0.0, 90.0) * base
+    # Plate 1 (PLA or PETG, MK3.5S 250x210mm bed): Upside-Down Lid-Base (211.8x84.5mm) + antiparallel J-hook arms below!
+    p1_base = bd.Pos(0.0, 52.0, 0.0) * base
     p1_base.label = "base_cradle"
-    p1_arm_r = bd.Pos(10.0, 0.0, 0.0) * arm_r
+    p1_arm_r = bd.Pos(38.0, -28.0, 0.0) * bd.Rot(0.0, 0.0, 90.0) * arm_r
     p1_arm_r.label = "spool_arm_right"
-    p1_arm_l = bd.Pos(81.0, 0.0, 0.0) * arm_l
+    p1_arm_l = bd.Pos(-38.0, -81.0, 0.0) * bd.Rot(0.0, 0.0, 90.0) * arm_l
     p1_arm_l.label = "spool_arm_left"
     p1_parts = [p1_base, p1_arm_l, p1_arm_r]
     verify_plate_clearances(p1_parts, "plate1_frame_and_arms", min_gap_mm=5.0)

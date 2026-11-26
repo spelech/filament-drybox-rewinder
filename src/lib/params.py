@@ -2,31 +2,33 @@
 
 from __future__ import annotations
 
-# --- Right-Side-Up Wildone 4L Cereal Box Interior Floor & Wall Interface (v8.0) ---
-# Floor interior measures ~198-205 mm long x 80-82 mm wide (tapering outward ~1.5 deg to ~84.5 mm at lid).
-BASE_FLOOR_LEN = 168.0         # Compact, rigid floor platform (sits dead-flat inside ~198mm floor length)
-BASE_FLOOR_WID = 79.0          # Clears narrowest ~80-82mm bottom floor width with 1-3mm margin
-BASE_FLOOR_RAD = 14.0          # Matches rounded interior bottom corners of Wildone 4L container
-BASE_FLOOR_THICK = 5.0         # Solid floor height (stepped arm lap-joint shelf at Z = 5.0 mm)
-BASE_RIM_HEIGHT = 10.0         # Perimeter stiffening wall + arm lap-joint pocket walls (Z = 0..10.0 mm)
+# --- Upside-Down Wildone 4L Cereal Box Lid-Recess Interface (v8.1: Non-Destructive + Thread1 Cap) ---
+COLLAR_OUTER_LEN = 211.8       # Exact Wildone 4L lid recess outer length (measured from Full_Design_v2.3mf)
+COLLAR_OUTER_WID = 84.5        # Exact Wildone 4L lid recess outer width (wider end of container!)
+COLLAR_OUTER_RAD = 18.0
+COLLAR_WALL = 5.0
+COLLAR_INNER_LEN = COLLAR_OUTER_LEN - 2 * COLLAR_WALL  # 201.8 mm
+COLLAR_INNER_WID = COLLAR_OUTER_WID - 2 * COLLAR_WALL  # 74.5 mm
+COLLAR_INNER_RAD = COLLAR_OUTER_RAD - COLLAR_WALL      # 13.0 mm
+BASE_FLOOR_THICK = 4.0
+BASE_RIM_HEIGHT = 12.0         # 12.0 mm stiffened lid-collar frame (stepped arm lap-joint shelf at Z = 7.0 mm)
 
-# --- Rigid Wall-Braced Side Frames with Bayonet J-Hook Anti-Lift-Off Saddles (0 Top Clips/Screws!) ---
-ARM_OUTER_Y = 39.5             # Outer face at Y = +-39.5 mm (79.0 mm total base width)
-ARM_WEB_THICK = 4.0            # 4.0 mm structural web -> 71.0 mm clear inner span (fits spools up to 70 mm wide!)
-ARM_STABILIZER_Y = 41.0        # Upper wall-kiss stabilizer tabs (82.0 mm span at Z=100mm where box widens to ~83mm)
-AXLE_HEIGHT_Z = 116.0          # Spool bottom: 16.0mm (Ø200) / 13.5mm (Ø205); top: 216-218.5mm (21.5mm lid headroom!)
-TOWER_TOP_Z = 129.0            # Solid 6.5mm anti-lift-off roof directly above the J-hook axle pocket!
+# --- Rigid Flat-Printable Arms with Bayonet J-Hook Anti-Lift-Off Saddles (0 Top Clips/Screws!) ---
+ARM_OUTER_Y = 42.25            # Outer face at Y = +-42.25 mm (84.5 mm full lid width -> 76.5 mm inner span!)
+ARM_WEB_THICK = 4.0            # 4.0 mm structural web
+AXLE_HEIGHT_Z = 122.0          # Spool bottom: 22.0mm (Ø200) / 19.5mm (Ø205); top: 222-224.5mm (15.5-18mm headroom!)
+TOWER_TOP_Z = 135.0            # Solid 6.5mm anti-lift-off roof directly above the Bayonet J-hook axle pocket!
 
-# --- Off-The-Shelf Local Hardware Store Components (v8.0: Home Depot + User's 608RS Bearings) ---
+# --- Off-The-Shelf Local Hardware Store Components (v8.1: Home Depot + User's 608RS Bearings) ---
 # 1. User's 608RS Double-Sealed Ball Bearings (8mm ID x 22mm OD x 7mm Wide, Qty 2)
 BEARING_ID = 8.0
 BEARING_OD = 22.0
 BEARING_WID = 7.0
 BEARING_FIT_CLEARANCE = 0.20   # Bore = 22.2 mm diameter
 
-# 2. Home Depot Everbilt 5/16"-18 x 36" Zinc-Plated Threaded Rod (cut to 75.0 mm long -> 12 axles per rod!)
+# 2. Home Depot Everbilt 5/16"-18 x 36" Zinc-Plated Threaded Rod (cut to 80.0 mm long -> 11 axles per rod!)
 AXLE_PIN_DIA = 7.9375          # 5/16 in. (7.9375 mm) -> 0.06 mm slip fit in 608RS (8.00 mm ID)
-AXLE_PIN_LEN = 75.0            # Y = -37.5 to +37.5 mm (enclosed inside 79.0 mm cradle width!)
+AXLE_PIN_LEN = 80.0            # Y = -40.0 to +40.0 mm (enclosed inside 84.5 mm lid-base width!)
 
 # 3. Home Depot Everbilt 5/16"-18 Zinc Hex Nuts (Qty 2; replaces both McMaster 9506T4 shaft collars!)
 HEX_NUT_AF = 12.70             # 1/2 in. (12.70 mm) across flats

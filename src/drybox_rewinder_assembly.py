@@ -39,9 +39,9 @@ def drybox_rewinder_assembly() -> bd.Compound:
     axle.label = "threaded_rod_5_16_18"
 
     # 3. 2x Home Depot Everbilt 5/16"-18 Zinc Hex Nuts (1/2" AF x 6.75mm thick, zero shaft collars!)
-    #    - Nut #1 (z_axle = -34.40mm -> Y = +31.025..+37.775mm): slides into spool_arm_right Bayonet J-hook hex track
+    #    - Nut #1 (z_axle = -35.75mm -> Y = +32.375..+39.125mm): slides into spool_arm_right Bayonet J-hook hex track
     #    - Nut #2 (z_axle = -17.00mm -> Y = +13.625..+20.375mm): locks petg_spring_stage1 (or McMaster backup hub)
-    nut_trunnion = (axle_xform * bd.Pos(0.0, 0.0, -34.40)) * m_nut_lock.shaft_collar()
+    nut_trunnion = (axle_xform * bd.Pos(0.0, 0.0, -35.75)) * m_nut_lock.shaft_collar()
     nut_trunnion.label = "hex_nut_5_16_18:trunnion_lock"
 
     nut_spring = (axle_xform * bd.Pos(0.0, 0.0, -17.00)) * m_nut_lock.shaft_collar()

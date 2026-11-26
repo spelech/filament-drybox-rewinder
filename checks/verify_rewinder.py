@@ -18,19 +18,19 @@ def main() -> None:
     bb = shape.bounding_box()
     print(f"Assembly bounding box: min={bb.min}, max={bb.max}, size={bb.size}")
 
-    # 1. Verify right-side-up base platform fits Wildone 4L bottom floor (~198 x 80-82 mm)
-    assert abs(bb.size.X - p.BASE_FLOOR_LEN) < 0.2, f"Expected X={p.BASE_FLOOR_LEN}, got {bb.size.X}"
-    assert bb.size.Y <= 80.0, f"Expected Y <= 80.0 mm for bottom floor clearance, got {bb.size.Y}"
+    # 1. Verify upside-down lid-recess base matches Wildone 4L lid collar (211.8 x 84.5 mm)
+    assert abs(bb.size.X - p.COLLAR_OUTER_LEN) < 0.2, f"Expected X={p.COLLAR_OUTER_LEN}, got {bb.size.X}"
+    assert abs(bb.size.Y - p.COLLAR_OUTER_WID) < 0.2, f"Expected Y={p.COLLAR_OUTER_WID}, got {bb.size.Y}"
 
-    # 2. Verify axle height (116.0mm) clears Z=12mm arm foot even for a 205mm wide spool (R=102.5mm)
+    # 2. Verify axle height (122.0mm) clears Z=14mm arm foot even for a 205mm wide spool (R=102.5mm)
     spool200_bot = p.AXLE_HEIGHT_Z - 100.0
     spool205_bot = p.AXLE_HEIGHT_Z - 102.5
-    assert spool205_bot >= 13.0, f"205mm spool bottom Z={spool205_bot} too low!"
-    print(f"200mm spool bottom clearance: {spool200_bot:.1f} mm | 205mm wide spool bottom: {spool205_bot:.1f} mm (above 12mm foot)")
+    assert spool205_bot >= 18.0, f"205mm spool bottom Z={spool205_bot} too low!"
+    print(f"200mm spool bottom clearance: {spool200_bot:.1f} mm | 205mm wide spool bottom: {spool205_bot:.1f} mm (above 14mm foot)")
 
-    # 3. Verify total height with 205mm spool fits inside 240mm tall Wildone 4L container with >20mm lid headroom
+    # 3. Verify total height with 205mm spool fits inside 240mm tall Wildone 4L container
     spool205_top = p.AXLE_HEIGHT_Z + 102.5
-    assert spool205_top <= 225.0, f"205mm spool top Z={spool205_top} too tall!"
+    assert spool205_top <= 230.0, f"205mm spool top Z={spool205_top} too tall!"
     print(f"200mm spool top: {p.AXLE_HEIGHT_Z + 100.0:.1f} mm | 205mm top: {spool205_top:.1f} mm (headroom: {240.0 - spool205_top:.1f} mm)")
 
     # 4. Verify each component STEP has 0 topology errors and positive volume
