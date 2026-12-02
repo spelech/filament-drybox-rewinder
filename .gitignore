@@ -1,6 +1,17 @@
-# Generated CAD outputs & caches
+# Generated CAD caches & temporary workspaces
 /STEP/*.step.json
 /tmp/
+/scratch/
+/dist/
 __pycache__/
 *.pyc
+.pytest_cache/
 .cadgen/
+
+# Node / VitePress / Playwright artifacts
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+playwright-report/
+test-results/
+coverage/
