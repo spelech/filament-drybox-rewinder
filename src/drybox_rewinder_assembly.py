@@ -75,14 +75,14 @@ def drybox_rewinder_assembly() -> bd.Compound:
     xk_l, zk_l = p.AXLE_X - 1.80, 116.70
     keeper_knob_l = (bd.Pos(xk_l, -46.85, zk_l) * bd.Rot(90.0, 0.0, 0.0)) * m_nut.m3_thumbwheel()
     keeper_knob_l.label = "m3_thumbwheel:keeper_left"
-    keeper_bolt_l = (bd.Pos(xk_l, -40.20, zk_l) * bd.Rot(90.0, 0.0, 0.0)) * make_m3_keeper_pin()
-    keeper_bolt_l.label = "m3_bolt_16mm:keeper_left"
+    keeper_bolt_l = (bd.Pos(xk_l, -41.00, zk_l) * bd.Rot(90.0, 0.0, 0.0)) * make_m3_keeper_pin()
+    keeper_bolt_l.label = "m3_bolt_12mm:keeper_left"
 
     xk_r, zk_r = p.AXLE_X - 4.20, 115.25
     keeper_knob_r = (bd.Pos(xk_r, 46.85, zk_r) * bd.Rot(-90.0, 0.0, 0.0)) * m_nut.m3_thumbwheel()
     keeper_knob_r.label = "m3_thumbwheel:keeper_right"
-    keeper_bolt_r = (bd.Pos(xk_r, 40.20, zk_r) * bd.Rot(90.0, 0.0, 0.0)) * make_m3_keeper_pin()
-    keeper_bolt_r.label = "m3_bolt_16mm:keeper_right"
+    keeper_bolt_r = (bd.Pos(xk_r, 39.80, zk_r) * bd.Rot(90.0, 0.0, 0.0)) * make_m3_keeper_pin()
+    keeper_bolt_r.label = "m3_bolt_12mm:keeper_right"
 
     nut_spring = (hub_xform * bd.Pos(0.0, 0.0, -21.35)) * m_nut_lock.shaft_collar()
     nut_spring.label = "hex_nut_5_16_18:spring_lock"
@@ -126,7 +126,7 @@ def drybox_rewinder_assembly() -> bd.Compound:
     cone_clamp = (hub_xform * bd.Pos(0.0, 0.0, -21.00)) * m_nut.spool_nut()
     cone_clamp.label = "spool_cone_clamp"
 
-    thumbwheel = (hub_xform * bd.Pos(12.6, 32.4, -26.00) * bd.Rot(0.0, 90.0, 0.0)) * m_nut.m3_thumbwheel()
+    thumbwheel = (hub_xform * bd.Pos(8.0, 32.4, -26.00) * bd.Rot(0.0, 90.0, 0.0)) * m_nut.m3_thumbwheel()
     thumbwheel.label = "m3_thumbwheel"
 
     return bd.Compound(

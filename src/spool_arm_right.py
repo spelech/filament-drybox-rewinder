@@ -92,12 +92,21 @@ def make_spool_arm_right() -> bd.Part:
                 bd.RegularPolygon(radius=3.2, side_count=6, major_radius=True)
         bd.extrude(amount=1.2, mode=bd.Mode.SUBTRACT)
 
-        # 6. Captive External M3x16mm Keeper Bolt Bore at (xc - 4.20, Z = 115.25 mm):
+        # 6. Captive External M3x12mm Keeper Bolt Bore at (xc - 4.20, Z = 115.25 mm):
         #    - Ø4.00mm brass heat-set insert bore in the 4.0mm outer wall (Y = +38.22..+42.24 mm)
-        #    - Ø3.40mm clearance bore so the steel M3 bolt sits 0.34mm snug beneath the 5/16"-18 hex nut!
+        #    - Blind Ø3.40mm double-shear receiver bore stopping at Y = +33.00 mm (zero inboard bolt protrusion!)
         xk, zk = xc - 4.20, 115.25
-        with bd.Locations((xk, 38.5, zk)):
-            bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=15.0, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((xk, 38.80, zk)):
+            bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=10.80, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((xk, 33.40, zk)):
+            bd.Cone(
+                bottom_radius=p.M3_CLEAR_DIA / 2.0,
+                top_radius=0.20,
+                height=1.50,
+                rotation=(90.0, 0.0, 0.0),
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                mode=bd.Mode.SUBTRACT,
+            )
         with bd.Locations((xk, 40.50, zk)):
             bd.Cylinder(radius=p.M3_INSERT_BORE_DIA / 2.0, height=4.80, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
 

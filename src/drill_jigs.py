@@ -25,6 +25,9 @@ def make_drill_jig_sidewall() -> bd.Part:
                 bd.Rectangle(48.0, 10.0)
             with bd.Locations((0.0, 58.0)):
                 bd.Rectangle(14.0, 102.0)
+            # Integrated Spout-Flap Bulkhead Drill Template on stem (34 x 20 mm stadium at Y = 52.0 mm, 0 extra parts!)
+            with bd.Locations((0.0, 52.0)):
+                bd.RectangleRounded(34.0, 20.0, 8.0)
             with bd.Locations((0.0, 118.0)):
                 bd.RectangleRounded(48.0, 39.0, 6.0)
         bd.extrude(amount=3.2)
@@ -32,6 +35,16 @@ def make_drill_jig_sidewall() -> bd.Part:
         # Zero-overhang Rim Stop Ledge at Y = -1.8 mm (clears 4mm rolled bin lip cleanly, 0 supports!)
         with bd.Locations((0.0, -1.8, 5.5)):
             bd.Box(48.0, 3.6, 11.0)
+
+        # Integrated Spout-Flap Drill Bushings: center Ø4.2 mm PTFE hole + 2x Ø3.25 mm M3 holes at X = +-11.5 mm
+        for x_sp, r_outer, r_drill in [
+            (0.0, 4.2, 2.125),
+            (-11.5, 3.8, 1.625),
+            (11.5, 3.8, 1.625),
+        ]:
+            with bd.Locations((x_sp, 52.0, 3.25)):
+                bd.Cylinder(radius=r_outer, height=6.5)
+                bd.Cylinder(radius=r_drill, height=10.0, mode=bd.Mode.SUBTRACT)
 
         # Chiral 3x Mounting Bushings (+6.0 upper hole keys Left vs Right walls automatically!) + 2x Keeper Bushings
         for xh, yh, r_b in [
@@ -45,6 +58,16 @@ def make_drill_jig_sidewall() -> bd.Part:
                 bd.Cylinder(radius=r_b, height=6.5)
             with bd.Locations((xh, yh, 3.25)):
                 bd.Cylinder(radius=1.625, height=10.0, mode=bd.Mode.SUBTRACT)
+
+        # Poka-Yoke Keeper Bushing Callout Marks: 'L' beside (-1.80, 107.50) and Hex beside (+4.20, 106.05)
+        with bd.Locations((-7.6, 107.5, 3.0)):
+            bd.Box(1.1, 4.6, 1.4, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((-6.5, 105.7, 3.0)):
+            bd.Box(3.2, 1.1, 1.4, mode=bd.Mode.SUBTRACT)
+        with bd.BuildSketch(bd.Plane.XY.offset(2.3)):
+            with bd.Locations((9.8, 106.05)):
+                bd.RegularPolygon(radius=2.4, side_count=6, major_radius=True)
+        bd.extrude(amount=1.4, mode=bd.Mode.SUBTRACT)
 
         # Axle centerline sight hole at (0.0, 112.80)
         with bd.Locations((0.0, 112.80, 1.6)):

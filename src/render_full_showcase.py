@@ -187,9 +187,9 @@ def build_live_assembly_children() -> list[bd.Part]:
         puck_left,
         puck_right,
         place(bd.Pos(p.AXLE_X - 1.80, -46.85, 116.70) * bd.Rot(90.0, 0.0, 0.0), m_nut.make_m3_thumbwheel(), "m3_thumbwheel:keeper_left"),
-        place(bd.Pos(p.AXLE_X - 1.80, -40.20, 116.70) * bd.Rot(90.0, 0.0, 0.0), kpin, "m3_bolt_16mm:keeper_left"),
+        place(bd.Pos(p.AXLE_X - 1.80, -41.00, 116.70) * bd.Rot(90.0, 0.0, 0.0), kpin, "m3_bolt_12mm:keeper_left"),
         place(bd.Pos(p.AXLE_X - 4.20, 46.85, 115.25) * bd.Rot(-90.0, 0.0, 0.0), m_nut.make_m3_thumbwheel(), "m3_thumbwheel:keeper_right"),
-        place(bd.Pos(p.AXLE_X - 4.20, 40.20, 115.25) * bd.Rot(90.0, 0.0, 0.0), kpin, "m3_bolt_16mm:keeper_right"),
+        place(bd.Pos(p.AXLE_X - 4.20, 39.80, 115.25) * bd.Rot(90.0, 0.0, 0.0), kpin, "m3_bolt_12mm:keeper_right"),
         place(axle_xform, m_axle.make_axle_shaft(), "threaded_rod_5_16_18"),
         place(axle_xform * bd.Pos(0.0, 0.0, -34.70) * bd.Rot(0.0, 0.0, 30.0), m_nut_lock.make_shaft_collar(), "hex_nut_5_16_18:trunnion_lock"),
         place(hub_xform * bd.Pos(0.0, 0.0, -21.35), m_nut_lock.make_shaft_collar(), "hex_nut_5_16_18:spring_lock"),
@@ -205,7 +205,7 @@ def build_live_assembly_children() -> list[bd.Part]:
         place(hub_xform * bd.Pos(0.0, 0.0, 17.50), m_clutch.make_torsion_spring(), "clutch_ring"),
         place(hub_xform * bd.Pos(0.0, 0.0, 19.225), m_drum.make_rewinder_drum(), "pvc_cap_fixed_clutch"),
         place(hub_xform * bd.Pos(0.0, 0.0, -21.00), m_nut.make_spool_nut(), "spool_cone_clamp"),
-        place(hub_xform * bd.Pos(12.6, 32.4, -26.00) * bd.Rot(0.0, 90.0, 0.0), m_nut.make_m3_thumbwheel(), "m3_thumbwheel"),
+        place(hub_xform * bd.Pos(8.0, 32.4, -26.00) * bd.Rot(0.0, 90.0, 0.0), m_nut.make_m3_thumbwheel(), "m3_thumbwheel"),
     ]
 
 
@@ -248,7 +248,7 @@ def build_exploded_view(assy: bd.Compound) -> bd.Compound:
     offsets_y = {
         "trunnion_puck_left": -95.0,
         "m3_thumbwheel:keeper_left": -118.0,
-        "m3_bolt_16mm:keeper_left": -108.0,
+        "m3_bolt_12mm:keeper_left": -108.0,
         "bearing_608:left": -58.0,
         "pvc_cap_fixed_clutch": -42.0,
         "clutch_ring": -18.0,
@@ -265,7 +265,7 @@ def build_exploded_view(assy: bd.Compound) -> bd.Compound:
         "bearing_608:right": 124.0,
         "hex_nut_5_16_18:trunnion_lock": 136.0,
         "trunnion_puck_right": 156.0,
-        "m3_bolt_16mm:keeper_right": 170.0,
+        "m3_bolt_12mm:keeper_right": 170.0,
         "m3_thumbwheel:keeper_right": 182.0,
         "threaded_rod_5_16_18": 35.0,
     }
