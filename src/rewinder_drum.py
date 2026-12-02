@@ -1,4 +1,12 @@
-"""Universal Spool Rewinder Drum (v8.0: 45.6mm x 41.8mm Chamber, 12 Detents, Micro-Grip Cone Ribs)."""
+"""Skeletal Fixed-Cone + 12-Detent Clutch End-Cap for 1-1/2" Sch 40 PVC Rewinder Hub (v9.0).
+
+Replaces the slow 64mm full-threaded drum with a fast-printing (~25 min) 25.55mm skeletal cap:
+  - External 48.56 mm ID socket (z_hub = +6.45..+12.60 mm) slips over 1-1/2" Sch 40 PVC pipe (48.26 mm OD)
+    and locks via 2x M3 brass heat-set inserts + M3x8 screws at 0 & 180 deg.
+  - Internal Ø41.80 mm 12-detent clutch bore (z_hub = +12.60..+23.80 mm) gives calibrated 120 N*mm slip.
+  - Left 608RS bearing pocket (z_hub = +24.50..+32.00 mm) + 6 skeletal centering fins (48.3->76.0 mm OD).
+  - Prints 100% flat on +Z flange face (flipped 180 deg) with ZERO supports!
+"""
 
 from __future__ import annotations
 import math
@@ -8,86 +16,134 @@ from lib import params as p
 
 
 def make_rewinder_drum() -> bd.Part:
-    # Drum total length = 64.0 mm (centered at Z=0, z in [-32.0, +32.0])
-    # - Core barrel: 46.0 mm OD (r = 23.0 mm) with Tr46x6 thread (49.3 mm major OD -> fits >= 50 mm ID spools incl. Prusament 51mm)
-    # - Deep 22mm self-centering cone (z = -32.0 to -10.0) tapering from 78mm OD down to 46mm OD with 6 interleaving fingers
-    # - Dual 608RS bearing pockets at both ends (22.2mm ID x 7.5mm deep)
-    # - Internal 45.6mm x 41.8mm ID clutch & 4-stage PETG spring chamber (z = -22.80 to +22.80) with 12 detent pockets.
-    half_h = p.SPRING_HUB_LEN / 2.0  # 32.0 mm
-    barrel_r = p.DRUM_OUTER_DIA / 2.0  # 23.0 mm (46.0 mm OD)
-    bearing_bore_r = (p.BEARING_OD + p.BEARING_FIT_CLEARANCE) / 2.0  # 11.1 mm
-    clutch_r = p.DRUM_INNER_DIA / 2.0  # 20.9 mm (41.8 mm ID)
-    chamber_len = p.DRUM_CHAMBER_LEN   # 45.6 mm
+    # Built in hub coordinates z_hub in [+6.45, +32.00] (height = 25.55 mm), then centered at Z = 0 (offset -19.225 mm)
+    z_min = 6.45
+    z_max = 32.00
+    z_mid = (z_min + z_max) / 2.0        # 19.225 mm
+    r_socket = p.PVC_SOCKET_ID / 2.0     # 24.28 mm (0.15 mm/side slip fit over 48.26 mm PVC OD)
+    r_barrel_slim = 23.60                # Sleek 2.70 mm wall over clutch zone (saves ~12g & ~22m print time!)
+    r_barrel_sock = 26.80                # 53.60 mm outer collar around PVC socket (z_hub = +6.45..+12.80)
+    r_clutch = p.CLUTCH_CHAMBER_DIA / 2.0  # 20.90 mm (41.80 mm 12-detent bore)
+    r_brg = (p.BEARING_OD + p.BEARING_FIT_CLEARANCE) / 2.0  # 11.10 mm
 
-    with bd.BuildPart() as bp:
-        # 1. Main cylindrical body (46.0 mm OD, 64.0 mm long)
-        bd.Cylinder(radius=barrel_r, height=p.SPRING_HUB_LEN)
-
-        # 2. Fixed outer flange rim at bottom end (82 mm OD x 3.5 mm thick at z = -32.0 to -28.5)
-        with bd.Locations((0.0, 0.0, -half_h)):
-            bd.Cylinder(
-                radius=p.DRUM_FLANGE_DIA / 2.0,
-                height=3.5,
-                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
-            )
-
-        # 3. Deep 22mm self-centering cone (z = -32.0 to -10.0, tapering INWARD: 78mm OD at z=-32 -> 46mm OD at z=-10)
-        with bd.Locations((0.0, 0.0, -half_h)):
+    with bd.BuildPart() as cone_bp:
+        with bd.Locations((0.0, 0.0, 10.00)):
             bd.Cone(
-                bottom_radius=p.CONE_MAX_DIA / 2.0,
-                top_radius=barrel_r,
-                height=p.CONE_HEIGHT,
+                bottom_radius=24.50,
+                top_radius=p.CONE_MAX_DIA / 2.0,
+                height=22.00,
                 align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
             )
-
-        # Subtract 6 analytic polar sector windows (centered at 30, 90, 150, 210, 270, 330 deg, 34 deg wide)
-        r_far = 46.0
-        half_rad = math.radians(17.0)
-        pt1 = (r_far * math.cos(-half_rad), r_far * math.sin(-half_rad))
-        pt2 = (r_far * math.cos(half_rad), r_far * math.sin(half_rad))
-        with bd.BuildSketch(bd.Plane.XY.offset(-half_h + 3.5)):
+    with bd.BuildPart() as mask_bp:
+        with bd.BuildSketch(bd.Plane.XY.offset(9.50)):
             for i in range(p.CONE_FINGER_COUNT):
                 with bd.Locations(bd.Rot(0.0, 0.0, i * 60.0 + 30.0)):
-                    bd.Polygon([(0.0, 0.0), pt1, pt2], align=None)
-            bd.Circle(barrel_r + 2.0, mode=bd.Mode.SUBTRACT)
-        bd.extrude(amount=p.CONE_HEIGHT, mode=bd.Mode.SUBTRACT)
+                    bd.Rectangle(82.0, 4.4)
+        bd.extrude(amount=23.00)
+    fins_part = cone_bp.part & mask_bp.part
 
-        # 4. Continuous Coarse Helical Thread (Tr46x6, z = -22.5 to +28.5 -> 51.0 mm threaded span)
-        helix = bd.Helix(pitch=p.THREAD_PITCH, height=51.0, radius=barrel_r, center=(0.0, 0.0, -22.5))
-        with bd.BuildSketch(bd.Plane.XZ) as th_sk:
-            with bd.Locations((barrel_r, -22.5)):
-                bd.RegularPolygon(radius=1.65, side_count=4)
-        bd.sweep(th_sk.sketch, path=helix, is_frenet=True)
+    with bd.BuildPart() as bp:
+        # 1. Slim clutch housing (r = 23.60 mm, full height) + 45-deg beveled flare to PVC socket collar (r = 26.80 mm)
+        with bd.Locations((0.0, 0.0, z_min)):
+            bd.Cylinder(radius=r_barrel_slim, height=z_max - z_min, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+        with bd.Locations((0.0, 0.0, z_min)):
+            bd.Cylinder(radius=r_barrel_sock, height=12.80 - z_min, align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN))
+        with bd.Locations((0.0, 0.0, 12.80)):
+            bd.Cone(
+                bottom_radius=r_barrel_sock,
+                top_radius=r_barrel_slim,
+                height=3.20,
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+            )
 
-        # Trim any thread overhang beyond barrel ends
-        for z_pos in (-half_h - 5.0, half_h + 5.0):
-            with bd.Locations((0.0, 0.0, z_pos)):
-                bd.Cylinder(radius=30.0, height=10.0, mode=bd.Mode.SUBTRACT)
+        # 2. Skeletal outer flange ring at z_hub = +29.20..+32.00 mm (80.0 mm OD, 6 large lightening windows!)
+        with bd.BuildSketch(bd.Plane.XY.offset(29.20)):
+            bd.Circle(p.CONE_FLANGE_DIA / 2.0)
+            for i in range(6):
+                ang = math.radians(i * 60.0)
+                with bd.Locations((32.2 * math.cos(ang), 32.2 * math.sin(ang))):
+                    bd.Circle(5.6, mode=bd.Mode.SUBTRACT)
+        bd.extrude(amount=2.80)
 
-        # 5. Through clearance bore for axle & bearing inner race (15.0 mm diameter)
-        bd.Cylinder(radius=7.5, height=p.SPRING_HUB_LEN + 4.0, mode=bd.Mode.SUBTRACT)
+        # 3. Add 6 Skeletal Conical Centering Fins
+        bd.add(fins_part)
 
-        # 6. Internal clutch & 4-stage spring chamber (41.8 mm ID, z from -22.80 to +22.80 -> 45.6 mm long)
-        bd.Cylinder(radius=clutch_r, height=chamber_len, mode=bd.Mode.SUBTRACT)
+        # 4. 2x 45-Deg Support-Free Radial M3 Brass Heat-Set Bosses at 0 & 180 deg (taper cleanly down to z_hub = +19.0!)
+        for x_sign in (-1, 1):
+            with bd.BuildSketch(bd.Plane.XZ):
+                pts_b = [
+                    (x_sign * 22.0, z_min),
+                    (x_sign * 29.2, z_min),
+                    (x_sign * 29.2, 12.80),
+                    (x_sign * 22.5, 19.50),
+                    (x_sign * 22.0, 19.50),
+                    (x_sign * 22.0, z_min),
+                ]
+                with bd.BuildLine():
+                    bd.Polyline(pts_b)
+                bd.make_face()
+            bd.extrude(amount=4.8, both=True)
 
-        # 12 sloped clutch detent pockets inside the 41.8 mm chamber wall (at i * 30.0 deg)
-        # Pocket bottom reaches r = 21.70 mm -> clears clutch_ring r_tip = 21.40 mm at rest (0.30 mm clearance),
-        # and requires delta = 0.50 mm radial pawl deflection to climb the 20.90 mm land -> ~120 N*mm slip torque!
+        # 5. Through clearance bore (r = 9.50 mm -> gives 1.6mm solid bearing shoulder w/ 45-deg bevel, 0 overhang!)
+        with bd.Locations((0.0, 0.0, z_mid)):
+            bd.Cylinder(radius=9.50, height=30.0, mode=bd.Mode.SUBTRACT)
+
+        # 6. Left 608RS Bearing Pocket at +Z flange end (z_hub = +24.50..+32.00 mm) + 45-deg print-friendly chamfer!
+        with bd.Locations((0.0, 0.0, 28.35)):
+            bd.Cylinder(radius=r_brg, height=7.70, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0.0, 0.0, 22.90)):
+            bd.Cone(
+                bottom_radius=9.50,
+                top_radius=r_brg,
+                height=1.60,
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                mode=bd.Mode.SUBTRACT,
+            )
+
+        # 7. Internal Ø41.80 mm 12-Detent Clutch Bore (z_hub = +15.80..+23.00 mm) + Poka-Yoke Ø44.00 mm Outer Step
+        #    (Blocks clutch_ring if dropped in upside-down while accepting its Ø43.20mm -Z collar right-way-up!)
+        with bd.Locations((0.0, 0.0, 14.50)):
+            bd.Cylinder(radius=r_clutch, height=17.00, mode=bd.Mode.SUBTRACT)
         for i in range(12):
             ang = math.radians(i * 30.0)
-            cx = (clutch_r - 0.65) * math.cos(ang)
-            cy = (clutch_r - 0.65) * math.sin(ang)
-            with bd.Locations((cx, cy, 0.0)):
-                bd.Cylinder(radius=1.45, height=chamber_len, mode=bd.Mode.SUBTRACT)
+            cx = (r_clutch - 0.65) * math.cos(ang)
+            cy = (r_clutch - 0.65) * math.sin(ang)
+            with bd.Locations((cx, cy, 19.45)):
+                bd.Cylinder(radius=1.45, height=7.10, mode=bd.Mode.SUBTRACT)
 
-        # 7. Dual 608RS Bearing Pockets at z = -32.0..-24.5 and z = +24.5..+32.0 (22.2 mm diameter, 7.5 mm deep)
-        for z_sign in (-1, 1):
-            with bd.Locations((0.0, 0.0, z_sign * (half_h - 3.75))):
-                bd.Cylinder(radius=bearing_bore_r, height=7.5, mode=bd.Mode.SUBTRACT)
+        # 8. External PVC Pipe Socket (Ø48.56 mm ID, z_hub = +6.00..+12.60 mm) + Poka-Yoke Ø44.0mm Clutch Collar Step
+        with bd.Locations((0.0, 0.0, 9.30)):
+            bd.Cylinder(radius=r_socket, height=6.60, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0.0, 0.0, 12.60)):
+            bd.Cone(
+                bottom_radius=r_socket,
+                top_radius=22.00,
+                height=2.28,
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                mode=bd.Mode.SUBTRACT,
+            )
+        with bd.Locations((0.0, 0.0, 14.88)):
+            bd.Cone(
+                bottom_radius=22.00,
+                top_radius=r_clutch,
+                height=1.10,
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                mode=bd.Mode.SUBTRACT,
+            )
 
-    part = bp.part
-    part.label = "rewinder_drum"
-    part.color = bd.Color(0.28, 0.32, 0.38)
+        # 9. 2x Radial M3 Heat-Set Insert Bores at z_hub = +8.95 mm (exact 3.50mm from PVC end -> 100% symmetric PVC!)
+        for x_sign in (-1, 1):
+            with bd.Locations((x_sign * 26.80, 0.0, 8.95)):
+                bd.Cylinder(
+                    radius=p.M3_INSERT_BORE_DIA / 2.0,
+                    height=7.0,
+                    rotation=(0.0, 90.0, 0.0),
+                    mode=bd.Mode.SUBTRACT,
+                )
+
+    part = bd.Pos(0.0, 0.0, -z_mid) * bp.part
+    part.label = "pvc_cap_fixed_clutch"
+    part.color = bd.Color(0.26, 0.32, 0.40)
     return part
 
 

@@ -1,0 +1,116 @@
+{
+  "spring_fresh_at_120nmm": {
+    "spool_turns": 2.5306829729737004,
+    "spring_turns_total": 2.5306829729737004,
+    "turns_per_stage": 0.6326707432434251,
+    "max_strain_pct": 1.7990667341316695,
+    "yield_utilization_pct": 78.90643570752937,
+    "stress_mpa": 37.78040141676506,
+    "torque_spring_nmm": 120.00000000000001,
+    "torque_spool_nmm": 120.00000000000001,
+    "torque_spool_inlbf": 1.0620897678271768,
+    "coil_bind_margin_turns": 0.057970468380982076
+  },
+  "spring_30d_at_120nmm": {
+    "spool_turns": 2.5306829729737004,
+    "spring_turns_total": 2.5306829729737004,
+    "turns_per_stage": 0.6326707432434251,
+    "max_strain_pct": 1.7990667341316695,
+    "yield_utilization_pct": 78.90643570752937,
+    "stress_mpa": 37.78040141676506,
+    "torque_spring_nmm": 86.4,
+    "torque_spool_nmm": 86.4,
+    "torque_spool_inlbf": 0.7647046328355672,
+    "coil_bind_margin_turns": 0.057970468380982076
+  },
+  "mechanical_audit": {
+    "pvc_split_collar_slip_nmm": 1853.2,
+    "pvc_split_collar_sf": 15.44,
+    "spool_cone_slick_slip_nmm": 208.6,
+    "spool_cone_slick_sf": 1.74,
+    "sidewall_pp_bearing_stress_mpa": 0.486,
+    "sidewall_pp_sf": 61.7
+  },
+  "scenarios": {
+    "Downward Lid PTFE (0.30N, Steady)": [
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (Fresh, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.38
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.38
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 0.5t Min Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.38
+      }
+    ],
+    "Standard PTFE (0.55N, Steady)": [
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (Fresh, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.62
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.62
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 0.5t Min Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.62
+      }
+    ],
+    "High-Drag Buffer (0.85N, Steady)": [
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (Fresh, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 10.0,
+        "max_pull_n": 3.93
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.93
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 0.5t Min Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.93
+      }
+    ],
+    "Cold-Start 1st Pull (0.35N Lid Port)": [
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (Fresh, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.43
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 1.0t Preload)",
+        "passes": 8,
+        "max_slack_mm": 0.0,
+        "max_pull_n": 3.43
+      },
+      {
+        "arch": "v9.0 PVC + PETG 4-Stg (30d Creep, 0.5t Min Preload)",
+        "passes": 5,
+        "max_slack_mm": 145.0,
+        "max_pull_n": 3.06
+      }
+    ]
+  }
+}

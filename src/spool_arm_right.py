@@ -1,4 +1,9 @@
-"""Upside-Down Flat-Printable Right (+Y) A-Frame Arm with Bayonet J-Hook 5/16"-18 Hex-Nut Saddle (v8.1)."""
+"""Draft-Compensated Rigid Right (+Y) Sidewall Hex-Slot Puck + Captive External M3 Keeper Bolt Bore (v9.4).
+
+Solid, non-flexing 5/16"-18 Hex-Slot trunnion conformed to the caliper-measured 4L bin draft at X = +2.0 mm.
+An external M3x16mm thumb-bolt threads through a captive M3 brass heat-set insert in the 4.0mm outer puck
+wall at (xc - 4.20, Z = 115.25 mm), passing directly beneath the lower-left 30-deg flat of the steel hex nut.
+"""
 
 from __future__ import annotations
 import math
@@ -8,85 +13,97 @@ from lib import params as p
 
 
 def make_spool_arm_right() -> bd.Part:
-    # Flat-printable Right (+Y) A-frame for Upside-Down Wildone 4L Lid-Base (84.5 mm wide):
-    # - Outer flat face at Y = +42.25 mm (prints 100% flat on bed with ZERO supports!).
-    # - 8.0 mm thick bottom foot (X = -30..+30 mm, Y = +34.25..+42.25 mm, Z = 7..14 mm) with coaxial M3 nut pockets.
-    # - Bayonet J-Hook 5/16"-18 Hex-Nut Saddle (Y = +31.0..+42.25 mm, Z = 108.0..135.0 mm):
-    #   Drop hex nut down rear chute (X = -15.5 mm), slide +X into 13.05 mm tall horizontal hex channel to X = 0.0!
-    #   Captive horizontal flats lock rotation (zero shaft collars!) and solid 6.5 mm top roof retains spool (0 clips!).
-    y_outer = p.ARM_OUTER_Y     # +42.25 mm
-    web_thick = p.ARM_WEB_THICK # 4.0 mm (Y = +38.25..+42.25 mm)
-    foot_thick = 8.0            # Y = +34.25..+42.25 mm (centered at Y = +38.25 mm!)
-    z_bot = 7.0
-    z_foot_top = 14.0
-    z_top = p.TOWER_TOP_Z       # 135.0 mm
+    xc = p.AXLE_X                        # +2.0 mm
+    zc = p.AXLE_HEIGHT_Z                 # 122.0 mm
+    hex_w = p.HEX_NUT_POCKET_AF + 0.05   # 13.10 mm across vertical flats
+    hex_r_major = hex_w / math.sqrt(3.0)
+
+    # Outward normal on +Y wall: (-d|Y|/dX, +1.0, -d|Y|/dZ) = (-0.01243, +1.0, +0.03138)
+    nx, ny, nz = -p.WALL_DRAFT_DX, 1.0, -p.WALL_DRAFT_DZ
+    n_len = math.sqrt(nx * nx + ny * ny + nz * nz)
+    cut_plane = bd.Plane(
+        origin=(xc, p.WALL_CENTER_Y, zc),
+        x_dir=(1.0, p.WALL_DRAFT_DX, 0.0),
+        z_dir=(nx / n_len, ny / n_len, nz / n_len),
+    )
+    with bd.BuildPart() as trim_bp:
+        with bd.BuildSketch(cut_plane):
+            bd.Rectangle(90.0, 90.0)
+        bd.extrude(amount=25.0)
+    wall_trim = trim_bp.part
+
+    # Smooth flared 13.10mm vertical-flat Hex-Nut U-slot cutter (cuts Y = +31.80..+38.22 mm -> leaves 4.0mm outer wall!)
+    with bd.BuildPart() as slot_bp:
+        with bd.BuildSketch(bd.Plane.XZ.offset(-38.22)):
+            with bd.Locations((xc, zc)):
+                with bd.Locations(bd.Rot(0.0, 0.0, 30.0)):
+                    bd.RegularPolygon(radius=hex_r_major, side_count=6, major_radius=True)
+            pts = [
+                (xc - 9.25, 99.0),
+                (xc + 9.25, 99.0),
+                (xc + hex_w / 2.0, 108.5),
+                (xc + hex_w / 2.0, zc),
+                (xc - hex_w / 2.0, zc),
+                (xc - hex_w / 2.0, 108.5),
+            ]
+            bd.Polygon(*pts, align=None)
+        bd.extrude(amount=6.50)  # Extrudes -Y from +38.22 to +31.72 mm
+    slot_cutter = slot_bp.part
 
     with bd.BuildPart() as bp:
-        # 1. 4.0 mm thick main A-frame web (Y = +38.25..+42.25 mm)
-        with bd.BuildSketch(bd.Plane.XZ):
-            with bd.BuildLine():
-                pts = [
-                    (-30.0, z_bot),
-                    (30.0, z_bot),
-                    (15.0, z_top),
-                    (-26.0, z_top),
-                    (-30.0, z_bot),
-                ]
-                bd.Polyline(pts)
-            bd.make_face()
-            bd.fillet(bd.vertices(), radius=2.0)
+        # 1. Rigid solid puck body (48.0 x 44.0 mm, X = [-22..+26] mm, Z = [100..144] mm, Y = +35.50..+44.50 mm)
+        with bd.BuildSketch(bd.Plane.XZ.offset(-44.50)):
+            with bd.Locations((xc, 122.0)):
+                bd.RectangleRounded(48.0, 44.0, 7.0)
+        bd.extrude(amount=9.00)
 
-            # Dual A-frame truss windows exposing M3 hex-nut pockets at X = +-20.0 mm
-            with bd.BuildLine():
-                w_r = [(5.5, z_foot_top), (24.5, z_foot_top), (10.5, 102.0), (5.5, 102.0), (5.5, z_foot_top)]
-                bd.Polyline(w_r)
-            bd.make_face(mode=bd.Mode.SUBTRACT)
-            with bd.BuildLine():
-                w_l = [(-5.5, z_foot_top), (-24.5, z_foot_top), (-18.5, 102.0), (-5.5, 102.0), (-5.5, z_foot_top)]
-                bd.Polyline(w_l)
-            bd.make_face(mode=bd.Mode.SUBTRACT)
+        # 2. Rigid central hex-saddle boss (24.0 mm wide, Z = 100.0..133.5 mm, Y = +32.30..+44.50 mm)
+        with bd.BuildSketch(bd.Plane.XZ.offset(-44.50)):
+            with bd.Locations((xc, 116.75)):
+                bd.RectangleRounded(24.0, 33.5, 3.5)
+        bd.extrude(amount=12.20)
 
-        bd.extrude(amount=web_thick)
-        bp.part = bd.Pos(0.0, y_outer, 0.0) * bp.part
+        # 3. Trim outer back surface cleanly to exact caliper-measured container draft plane
+        bp.part = bp.part - wall_trim
 
-        # 2. 8.0 mm thick x 7.0 mm tall bottom mounting foot (X = -30..+30 mm, Y = +34.25..+42.25 mm, Z = 7..14 mm)
-        with bd.Locations((0.0, y_outer - foot_thick / 2.0, (z_bot + z_foot_top) / 2.0)):
-            bd.Box(60.0, foot_thick, z_foot_top - z_bot)
+        # 4. Subtract rigid flared 5/16"-18 Hex U-slot
+        bp.part = bp.part - slot_cutter
 
-        # 3. Coaxial Vertical M3 Screw Holes (d=3.4mm) + Top-Loading M3 Hex-Nut Pockets at (X = +-20.0, Y = +38.25)
-        for x_hole in (-20.0, 20.0):
-            with bd.Locations((x_hole, 38.25, 9.0)):
-                bd.Cylinder(radius=1.7, height=5.0, mode=bd.Mode.SUBTRACT)
-            with bd.BuildSketch(bd.Plane.XY.offset(11.0)):
-                with bd.Locations((x_hole, 38.25)):
-                    bd.RegularPolygon(radius=3.18, side_count=6, major_radius=True)
-            bd.extrude(amount=3.5, mode=bd.Mode.SUBTRACT)
+        # 5. Chiral 3x Sidewall M3 Bores at (xc +- 17.5, 126.0) & (xc - 6.0, 137.5) -> 12mm offset blocks swapping L/R walls!
+        for dx, zh in [(-17.5, 126.0), (17.5, 126.0), (-6.0, 137.5)]:
+            xh = xc + dx
+            with bd.Locations((xh, 40.0, zh)):
+                bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=12.0, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+            with bd.Locations((xh, 35.50 + 1.85, zh)):
+                bd.Cylinder(radius=p.M3_INSERT_BORE_DIA / 2.0, height=3.80, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+            with bd.Locations((xh, 35.50 + 3.75, zh)):
+                bd.Cone(
+                    bottom_radius=p.M3_INSERT_BORE_DIA / 2.0,
+                    top_radius=p.M3_CLEAR_DIA / 2.0,
+                    height=0.50,
+                    rotation=(-90.0, 0.0, 0.0),
+                    align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                    mode=bd.Mode.SUBTRACT,
+                )
 
-        # 4. Top Bayonet J-Hook Hex Boss (Y = +31.0..+42.25 mm -> 11.25 mm thick, Z = 108.0..135.0 mm)
-        with bd.Locations((-5.75, 36.625, 121.5)):
-            bd.Box(41.5, 11.25, 27.0)
+        # Recessed 'R' / Hex indicator mark on inboard flange (X = xc + 15.5, Z = 136.5)
+        with bd.BuildSketch(bd.Plane.XZ.offset(-36.20)):
+            with bd.Locations((xc + 15.5, 137.0)):
+                bd.RegularPolygon(radius=3.2, side_count=6, major_radius=True)
+        bd.extrude(amount=1.2, mode=bd.Mode.SUBTRACT)
 
-        # 5. Blind Bayonet J-Hook 5/16"-18 Hex-Nut Channel (cuts Y = +30.8..+40.5 mm, leaving 1.75mm solid outer wall)
-        hex_af = p.HEX_NUT_POCKET_AF              # 13.05 mm
-        hex_r_major = hex_af / math.sqrt(3.0)     # 7.534 mm
-        with bd.BuildSketch(bd.Plane.XZ.offset(-40.5)):
-            with bd.Locations((0.0, p.AXLE_HEIGHT_Z)):
-                bd.RegularPolygon(radius=hex_r_major, side_count=6, major_radius=True)
-        bd.extrude(amount=9.8, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((-7.75, 35.65, p.AXLE_HEIGHT_Z)):
-            bd.Box(15.5, 9.8, hex_af, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((-15.5, 35.65, (p.AXLE_HEIGHT_Z + z_top) / 2.0 + 1.0)):
-            bd.Box(15.2, 9.8, z_top - p.AXLE_HEIGHT_Z + 4.0, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((-15.5, 35.65, p.AXLE_HEIGHT_Z)):
-            bd.Box(15.2, 9.8, hex_af, mode=bd.Mode.SUBTRACT)
-
-        # 6. 3.4 mm inspection / push-out port through +Y outer wall at (X = 0.0, Z = 122.0 mm)
-        with bd.Locations((0.0, 41.2, p.AXLE_HEIGHT_Z)):
-            bd.Cylinder(radius=1.7, height=4.0, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        # 6. Captive External M3x16mm Keeper Bolt Bore at (xc - 4.20, Z = 115.25 mm):
+        #    - Ø4.00mm brass heat-set insert bore in the 4.0mm outer wall (Y = +38.22..+42.24 mm)
+        #    - Ø3.40mm clearance bore so the steel M3 bolt sits 0.34mm snug beneath the 5/16"-18 hex nut!
+        xk, zk = xc - 4.20, 115.25
+        with bd.Locations((xk, 38.5, zk)):
+            bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=15.0, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((xk, 40.50, zk)):
+            bd.Cylinder(radius=p.M3_INSERT_BORE_DIA / 2.0, height=4.80, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
 
     part = bp.part
-    part.label = "spool_arm_right"
-    part.color = bd.Color(0.26, 0.29, 0.34)
+    part.label = "trunnion_puck_right"
+    part.color = bd.Color(0.36, 0.44, 0.52)
     return part
 
 

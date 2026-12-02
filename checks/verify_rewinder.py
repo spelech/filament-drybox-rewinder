@@ -1,4 +1,4 @@
-"""Geometric and topological verification of the Wildone 4L Right-Side-Up Drybox Rewinder (v8.0)."""
+"""Geometric and topological verification of the Wildone 4L PVC-Core + M3 Trunnion Rewinder (v9.0)."""
 
 from __future__ import annotations
 import sys
@@ -18,39 +18,37 @@ def main() -> None:
     bb = shape.bounding_box()
     print(f"Assembly bounding box: min={bb.min}, max={bb.max}, size={bb.size}")
 
-    # 1. Verify upside-down lid-recess base matches Wildone 4L lid collar (211.8 x 84.5 mm)
-    assert abs(bb.size.X - p.COLLAR_OUTER_LEN) < 0.2, f"Expected X={p.COLLAR_OUTER_LEN}, got {bb.size.X}"
-    assert abs(bb.size.Y - p.COLLAR_OUTER_WID) < 0.2, f"Expected Y={p.COLLAR_OUTER_WID}, got {bb.size.Y}"
+    # 1. Verify overall Y span including external M3 keeper thumbwheels stays inside the 104.6mm container lid footprint!
+    assert 84.0 <= bb.size.Y <= 101.0, f"Expected Y span in [84.0, 101.0] (< 104.6mm lid), got {bb.size.Y}"
 
-    # 2. Verify axle height (122.0mm) clears Z=14mm arm foot even for a 205mm wide spool (R=102.5mm)
-    spool200_bot = p.AXLE_HEIGHT_Z - 100.0
+    # 2. Verify axle height (122.0mm) clears Z=10mm inner PTFE funnel even for a 205mm wide spool (R=102.5mm)
     spool205_bot = p.AXLE_HEIGHT_Z - 102.5
-    assert spool205_bot >= 18.0, f"205mm spool bottom Z={spool205_bot} too low!"
-    print(f"200mm spool bottom clearance: {spool200_bot:.1f} mm | 205mm wide spool bottom: {spool205_bot:.1f} mm (above 14mm foot)")
-
-    # 3. Verify total height with 205mm spool fits inside 240mm tall Wildone 4L container
     spool205_top = p.AXLE_HEIGHT_Z + 102.5
+    assert spool205_bot >= 18.0, f"205mm spool bottom Z={spool205_bot} too low!"
     assert spool205_top <= 230.0, f"205mm spool top Z={spool205_top} too tall!"
-    print(f"200mm spool top: {p.AXLE_HEIGHT_Z + 100.0:.1f} mm | 205mm top: {spool205_top:.1f} mm (headroom: {240.0 - spool205_top:.1f} mm)")
+    print(f"205mm spool Z range: [{spool205_bot:.1f}, {spool205_top:.1f}] mm (clears lid Z=10mm & container top Z=240mm)")
 
-    # 4. Verify each component STEP has 0 topology errors and positive volume
+    # 3. Verify every v9.0 component STEP has 0 topology errors and positive volume
     for name in (
-        "base_cradle", "spool_arm_left", "spool_arm_right",
+        "base_cradle", "lid_ptfe_bulkhead_outer",
+        "spool_arm_left", "spool_arm_right",
         "axle_shaft", "shaft_collar",
+        "pvc_pipe", "pvc_bearing_plug",
         "petg_spring_stage1", "petg_spring_stage2", "petg_spring_stage3", "petg_spring_stage4",
-        "clutch_drive_disc", "spring_anchor_hub", "series_coupler", "mcmaster_spring",
-        "torsion_spring", "rewinder_drum", "spool_nut", "bearing_608",
+        "clutch_drive_disc", "torsion_spring",
+        "rewinder_drum", "spool_nut", "m3_thumbwheel", "bearing_608",
+        "drill_jig_sidewall", "drill_jig_pvc",
     ):
         part_step = ROOT / "STEP" / f"{name}.step"
         part_shape = read_step(str(part_step))
         errs = topology_errors(part_shape)
         vol = part_shape.volume
         pbb = part_shape.bounding_box()
-        print(f"Part {name:20s}: vol={vol:10.1f} mm^3, bbox={[round(v, 2) for v in pbb.size]}, topo_errors={len(errs)}")
+        print(f"Part {name:24s}: vol={vol:10.1f} mm^3, bbox={[round(v, 2) for v in pbb.size]}, topo_errors={len(errs)}")
         assert len(errs) == 0, f"Topology errors in {name}: {errs}"
         assert vol > 0, f"Non-positive volume in {name}: {vol}"
 
-    print("ALL v8.0 GEOMETRY & CLEARANCE CHECKS PASSED!")
+    print("ALL v9.0 GEOMETRY & TOPOLOGY CHECKS PASSED!")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Home Depot Off-The-Shelf Axle: Everbilt 5/16"-18 x 75mm Zinc-Plated Threaded Rod (12 axles per 36" rod)."""
+"""Home Depot Off-The-Shelf Axle: Everbilt 5/16"-18 x 78mm Zinc-Plated Threaded Rod (v9.0)."""
 
 from __future__ import annotations
 from cadgen import build123d as bd
@@ -7,10 +7,10 @@ from lib import params as p
 
 
 def make_axle_shaft() -> bd.Part:
-    # Home Depot Everbilt 5/16"-18 x 36" Zinc-Plated Steel Threaded Rod (cut to 75.0 mm long):
-    # - Major diameter: 5/16" = 7.9375 mm (slides cleanly into 608RS 8.00 mm ID bearings with 0.06 mm clearance)
-    # - Enclosed inside 79.0 mm right-side-up cradle width (Y = -37.5 to +37.5 mm)
-    r_shaft = p.AXLE_PIN_DIA / 2.0  # 3.96875 mm
+    # Home Depot Everbilt 5/16"-18 x 36" Zinc-Plated Steel Threaded Rod (cut to 78.0 mm long):
+    # - Major diameter: 5/16" = 7.9375 mm (0.06 mm slip fit in 608RS 8.00 mm ID bearings)
+    # - Enclosed inside 81.6 mm container mid-wall width (Y = -39.0 to +39.0 mm)
+    r_shaft = p.AXLE_PIN_DIA / 2.0
 
     with bd.BuildPart() as bp:
         bd.Cylinder(radius=r_shaft, height=p.AXLE_PIN_LEN)

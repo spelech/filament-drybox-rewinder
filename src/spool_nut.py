@@ -1,4 +1,8 @@
-"""Option A Universal Threaded Spool Nut (v3: Full-Taper 47->78mm Interleaving Conical Fingers Oriented Inward)."""
+"""Threadless Split-Collar Spool Centering Cone + Knurled M3 Thumbwheel for 1-1/2" PVC Hub (v9.0).
+
+Slides smoothly along the 48.26 mm OD PVC pipe to clamp any spool width (40-68 mm) and bore (50-75 mm ID)
+with a quick finger-twist of a tangential M3 screw into a pressed M3 brass heat-set insert (~18 min print!).
+"""
 
 from __future__ import annotations
 import math
@@ -8,79 +12,81 @@ from lib import params as p
 
 
 def make_spool_nut() -> bd.Part:
-    # Spins onto the 46mm coarse helical thread (pitch = 6.0mm) of rewinder_drum.
-    # Total height = 22.0mm (z in [-11.0, +11.0]).
-    # Orientation in assembly (NO 180-deg flip!):
-    # - +Z top end (z = +6.0 to +11.0) faces OUTWARD toward the right A-frame tower:
-    #   carries the 84mm OD 6-scallop winged handwheel flange + full 360-deg internal Tr46x6 thread collar (z = +4.0 to +11.0).
-    # - -Z bottom end (z = -11.0 to +4.0) points INWARD toward the drum's fixed cone (\___/):
-    #   tapers all the way from 78.0mm OD (r=39.0 at z=+11.0) down to 47.0mm OD (r=23.5 at z=-11.0),
-    #   with 6 completely open sector windows (at 0, 60, 120, 180, 240, 300 deg) cut all the way through
-    #   the wall so the drum's 6 conical fingers intermesh directly with spool_nut's 6 threaded conical fingers!
-    height = p.CONE_HEIGHT              # 22.0 mm
-    half_h = height / 2.0               # 11.0 mm
-    barrel_r = p.DRUM_OUTER_DIA / 2.0   # 23.0 mm
-    bore_clear_r = barrel_r + 0.35      # 23.35 mm (clears 23.0mm barrel by 0.35mm/side)
-    tip_outer_r = barrel_r + 0.60       # 23.60 mm (47.2mm OD at the narrow inward-pointing finger tips!)
+    # Total height = 18.0 mm (z_local in [-9.0, +9.0]):
+    # - -Z wide outer end (z = -9.0..-3.0 mm) carries the 56.0 mm OD split clamping collar + tangential M3 lugs at +Y
+    # - +Z narrow inner end (z = -9.0..+9.0 mm) carries 6 skeletal centering fins tapering 76.0 -> 50.8 mm OD
+    #   at 0, 60, 120, 180, 240, 300 deg (leaving +90 deg completely clear for the split clamping lugs!)
+    # - Prints 100% flat on -Z outer face (no flip needed, or Z_min on bed) with ZERO supports!
+    h_cone = 18.0
+    half_h = h_cone / 2.0                # 9.0 mm
+    r_bore = p.PVC_OUTER_DIA / 2.0 + 0.20  # 24.33 mm (48.66 mm ID -> smooth slide on 48.26 mm PVC OD)
+    r_sleeve_out = 26.20                 # 1.87 mm compliant inner C-sleeve
+    r_collar_out = 28.00                 # 56.0 mm OD clamping collar at -Z
 
-    with bd.BuildPart() as bp:
-        # 1. Conical centering body tapering INWARD from 78.0mm OD at top (+z, outer flange) down to 47.2mm OD at bottom (-z, inner tip)
+    with bd.BuildPart() as cone_bp:
         with bd.Locations((0.0, 0.0, -half_h)):
             bd.Cone(
-                bottom_radius=tip_outer_r,
-                top_radius=p.CONE_MAX_DIA / 2.0,
-                height=height,
+                bottom_radius=p.CONE_MAX_DIA / 2.0,
+                top_radius=25.40,
+                height=h_cone,
                 align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
             )
-
-        # 2. Outer winged grip handwheel flange at top (+z = +6.0 to +11.0, 84mm OD)
-        with bd.Locations((0.0, 0.0, half_h - 2.5)):
-            bd.Cylinder(radius=p.SPOOL_NUT_OD / 2.0, height=5.0)
-            for i in range(6):
-                ang = math.radians(i * 60.0)
-                cx = (p.SPOOL_NUT_OD / 2.0 + 4.0) * math.cos(ang)
-                cy = (p.SPOOL_NUT_OD / 2.0 + 4.0) * math.sin(ang)
-                with bd.Locations((cx, cy, 0.0)):
-                    bd.Cylinder(radius=10.5, height=8.0, mode=bd.Mode.SUBTRACT)
-
-        # 3. Subtract central bore through the entire nut (bore_clear_r = 23.35mm)
-        bd.Cylinder(radius=bore_clear_r, height=height + 2.0, mode=bd.Mode.SUBTRACT)
-
-        # 4. Subtract internal helical thread groove (Tr46x6, right-hand matching rewinder_drum at z_drum = +13.0mm!)
-        #    Subtracted 1 turn at a time so OCCT cleanly cuts every turn without multi-turn spline boolean failure.
-        for k in range(6):
-            z0 = -17.5 + k * p.THREAD_PITCH
-            helix = bd.Helix(
-                pitch=p.THREAD_PITCH,
-                height=p.THREAD_PITCH + 0.05,
-                radius=barrel_r + 0.25,
-                center=(0.0, 0.0, z0),
-            )
-            with bd.BuildPart() as th_bp:
-                with bd.BuildSketch(bd.Plane.XZ) as th_sk:
-                    with bd.Locations((barrel_r + 0.25, z0)):
-                        bd.RegularPolygon(radius=1.95, side_count=4)
-                bd.sweep(th_sk.sketch, path=helix, is_frenet=True)
-            bp.part = bp.part - th_bp.part
-
-        # 5. Cut 6 analytic polar sector windows (centered at 0, 60, 120, 180, 240, 300 deg, 34 deg wide)
-        #    ALL THE WAY THROUGH the lower 15.0mm conical skirt (z = -11.0 to +4.0, from r = 18.0 to 46.0mm),
-        #    leaving 6 full-taper threaded conical fingers (at 30, 90, 150, 210, 270, 330 deg)
-        #    that ride in the drum's windows while the drum's fingers intermesh into these open windows!
-        r_far = 46.0
-        half_rad = math.radians(17.0)
-        pt1 = (r_far * math.cos(-half_rad), r_far * math.sin(-half_rad))
-        pt2 = (r_far * math.cos(half_rad), r_far * math.sin(half_rad))
+    with bd.BuildPart() as mask_bp:
         with bd.BuildSketch(bd.Plane.XY.offset(-half_h - 0.5)):
-            for i in range(p.CONE_FINGER_COUNT):
-                with bd.Locations(bd.Rot(0.0, 0.0, i * 60.0)):
-                    bd.Polygon([(0.0, 0.0), pt1, pt2], align=None)
-            bd.Circle(18.0, mode=bd.Mode.SUBTRACT)
-        bd.extrude(amount=15.5, mode=bd.Mode.SUBTRACT)
+            for ang_deg in (0.0, 90.0, 180.0, 240.0, 300.0):
+                with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
+                    with bd.Locations((20.0, 0.0)):
+                        bd.Rectangle(42.0, 4.8)
+        bd.extrude(amount=h_cone + 1.0)
+    fins_part = cone_bp.part & mask_bp.part
+
+    with bd.BuildPart() as bp:
+        # 1. Inner sliding sleeve (full height) + -Z clamping collar band (z = -9.0..-3.0 mm)
+        bd.Cylinder(radius=r_sleeve_out, height=h_cone)
+        with bd.Locations((0.0, 0.0, -half_h + 3.0)):
+            bd.Cylinder(radius=r_collar_out, height=6.0)
+
+        # 2. Add 5-Point Conical Centering Fins (30..150 deg open on +-X for unobstructed thumbwheel access!)
+        bd.add(fins_part)
+
+        # 3. Tangential M3 Split-Clamp Lugs at +90 deg (+Y = 25.0..36.4 mm, X = -9.5..+9.5 mm, Z = -9.0..-1.0 mm)
+        with bd.Locations((0.0, 30.7, -half_h + 4.0)):
+            bd.Box(19.0, 11.4, 8.0)
+
+        # 4. Central 48.66 mm sliding bore + full-height 2.4 mm C-split slit through +Y
+        bd.Cylinder(radius=r_bore, height=h_cone + 2.0, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0.0, 21.0, 0.0)):
+            bd.Box(2.4, 36.0, h_cone + 2.0, mode=bd.Mode.SUBTRACT)
+
+        # 5. Tangential M3 screw clearance hole (+X jaw) & M3 brass heat-set insert bore (-X jaw) at (Y=32.4, Z=-5.0)
+        with bd.Locations((5.5, 32.4, -half_h + 4.0)):
+            bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=10.0, rotation=(0.0, 90.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((-5.5, 32.4, -half_h + 4.0)):
+            bd.Cylinder(radius=p.M3_INSERT_BORE_DIA / 2.0, height=10.0, rotation=(0.0, 90.0, 0.0), mode=bd.Mode.SUBTRACT)
 
     part = bp.part
-    part.label = "spool_nut"
-    part.color = bd.Color(0.85, 0.55, 0.15)
+    part.label = "spool_cone_clamp"
+    part.color = bd.Color(0.88, 0.54, 0.16)
+    return part
+
+
+def make_m3_thumbwheel() -> bd.Part:
+    """Press-fit Ø11mm knurled thumbwheel cap for an M3 socket-head cap screw (Ø5.5mm head) for tool-less clamping."""
+    h_cap = 5.0
+    with bd.BuildPart() as bp:
+        bd.Cylinder(radius=5.5, height=h_cap)
+        for i in range(12):
+            ang = math.radians(i * 30.0)
+            with bd.Locations((5.7 * math.cos(ang), 5.7 * math.sin(ang), 0.0)):
+                bd.Cylinder(radius=0.85, height=h_cap + 1.0, mode=bd.Mode.SUBTRACT)
+        # Through M3 shank clearance + 3.2mm deep Ø5.6mm socket-head pocket on +Z
+        bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=h_cap + 2.0, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0.0, 0.0, h_cap / 2.0 - 1.6)):
+            bd.Cylinder(radius=2.82, height=3.4, mode=bd.Mode.SUBTRACT)
+
+    part = bp.part
+    part.label = "m3_thumbwheel"
+    part.color = bd.Color(0.90, 0.62, 0.18)
     return part
 
 
@@ -90,5 +96,12 @@ def spool_nut() -> bd.Part:
     return make_spool_nut()
 
 
+@step(out="../STEP/m3_thumbwheel.step")
+@stl(out="../STL/m3_thumbwheel.stl")
+def m3_thumbwheel() -> bd.Part:
+    return make_m3_thumbwheel()
+
+
 if __name__ == "__main__":
     spool_nut()
+    m3_thumbwheel()

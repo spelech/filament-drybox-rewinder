@@ -1,4 +1,4 @@
-"""Calibrated 4-Pawl Dual-Use Slipping Clutch Ring (v8.0: ~120 N*mm Slip, PETG 4-Stage + McMaster Backup)."""
+"""Calibrated 4-Pawl Slipping Clutch Ring (v9.0: ~120 N*mm Slip inside pvc_cap_fixed_clutch)."""
 
 from __future__ import annotations
 import math
@@ -9,20 +9,16 @@ from lib import params as p
 
 def make_torsion_spring() -> bd.Part:
     # Calibrated 4-Pawl Slipping Clutch Ring (10.0 mm total height, Z = -5.00 to +5.00 mm):
-    # - Active pawl width b = 6.50 mm (Z = -5.00..+1.50 mm) calibrated to ~120 N*mm (1.06 in-lbf) slip torque
-    #   inside rewinder_drum's 41.8 mm bore (r_land = 20.90 mm, r_tip = 21.40 mm -> 0.50 mm deflection).
-    # - Dual-use:
-    #   1. Vertical outer drive-fork pockets at 98 & 278 deg (clipped inside Ø40.7 mm) accept clutch_drive_disc
-    #      from the primary 4-stage printed PETG spring pack!
-    #   2. Sunk closed-end radial wire slot inside +Z end-plate underside accepts McMaster 9271K635 Spring #2 backup!
+    # - Sits inside pvc_cap_fixed_clutch's Ø41.8 mm 12-detent bore (r_land = 20.90 mm, r_tip = 21.40 mm -> ~120 N*mm slip).
+    # - Drive-fork pockets at 98 & 278 deg aligned at r = 18.80 mm to match v9.0 PVC-bore clutch_drive_disc!
     total_h = 10.0
-    half_h = total_h / 2.0               # 5.00 mm
+    half_h = total_h / 2.0
     pawl_h = 6.50                        # Z = -1.50 to +5.00 mm (flush with +Z bed face -> ZERO loose extrusions!)
-    r_backing_in = 15.2                  # 30.4 mm ID
-    r_backing_out = 18.3                 # 3.1 mm solid radial backing ring
-    r_plate_out = 18.3                   # Flush with backing ring so pawls print 100% flat on bed with zero overlap!
-    r_bore = p.AXLE_PIN_DIA / 2.0 + 0.22  # 4.19 mm (8.38 mm ID journal on 5/16" rod)
-    r_mean = (p.TORSION_SPRING_OD - p.TORSION_WIRE_DIA) / 2.0  # 5.944 mm
+    r_backing_in = 15.2
+    r_backing_out = 18.3
+    r_plate_out = 18.3
+    r_bore = p.AXLE_PIN_DIA / 2.0 + 0.22
+    r_mean = (p.TORSION_SPRING_OD - p.TORSION_WIRE_DIA) / 2.0
 
     with bd.BuildPart() as bp:
         # 1. Solid outer cylindrical backing ring (r = 15.2 to 18.3 mm, full Z = -5.00 to +5.00 mm)
@@ -31,7 +27,7 @@ def make_torsion_spring() -> bd.Part:
             bd.Circle(r_backing_in, mode=bd.Mode.SUBTRACT)
         bd.extrude(amount=total_h)
 
-        # 2. +Z Concentric End-Journal Plate (Z = +2.00 to +5.00 mm, 3.00 mm thick, 36.6 mm OD flush w/ backing ring)
+        # 2. +Z Concentric End-Journal Plate (Z = +2.00 to +5.00 mm)
         with bd.BuildSketch(bd.Plane.XY.offset(3.60)):
             bd.Circle(r_plate_out)
             bd.Circle(r_bore, mode=bd.Mode.SUBTRACT)
@@ -42,7 +38,6 @@ def make_torsion_spring() -> bd.Part:
         bd.extrude(amount=1.60)
 
         # 3. 4 Smooth Tapered Trailing Ratchet Pawls (Z = -1.50 to +5.00 mm, b = 6.50 mm -> ~120 N*mm slip!)
-        #    Flush with +Z = +5.00 mm so all 4 pawls sit 100% flat on the print bed when printed upside-down!
         with bd.BuildSketch(bd.Plane.XY.offset(half_h - pawl_h)):
             for i in range(4):
                 tooth_ang = i * 90.0 + 30.0
@@ -59,7 +54,6 @@ def make_torsion_spring() -> bd.Part:
                     ang_d = 44.0 - s * (38.0 / 8.0)
                     rad_o = 20.40 - 0.10 * (s / 8.0)
                     pts.append(pt(ang_d, rad_o))
-                # Smooth cam-lobe rise inside +-2.8 deg drum detent pocket (peaking at r_tip = 21.40 mm at 0 deg)
                 cam_profile = [
                     (4.0, 20.40),
                     (2.6, 20.72),
@@ -88,24 +82,39 @@ def make_torsion_spring() -> bd.Part:
 
         bd.extrude(amount=pawl_h)
 
-        # 4. Sunk Closed-End Radial Wire-Leg Pocket inside +Z End Plate Underside (McMaster Spring #2 Backup)
+        # 4. Sunk Closed-End Radial Wire-Leg Pocket inside +Z End Plate Underside (McMaster Backup)
         with bd.Locations((10.0, r_mean, 2.85)):
             bd.Box(13.0, 1.45, 1.80, mode=bd.Mode.SUBTRACT)
 
-        # 5. Dual-Use Drive-Fork Pockets at 98 & 278 deg (full Z = -5.00..+5.00 mm, clipped inside Ø40.7 mm,
-        #    starts 100% flat on the print bed at +Z = +5.00 mm -> ZERO overhangs / ZERO loose extrusions!)
+        # 5. Drive-Fork Pockets at 98 & 278 deg aligned to r = 18.80 mm (clipped inside Ø40.2 mm)
         for ang_deg in (98.0, 278.0):
             with bd.BuildSketch(bd.Plane.XY.offset(-half_h)):
                 with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
-                    with bd.Locations((19.1, 0.0)):
-                        bd.Rectangle(2.6, 10.2)
-                bd.Circle(20.35, mode=bd.Mode.INTERSECT)
+                    with bd.Locations((18.75, 0.0)):
+                        bd.Rectangle(2.7, 10.2)
+                bd.Circle(20.10, mode=bd.Mode.INTERSECT)
             bd.extrude(amount=total_h)
             with bd.BuildSketch(bd.Plane.XY.offset(-half_h - 0.1)):
                 with bd.Locations(bd.Rot(0.0, 0.0, ang_deg)):
-                    with bd.Locations((19.25, 0.0)):
-                        bd.Rectangle(2.8, 5.2)
-            bd.extrude(amount=3.8, mode=bd.Mode.SUBTRACT)
+                    with bd.Locations((p.PETG_SPRING_TAB_R, 0.0)):
+                        bd.Rectangle(2.6, 5.2)
+            bd.extrude(amount=3.9, mode=bd.Mode.SUBTRACT)
+
+        # 6. Support-Free 45-Deg Poka-Yoke Anti-Inversion Keys on Solid Backing Wall (0 & 180 deg, r = 18.20->21.55 mm)
+        for x_sign in (-1.0, 1.0):
+            with bd.BuildSketch(bd.Plane.XZ):
+                pts_k = [
+                    (x_sign * 16.50, -1.00),
+                    (x_sign * 17.80, -1.00),
+                    (x_sign * 21.55, -4.75),
+                    (x_sign * 21.55, -half_h),
+                    (x_sign * 16.50, -half_h),
+                    (x_sign * 16.50, -1.00),
+                ]
+                with bd.BuildLine():
+                    bd.Polyline(pts_k)
+                bd.make_face()
+            bd.extrude(amount=1.80, both=True)
 
     part = bp.part
     part.label = "clutch_ring"
