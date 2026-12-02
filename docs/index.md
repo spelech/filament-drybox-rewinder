@@ -10,14 +10,14 @@ hero:
     alt: Full 4L Auto-Rewinding Filament Drybox Assembly
   actions:
     - theme: brand
+      text: Illustrated Assembly Manual
+      link: /assembly
+    - theme: alt
+      text: DFA Analysis
+      link: /dfa
+    - theme: alt
       text: Download Print & CAD Files
       link: /downloads
-    - theme: alt
-      text: BOM & Build Guide
-      link: /bom-and-build
-    - theme: alt
-      text: View on GitHub
-      link: https://github.com/spelech/filament-drybox-rewinder
 
 features:
   - icon: 🖨️

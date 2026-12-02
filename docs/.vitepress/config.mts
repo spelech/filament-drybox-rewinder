@@ -7,6 +7,7 @@ export default withMermaid(
     description: 'Shelf-mounted 4L cereal container auto-rewinding filament drybox for Prusa MK3.5S + MMU3.',
     base: process.env.GITHUB_ACTIONS ? '/filament-drybox-rewinder/' : '/',
     cleanUrls: true,
+    srcExclude: ['assembly_assets/**'],
 
     head: [
       ['meta', { name: 'theme-color', content: '#FF5F05' }]
@@ -17,19 +18,27 @@ export default withMermaid(
 
       nav: [
         { text: 'Home & 3D Viewer', link: '/' },
+        { text: 'Assembly Manual', link: '/assembly' },
+        { text: 'DFA Analysis', link: '/dfa' },
+        { text: 'Bill of Materials', link: '/bom' },
         { text: 'Downloads', link: '/downloads' },
-        { text: 'BOM & Build Guide', link: '/bom-and-build' },
-        { text: 'Architecture & Physics', link: '/architecture' },
-        { text: 'Changelog', link: '/changelog' }
+        { text: 'Physics & Arch', link: '/architecture' }
       ],
 
       sidebar: [
         {
-          text: 'Design & Downloads',
+          text: 'Interactive Showcase',
           items: [
-            { text: 'Interactive 3D Showcase', link: '/' },
-            { text: 'Download Print & CAD Files', link: '/downloads' },
-            { text: 'BOM & Assembly Guide', link: '/bom-and-build' }
+            { text: 'Overview & 3D Viewer', link: '/' },
+            { text: 'Print & CAD Downloads', link: '/downloads' }
+          ]
+        },
+        {
+          text: 'Build & DFA Verification',
+          items: [
+            { text: 'Illustrated Assembly Manual', link: '/assembly' },
+            { text: 'Design for Assembly (DFA)', link: '/dfa' },
+            { text: 'Bill of Materials', link: '/bom' }
           ]
         },
         {
@@ -50,7 +59,7 @@ export default withMermaid(
       },
 
       footer: {
-        message: 'Released under the MIT License. Governed by AgenticEngineeringToolbelt.',
+        message: 'Released under the MIT License · DFA-Verified Parametric CAD · Governed by AgenticEngineeringToolbelt',
         copyright: 'Copyright © 2026 Steven T. Pelech'
       }
     },
