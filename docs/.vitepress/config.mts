@@ -5,7 +5,7 @@ export default withMermaid(
   defineConfig({
     title: '4L Drybox Auto-Rewinder',
     description: 'Shelf-mounted 4L cereal container auto-rewinding filament drybox for Prusa MK3.5S + MMU3.',
-    base: process.env.GITHUB_ACTIONS ? '/filament-drybox-rewinder/' : '/',
+    base: process.env.DEPLOY_PAGES === 'true' ? '/filament-drybox-rewinder/' : '/',
     cleanUrls: true,
     srcExclude: ['assembly_assets/**'],
 
