@@ -1,0 +1,31 @@
+{
+  "name": "filament-drybox-rewinder",
+  "version": "0.9.5",
+  "description": "Living documentation, interactive WebGL 3D CAD viewer, and download hub for the 4L Cereal Container Auto-Rewinding Filament Drybox.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs --port 4173 --host 127.0.0.1",
+    "lint": "eslint \"docs/.vitepress/**/*.{ts,mts}\" \"tests/e2e/**/*.ts\" --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "@types/three": "^0.171.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "mermaid": "^11.4.1",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vitepress": "^1.5.0",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}
