@@ -125,7 +125,31 @@ def test_exported_glb_3mf_and_bgcode_artifacts_valid() -> None:
         "GCODE/plate2_reusable_drill_jigs_mk35_is.bgcode",
         "STEP/drybox_rewinder_assembly.step",
         "STEP/full_drybox_with_box_and_spool.step",
+        "docs/assembly_assets/step_01_pvc_cut_and_drill.png",
+        "docs/assembly_assets/step_02_heatset_inserts_and_thumbwheels.png",
+        "docs/assembly_assets/step_03_axle_gauge_and_spring_pack.png",
+        "docs/assembly_assets/step_04_pvc_core_closure.png",
+        "docs/assembly_assets/step_05_container_drill_and_pucks.png",
+        "docs/assembly_assets/step_06_spool_load_and_keeper_lock.png",
+        "docs/assembly_assets/gif_01_spring_core_stackup.gif",
+        "docs/assembly_assets/gif_02_spool_drop_and_keeper_lock.gif",
     ):
         f_path = ROOT / rel
         assert f_path.is_file(), f"Missing deliverable: {rel}"
         assert f_path.stat().st_size > 10_000
+
+
+def test_recorded_dfa_audit_report_invariants() -> None:
+    import json
+    report_path = ROOT / "checks" / "dfa_audit_report.json"
+    assert report_path.is_file(), "Missing checks/dfa_audit_report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["version"] == "0.9.6"
+    assert report["summary"]["m3_fastener_skus"] == 2
+    assert report["summary"]["total_m3_x_8mm_screws"] == 12
+    assert report["summary"]["total_m3_x_12mm_shcs"] == 3
+    assert len(report["heatset_iron_clearances"]) == 15
+    assert all(item["passed"] and item["clash_mm3"] == 0.0 for item in report["heatset_iron_clearances"])
+    for row in report["fastener_stackups"]:
+        assert row["engaged_thread_mm"] >= 2.80
+        assert row["exit_recess_margin_mm"] >= 0.25

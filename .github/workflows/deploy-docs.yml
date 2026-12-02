@@ -40,6 +40,8 @@ jobs:
           npm run typecheck
 
       - name: Build VitePress site
+        env:
+          DEPLOY_PAGES: 'true'
         run: npm run docs:build
 
       - name: Upload Pages artifact

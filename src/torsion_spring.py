@@ -100,16 +100,17 @@ def make_torsion_spring() -> bd.Part:
                         bd.Rectangle(2.6, 5.2)
             bd.extrude(amount=3.9, mode=bd.Mode.SUBTRACT)
 
-        # 6. Support-Free 45-Deg Poka-Yoke Anti-Inversion Keys on Solid Backing Wall (0 & 180 deg, r = 18.20->21.55 mm)
+        # 6. Support-Free 45-Deg Poka-Yoke Anti-Inversion Keys on Solid Backing Wall (0 & 180 deg, r = 18.20->22.30 mm)
+        #    Exceeds even the r = 21.70 mm detent scallops across all 360 deg if inverted, while clearing r = 23.4+ mm socket right-way-up!
         for x_sign in (-1.0, 1.0):
             with bd.BuildSketch(bd.Plane.XZ):
                 pts_k = [
-                    (x_sign * 16.50, -1.00),
-                    (x_sign * 17.80, -1.00),
-                    (x_sign * 21.55, -4.75),
-                    (x_sign * 21.55, -half_h),
+                    (x_sign * 16.50, -0.45),
+                    (x_sign * 18.00, -0.45),
+                    (x_sign * 22.30, -4.75),
+                    (x_sign * 22.30, -half_h),
                     (x_sign * 16.50, -half_h),
-                    (x_sign * 16.50, -1.00),
+                    (x_sign * 16.50, -0.45),
                 ]
                 with bd.BuildLine():
                     bd.Polyline(pts_k)

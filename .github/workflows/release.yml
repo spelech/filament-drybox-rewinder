@@ -51,17 +51,17 @@ jobs:
             3MF/plate1_complete_drybox_v9.3mf \
             3MF/plate2_reusable_drill_jigs.3mf \
             STL/print_ready/*.stl \
-            README.md LICENSE
+            README.md ASSEMBLY.md DFA.md BOM.md docs/assembly_assets/* LICENSE
 
           zip -r "dist/filament-drybox-rewinder-${TAG}-mk35s-bgcode.zip" \
             GCODE/plate1_complete_drybox_v9_mk35_is.bgcode \
             GCODE/plate2_reusable_drill_jigs_mk35_is.bgcode \
-            README.md LICENSE
+            README.md ASSEMBLY.md BOM.md docs/assembly_assets/* LICENSE
 
           zip -r "dist/filament-drybox-rewinder-${TAG}-step-cad.zip" \
             STEP/*.step \
             STEP/variants/*.step \
-            README.md ARCHITECTURE.md LICENSE
+            README.md ARCHITECTURE.md ASSEMBLY.md DFA.md BOM.md LICENSE
 
           (cd dist && sha256sum *.zip > "SHA256SUMS-${TAG}.txt")
 

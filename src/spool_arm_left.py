@@ -90,12 +90,21 @@ def make_spool_arm_left() -> bd.Part:
         with bd.Locations((xc - 15.0, -35.50, 139.0)):
             bd.Box(4.2, 1.4, 1.4, mode=bd.Mode.SUBTRACT)
 
-        # 6. Captive External M3x16mm Keeper Bolt Bore at (xc - 1.80, Z = 116.70 mm):
+        # 6. Captive External M3x12mm Keeper Bolt Bore at (xc - 1.80, Z = 116.70 mm):
         #    - Ø4.00mm brass heat-set insert bore in the 4.0mm outer wall (Y = -42.20..-38.22 mm)
-        #    - Ø3.40mm clearance guide bore all the way through so the steel M3 bolt locks under the 5/16" rod!
+        #    - Blind Ø3.40mm double-shear receiver bore stopping at Y = -34.60 mm (zero inboard bolt protrusion!)
         xk, zk = xc - 1.80, 116.70
-        with bd.Locations((xk, -38.5, zk)):
-            bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=14.0, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((xk, -39.60, zk)):
+            bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=9.60, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
+        with bd.Locations((xk, -34.80, zk)):
+            bd.Cone(
+                bottom_radius=p.M3_CLEAR_DIA / 2.0,
+                top_radius=0.20,
+                height=1.50,
+                rotation=(-90.0, 0.0, 0.0),
+                align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                mode=bd.Mode.SUBTRACT,
+            )
         with bd.Locations((xk, -40.50, zk)):
             bd.Cylinder(radius=p.M3_INSERT_BORE_DIA / 2.0, height=4.80, rotation=(90.0, 0.0, 0.0), mode=bd.Mode.SUBTRACT)
 
