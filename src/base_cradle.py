@@ -1,10 +1,10 @@
-"""Downward Lid PTFE Bulkhead Port with M3 Brass Heat-Set Sandwich Seal & 4mm PTFE Collet (v9.0).
+"""Downward Lid PTFE Bulkhead Port with Pull-Against-Shoulder M3 Inserts & 4mm PTFE Collet (v0.9.6 DFA).
 
-Replaces the 211.8x84.5mm lid collar (`1h 07m` print!) with a compact 2-piece airtight bulkhead (`~8 min` print!)
-mounted through a single Ø6mm hole in the Wildone 4L lid directly above your MMU3 shelf hole (X = +76mm, Y = 0):
-  1. `lid_ptfe_bulkhead_inner`: Smooth bell-mouth entry funnel inside the lid + 2x M3 brass heat-set inserts.
-  2. `lid_ptfe_bulkhead_outer`: External clamping flange underneath the lid that seals the lid wall AND cinches
-     standard 4.0 mm OD PTFE tubing (zero pneumatic PC4 fittings needed!).
+Mounts through the Wildone/Skroam 4L pour-spout flap using 2x standard M3 x 8 mm screws:
+  1. `lid_ptfe_bulkhead_inner`: Smooth bell-mouth entry funnel inside the spout + 2x top-pressed M3 brass inserts
+     backed by a solid 1.5 mm pull-stop shoulder (zero pull-out risk under screw tension!).
+  2. `lid_ptfe_bulkhead_outer`: External clamping flange underneath the spout with 2.1 mm socket counterbores
+     so standard M3 x 8 mm screws engage 3.0 mm of brass threads without protruding inside the drybox.
 """
 
 from __future__ import annotations
@@ -14,10 +14,7 @@ from lib import params as p
 
 
 def make_base_cradle() -> bd.Part:
-    """Inner Lid Bell-Mouth PTFE Funnel Flange (sits on inside face of lid Z = +2.0..+10.0 mm at X = PTFE_PORT_X)."""
-    # Built in local coords centered at (0, 0), Z = 0.0..8.0 mm (flat sealing face on Z = 0):
-    # - Rounded stadium flange (34 x 20 x 5.5 mm) with 2x Ø4.0 mm M3 heat-set insert bores at X_local = +-11.0 mm
-    # - Central Ø15 mm x 8.0 mm boss with wide conical bell-mouth funnel tapering cleanly to Ø2.4 mm filament guide
+    """Inner Lid Bell-Mouth PTFE Funnel Flange (prints flat on Z = 0 sealing face, 0 supports)."""
     with bd.BuildPart() as bp:
         with bd.BuildSketch(bd.Plane.XY):
             bd.RectangleRounded(34.0, 20.0, 8.0)
@@ -26,7 +23,7 @@ def make_base_cradle() -> bd.Part:
         with bd.Locations((0.0, 0.0, 4.0)):
             bd.Cylinder(radius=7.5, height=8.0)
 
-        # Through filament guide bore (Ø2.5 mm) + top wide bell-mouth funnel (Ø12.0 -> Ø2.5 mm)
+        # Through filament guide bore (Ø2.5 mm) + top wide bell-mouth funnel (Ø12.4 -> Ø2.5 mm)
         bd.Cylinder(radius=1.25, height=20.0, mode=bd.Mode.SUBTRACT)
         with bd.Locations((0.0, 0.0, 2.5)):
             bd.Cone(
@@ -41,10 +38,23 @@ def make_base_cradle() -> bd.Part:
         with bd.Locations((0.0, 0.0, 1.1)):
             bd.Cylinder(radius=2.08, height=2.3, mode=bd.Mode.SUBTRACT)
 
-        # 2x M3 Brass Heat-Set Insert Bores at Y_local = +-11.0 mm (or X_local = +-11.0 mm -> X_local = +-11.5 mm)
+        # 2x Pull-Against-Shoulder M3 Brass Insert Bores at X_local = +-11.5 mm:
+        #   - Ø3.40 mm screw clearance through Z = 0.0..1.5 mm
+        #   - 45-deg transition cone Z = 1.4..1.8 mm (zero print overhang!)
+        #   - Ø4.00 mm brass insert pocket pressed from top Z = 1.6..5.5 mm
         for xs in (-11.5, 11.5):
-            with bd.Locations((xs, 0.0, 2.5)):
-                bd.Cylinder(radius=p.M3_INSERT_BORE_DIA / 2.0, height=5.2, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((xs, 0.0, 2.75)):
+                bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=6.5, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((xs, 0.0, 1.35)):
+                bd.Cone(
+                    bottom_radius=p.M3_CLEAR_DIA / 2.0,
+                    top_radius=p.M3_INSERT_BORE_DIA / 2.0,
+                    height=0.35,
+                    align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                    mode=bd.Mode.SUBTRACT,
+                )
+            with bd.Locations((xs, 0.0, 3.65)):
+                bd.Cylinder(radius=p.M3_INSERT_BORE_DIA / 2.0, height=3.95, mode=bd.Mode.SUBTRACT)
 
     part = bp.part
     part.label = "lid_ptfe_bulkhead_inner"
@@ -53,8 +63,7 @@ def make_base_cradle() -> bd.Part:
 
 
 def make_lid_ptfe_bulkhead_outer() -> bd.Part:
-    """External Under-Lid PTFE Clamp Flange (bolts from underneath lid into inner funnel's M3 heat-set inserts)."""
-    # Local Z = 0.0..9.0 mm (flat lid-contact face at Z = +9.0, downward shelf-hole nozzle down to Z = 0.0):
+    """External Under-Lid PTFE Clamp Flange (prints flipped 180 deg on Z = +9.0 flat face, 0 supports)."""
     with bd.BuildPart() as bp:
         with bd.BuildSketch(bd.Plane.XY.offset(5.0)):
             bd.RectangleRounded(34.0, 20.0, 8.0)
@@ -69,10 +78,20 @@ def make_lid_ptfe_bulkhead_outer() -> bd.Part:
         with bd.Locations((0.0, 0.0, 2.0)):
             bd.Box(12.0, 1.0, 4.2, mode=bd.Mode.SUBTRACT)
 
-        # 2x M3 screw clearance holes + countersinks/counterbores at X_local = +-11.5 mm
+        # 2x M3 x 8 mm screw clearance holes + 1.8 mm deep Ø6.2 mm socket-head counterbores with 45-deg print bevel!
         for xs in (-11.5, 11.5):
             with bd.Locations((xs, 0.0, 7.0)):
                 bd.Cylinder(radius=p.M3_CLEAR_DIA / 2.0, height=6.0, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((xs, 0.0, 5.85)):
+                bd.Cylinder(radius=3.10, height=1.80, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((xs, 0.0, 6.75)):
+                bd.Cone(
+                    bottom_radius=3.10,
+                    top_radius=p.M3_CLEAR_DIA / 2.0,
+                    height=1.40,
+                    align=(bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN),
+                    mode=bd.Mode.SUBTRACT,
+                )
 
     part = bp.part
     part.label = "lid_ptfe_bulkhead_outer"

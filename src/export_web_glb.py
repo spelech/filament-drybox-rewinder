@@ -30,6 +30,7 @@ PALETTE: dict[str, tuple[float, float, float, float, float, float]] = {
     "trunnion_puck_left": (0.16, 0.32, 0.49, 1.0, 0.08, 0.45),
     "trunnion_puck_right": (0.16, 0.32, 0.49, 1.0, 0.08, 0.45),
     "m3_thumbwheel": (0.93, 0.65, 0.12, 1.0, 0.12, 0.42),
+    "m3_bolt_12mm": (0.76, 0.79, 0.83, 1.0, 0.82, 0.28),
     "m3_bolt_16mm": (0.76, 0.79, 0.83, 1.0, 0.82, 0.28),
     "m3_mounting_screws": (0.76, 0.79, 0.83, 1.0, 0.82, 0.28),
     "threaded_rod_5_16_18": (0.72, 0.75, 0.79, 1.0, 0.85, 0.30),
@@ -88,7 +89,7 @@ def compute_explode_cad_offset(label: str, part_center: tuple[float, float, floa
         return (0.0, 95.0, 0.0)
     if base == "m3_mounting_screws":
         return (0.0, -125.0 if py < 0 else 125.0, 0.0)
-    if base == "m3_bolt_16mm":
+    if base in ("m3_bolt_12mm", "m3_bolt_16mm"):
         return (0.0, -135.0 if py < 0 else 135.0, 0.0)
     if base.startswith("m3_thumbwheel"):
         if abs(py) > 35.0:

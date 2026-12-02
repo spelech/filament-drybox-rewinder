@@ -79,16 +79,17 @@ export class CadViewerController {
     this.camera.position.copy(this.defaultCamPos);
 
     this.controls = new OrbitControls(this.camera, this.canvas);
-    this.controls.enableDamping = true;
-    this.controls.dampingFactor = 0.08;
+    this.controls.enableDamping = false;
     this.controls.autoRotate = false;
     this.controls.autoRotateSpeed = 1.4;
     this.controls.minDistance = 45;
     this.controls.maxDistance = 1400;
+    this.controls.addEventListener('change', () => {
+      this.renderNow();
+    });
 
     this.loader = new GLTFLoader();
     this.resize();
-    this.startLoop();
   }
 
   public resize(): void {
@@ -185,6 +186,15 @@ export class CadViewerController {
 
   public setAutoRotate(enabled: boolean): void {
     this.controls.autoRotate = enabled;
+    if (enabled) {
+      if (!this.animationFrameId) {
+        this.startLoop();
+      }
+    } else if (this.animationFrameId) {
+      cancelAnimationFrame(this.animationFrameId);
+      this.animationFrameId = 0;
+      this.renderNow();
+    }
   }
 
   public resetCamera(): void {
@@ -277,7 +287,8 @@ export class CadViewerController {
 
   private startLoop(): void {
     const tick = () => {
-      if (this.disposed) {
+      if (this.disposed || !this.controls.autoRotate) {
+        this.animationFrameId = 0;
         return;
       }
       this.animationFrameId = requestAnimationFrame(tick);

@@ -1,4 +1,4 @@
-# Download Print & CAD Files (`v0.9.5`)
+# Download Print & CAD Files (`v0.9.6`)
 
 Download complete release bundles or individual `.3mf`, `.bgcode`, `.stl`, and `.step` files below.
 
@@ -12,7 +12,7 @@ Download complete release bundles or individual `.3mf`, `.bgcode`, `.stl`, and `
       <h3>📦 Print Plates Bundle (.3mf + .stl)</h3>
       <p>Includes multi-object PrusaSlicer Plate 1 (16-part drybox kit), Plate 2 (reusable shop jigs), and all 16 flat-oriented STL meshes.</p>
     </div>
-    <a class="dl-btn" href="https://github.com/spelech/filament-drybox-rewinder/releases/download/v0.9.5/filament-drybox-rewinder-v0.9.5-print-plates.zip" data-testid="dl-bundle-plates">
+    <a class="dl-btn" href="https://github.com/spelech/filament-drybox-rewinder/releases/download/v0.9.6/filament-drybox-rewinder-v0.9.6-print-plates.zip" data-testid="dl-bundle-plates">
       Download Print Plates (.zip)
     </a>
   </div>
@@ -22,7 +22,7 @@ Download complete release bundles or individual `.3mf`, `.bgcode`, `.stl`, and `
       <h3>⚡ Prusa MK3.5S IS G-Code (.bgcode)</h3>
       <p>Pre-sliced PETG Binary G-code for Prusa MK3.5S Input Shaper (0.20 mm Structural, 3 perimeters, zero slicer warnings).</p>
     </div>
-    <a class="dl-btn" href="https://github.com/spelech/filament-drybox-rewinder/releases/download/v0.9.5/filament-drybox-rewinder-v0.9.5-mk35s-bgcode.zip" data-testid="dl-bundle-bgcode">
+    <a class="dl-btn" href="https://github.com/spelech/filament-drybox-rewinder/releases/download/v0.9.6/filament-drybox-rewinder-v0.9.6-mk35s-bgcode.zip" data-testid="dl-bundle-bgcode">
       Download MK3.5S G-Code (.zip)
     </a>
   </div>
@@ -32,7 +32,7 @@ Download complete release bundles or individual `.3mf`, `.bgcode`, `.stl`, and `
       <h3>📐 Parametric CAD Bundle (.step)</h3>
       <p>Complete ISO-10303-21 STEP assemblies, cutaway/exploded views, individual part STEPs, and backup v9.3 snap-detent pucks.</p>
     </div>
-    <a class="dl-btn" href="https://github.com/spelech/filament-drybox-rewinder/releases/download/v0.9.5/filament-drybox-rewinder-v0.9.5-step-cad.zip" data-testid="dl-bundle-step">
+    <a class="dl-btn" href="https://github.com/spelech/filament-drybox-rewinder/releases/download/v0.9.6/filament-drybox-rewinder-v0.9.6-step-cad.zip" data-testid="dl-bundle-step">
       Download STEP CAD (.zip)
     </a>
   </div>

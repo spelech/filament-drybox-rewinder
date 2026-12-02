@@ -131,7 +131,7 @@ test.describe('VitePress Docs & Interactive 3D WebGL CAD Showcase', () => {
     expect(errors).toEqual([]);
   });
 
-  test('passes mobile viewport layout audit and verifies Downloads, BOM, and Architecture pages', async ({ page, browserName }) => {
+  test('passes mobile viewport layout audit and verifies Assembly Manual, DFA, BOM, Downloads, and Architecture pages', async ({ page, browserName }) => {
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
@@ -147,17 +147,38 @@ test.describe('VitePress Docs & Interactive 3D WebGL CAD Showcase', () => {
     await page.screenshot({ path: path.join(outDir, `home-mobile-${browserName}.png`), fullPage: true });
 
     await page.setViewportSize({ width: 1280, height: 860 });
+    await page.goto('/assembly');
+    await expect(page.locator('h1')).toContainText('Assembly Manual');
+    await expect(page.getByTestId('asm-gif-core')).toBeVisible();
+    await expect(page.getByTestId('asm-step-01')).toBeVisible();
+    await expect(page.getByTestId('asm-step-06')).toBeVisible();
+    const asmLoaded = await page.getByTestId('asm-step-01').evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth >= 1000);
+    expect(asmLoaded).toBe(true);
+    const asmNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(asmNoOverflow).toBe(true);
+    await page.screenshot({ path: path.join(outDir, `assembly-desktop-${browserName}.png`), fullPage: true });
+
+    await page.goto('/dfa');
+    await expect(page.locator('h1')).toContainText('Design for Assembly');
+    await page.waitForTimeout(400);
+    await expect(page.getByText('Syntax error in text')).toHaveCount(0);
+    await expect(page.locator('.mermaid svg')).toBeVisible();
+    const dfaNoOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(dfaNoOverflow).toBe(true);
+    await page.screenshot({ path: path.join(outDir, `dfa-desktop-${browserName}.png`), fullPage: true });
+
+    await page.goto('/bom');
+    await expect(page.locator('h1')).toContainText('Bill of Materials');
+
     await page.goto('/downloads');
     await expect(page.getByTestId('dl-bundle-plates')).toBeVisible();
     await expect(page.getByTestId('dl-bundle-bgcode')).toBeVisible();
     await expect(page.getByTestId('dl-bundle-step')).toBeVisible();
-    await page.screenshot({ path: path.join(outDir, `downloads-desktop-${browserName}.png`), fullPage: true });
-
-    await page.goto('/bom-and-build');
-    await expect(page.locator('h1')).toContainText('Bill of Materials');
 
     await page.goto('/architecture');
     await expect(page.locator('h1')).toContainText('System Architecture');
+    await page.waitForTimeout(400);
+    await expect(page.getByText('Syntax error in text')).toHaveCount(0);
 
     expect(errors).toEqual([]);
   });

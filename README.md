@@ -67,10 +67,12 @@ npm run docs:dev
 
 ## 📚 Documentation
 
+- [**Step-by-Step Illustrated Assembly Manual (`ASSEMBLY.md`)**](ASSEMBLY.md): 6 progressive CAD build stages, animated stackup GIFs, and 10-second spool-swap procedure.
+- [**Recorded Design for Assembly Analysis (`DFA.md`)**](DFA.md): Computational soldering-iron clearance audit, fastener stackups, Boothroyd-Dewhurst part-count analysis, and poka-yoke proofs.
+- [**Bill of Materials (`BOM.md`)**](BOM.md): Hardware sourcing (`12x M3 x 8 mm` + `3x M3 x 12 mm` consolidated BOM) and printed PETG parts manifest.
 - [**System Architecture (`ARCHITECTURE.md`)**](ARCHITECTURE.md): Mechanical topology, retraction sequence, and DFA invariants.
-- [**Bill of Materials & Build Guide (`docs/bom-and-build.md`)**](docs/bom-and-build.md): Fasteners, cut lengths, print settings, and assembly steps.
 - [**CAD Module Reference (`src/README.md`)**](src/README.md): Parametric Python script map.
-- [**Changelog (`CHANGELOG.md`)**](CHANGELOG.md): Revision history from `v0.1.0` through `v0.9.5`.
+- [**Changelog (`CHANGELOG.md`)**](CHANGELOG.md): Revision history from `v0.1.0` through `v0.9.6`.
 - [**Engineering Standards (`AGENTS.md`)**](AGENTS.md): Governed by [AgenticEngineeringToolbelt](https://github.com/spelech/AgenticEngineeringToolbelt).
 
 ---

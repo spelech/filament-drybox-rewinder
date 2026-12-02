@@ -1,6 +1,6 @@
 {
   "name": "filament-drybox-rewinder",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "description": "Living documentation, interactive WebGL 3D CAD viewer, and download hub for the 4L Cereal Container Auto-Rewinding Filament Drybox.",
   "type": "module",
   "private": true,
