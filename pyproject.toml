@@ -1,0 +1,20 @@
+[project]
+name = "filament-drybox-rewinder"
+version = "0.9.5"
+description = "Parametric CAD, MMU3 physics simulation, and print-ready build plates for a 4L cereal container auto-rewinding filament drybox."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Steven T. Pelech" }
+]
+keywords = ["3d-printing", "build123d", "drybox", "mmu3", "prusa", "filament-rewinder", "parametric-cad"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

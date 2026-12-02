@@ -1,0 +1,81 @@
+name: CI Quality Gates
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-verification:
+    name: Stage 1 - Release & Link Integrity Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Version Synchronization, Link & Anti-Theatre Gate
+        run: |
+          python3 scripts/verify_release.py --ci
+          python3 scripts/verify_release.py --audit-tests
+
+  physics-and-dfa-tests:
+    name: Stage 2A - Physics Simulation & DFA Invariants (Python 3.12)
+    runs-on: ubuntu-latest
+    needs: [release-verification]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install scientific & test dependencies
+        run: pip install numpy pytest
+
+      - name: Run physics & DFA test suite
+        run: pytest -v
+
+  docs-and-webgl-e2e:
+    name: Stage 2B & 3 - VitePress Build, Lint, Typecheck & Multi-Browser WebGL E2E
+    runs-on: ubuntu-latest
+    needs: [release-verification]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint (0 warnings) & TypeScript strict check
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Build VitePress site
+        run: npm run docs:build
+
+      - name: Install Playwright browsers (Chromium & Firefox)
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Run Playwright WebGL & Layout E2E Suite
+        run: npx playwright test
