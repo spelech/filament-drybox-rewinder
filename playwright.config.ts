@@ -17,7 +17,13 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         launchOptions: {
-          args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl']
+          args: [
+            '--use-gl=angle',
+            '--use-angle=swiftshader',
+            '--enable-webgl',
+            '--ignore-gpu-blocklist',
+            '--enable-unsafe-swiftshader'
+          ]
         }
       }
     },
@@ -28,7 +34,9 @@ export default defineConfig({
         launchOptions: {
           firefoxUserPrefs: {
             'webgl.force-enabled': true,
-            'webgl.disabled': false
+            'webgl.disabled': false,
+            'webgl.msaa-force': false,
+            'gfx.webrender.software': true
           }
         }
       }
